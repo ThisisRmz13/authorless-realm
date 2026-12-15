@@ -9,8 +9,8 @@ clamps, penalizes, and applies that proposal in deterministic Python. If a
 validator proposes +9999 HP, the contract cuts it to +15, flags the
 out-of-bounds proposal, and writes it to a public log.
 
-**Play:** TODO: add Cloudflare Pages or Netlify URL after deploying `site/dist`
-**Repo:** TODO: add GitHub URL after pushing
+**Play:** https://authorless-realm.pages.dev
+**Repo:** https://github.com/ThisisRmz13/authorless-realm
 **Contract address (Studionet, public demo):** `0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57`
 **Deploy tx:** `0xf5a5a1e01b2981853e6004d1efc2cc6635488b726af18b4badba5e44d3b77bd3`
 **Contract file sha256:** `7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1`
