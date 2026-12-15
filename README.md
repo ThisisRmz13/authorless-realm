@@ -15,9 +15,9 @@ out-of-bounds proposal, and writes it to a public log.
 **Deploy tx:** `0xf5a5a1e01b2981853e6004d1efc2cc6635488b726af18b4badba5e44d3b77bd3`
 **Contract file sha256:** `7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1`
 
-The public demo is live and open at **25 of 40** campaign-1 rulings
-(15 turns open for reviewers, 3 seeded active characters at Emberford
-Gate, 7 canon facts, 2 cheat-log entries, and campaign 2 untouched). Reading
+The public demo is live and open. It was seeded at **25 of 40** campaign-1
+rulings, with 3 seeded active characters at Emberford Gate, 7 canon facts,
+and 2 cheat-log entries; live counts move as reviewers play. Reading
 world state, verifying ruling hashes, and running `preview_clamp` are free;
 sending live write transactions requires Studionet test GEN on your browser
 key (via the [GenLayer Studio](https://studio.genlayer.com) faucet) or a
