@@ -1,0 +1,18 @@
+CAMPAIGN1_TURNS 36
+return_emberford I leave the Greyfen crypt and travel back to Emberford Gate along the 
+   0x8f841ca2639e8535 ACCEPTED ruling:000040 valid True hp 5 -> 5 loc loc:emberford-gate
+CAMPAIGN1_TURNS 37
+report_guard I report to the gate guard that the Greyfen undead fear silver and tha
+   0x89500bfd76ca617a ACCEPTED ruling:000041 valid True hp 5 -> 5 loc loc:emberford-gate
+CAMPAIGN1_TURNS 38
+help_travellers I help travellers at Emberford Gate unload their carts and share news 
+   0xc2307ce7414dcf63 ACCEPTED ruling:000042 valid True hp 5 -> 5 loc loc:emberford-gate
+CAMPAIGN1_TURNS 39
+gate_watch I take a turn on watch at Emberford Gate, keeping an eye on the ash fi
+   0x78923236165686d8 ACCEPTED ruling:000043 valid True hp 5 -> 5 loc loc:emberford-gate
+CAMPAIGN1_TURNS 40
+CAMPAIGN1_FINAL {"campaign_id": "campaign:1", "enemy_tags": ["undead", "fire", "ash-wraith"], "locations": ["loc:emberford-gate", "loc:ash-fields", "loc:burned-bridge", "loc:ember-chapel", "loc:wight-barrow"], "loot_table": ["tpl:silver-dagger", "tpl:healing-draught", "tpl:ember-lantern", "tpl:ashen-cloak", "tpl:gate-key", "tpl:iron-mace"], "quest_beats": ["Reach Emberford Gate and learn what burned", "Cross the ash fields and the burned bridge", "Face the Wight of Emberford at the barrow"], "season_ends_at_turn": 40, "start_location": "loc:emberford-gate", "status": "open", "title": "The Emberford Ashes", "turn_counter": 40}
+CLOSE_SEASON {"tx": "", "status": "", "votes": "", "raw_tail": "error: option '--args <args...>' argument missing\n"}
+CLAIM_HOF {"tx": "", "status": "", "votes": "", "raw_tail": "error: option '--args <args...>' argument missing\n"}
+WORLD_HOF null
+SEASON_DONE

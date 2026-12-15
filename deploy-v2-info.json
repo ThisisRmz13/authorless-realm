@@ -1,0 +1,9 @@
+{
+ "contract": "0x0266c48F3326cA82B98e6097325eA92Ef46a70b1",
+ "deploy_tx": "0x59309e588037601fbd6b03916ca3975758502e7c66a04f46f93f9ef978786c4d",
+ "sha256": "7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1",
+ "network": "studionet",
+ "deployer": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
+ "non_deployer": "0xee976736e392e4ce44c9a666d5cca0a06521cba1",
+ "deployed_at": "2026-12-12T11:40:16.976757+00:00"
+}

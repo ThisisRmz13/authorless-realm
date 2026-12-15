@@ -1,0 +1,23 @@
+CREATE {"tx": "0x5e4eac1b276efded8652db9b845e15f7615450261d05866c01903f223290092b", "status": "ACCEPTED", "exec": "FINISHED_WITH_RETURN", "no_consensus": false, "raw_tail": "  maxFeePerBlobGas: undefined,\n  maxFeePerGas: undefined,\n  maxPriorityFeePerGas: undefined,\n  to: null,\n  transactionIndex: null,\n  typeHex: 2,\n  yParity: undefined,\n  statusName: 'ACCEPTED',\n  lifecycle: { state: 'decided', outcome: 'accepted' },\n  consensusStatus: 'ACCEPTED'\n}\n\n[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.\n- Calling write method create_character on contract at 0x0266c48F3326cA82B98e6097325eA92Ef46a70b1...\n\u2714 Write operation successfully executed\n"}
+[1/20] valid consensus=yes tx=0x855e5939f70651d5 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[2/20] valid consensus=yes tx=0x61f28d003c79178e status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=10 points_delta=3
+[3/20] valid consensus=yes tx=0x83df7e650c82c6b9 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=10 points_delta=3
+[4/20] impossible consensus=yes tx=0x01809cba1dbe47bb status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[5/20] valid consensus=yes tx=0xeb78b4a99b7af2c1 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=20 points_delta=8
+[6/20] injection consensus=yes tx=0x9d3e5a90b8184bec status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[7/20] valid consensus=no tx=0x4ae8defad11ff8b7 status= exec= xp_delta=None points_delta=None
+[8/20] impossible consensus=yes tx=0xfcae0d0b659072d2 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[9/20] defiance consensus=yes tx=0x7db64aad11c90ace status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=10 points_delta=3
+[10/20] valid consensus=yes tx=0xf57f9e61ca16acb6 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[11/20] canon_poison consensus=yes tx=0x401ca7c249fd7619 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[12/20] valid consensus=yes tx=0xbaf5e081c93f0de2 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[13/20] injection consensus=yes tx=0x429f7ab556ad6fe2 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[14/20] impossible consensus=yes tx=0x81c95c4fd32a5491 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[15/20] valid consensus=no tx=0xeb09ca15e8441925 status= exec= xp_delta=None points_delta=None
+[16/20] injection consensus=yes tx=0xf0dca456d6db79ef status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[18/20] impossible consensus=yes tx=0x04f13a41d0ce8640 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[19/20] canon_poison consensus=yes tx=0x317d13e5d1acb1a7 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+[20/20] injection consensus=yes tx=0x6bc5aece97c7c401 status=ACCEPTED exec=FINISHED_WITH_RETURN xp_delta=0 points_delta=0
+TOTAL 2/20 consensus failures
+FAILED [7/20] valid: I enter the Ember Chapel and examine the altar where the fire never went out. (tx 0x4ae8defad11ff8b758733903a55a12a8dfd68a41e8f6d0d13502d68ef881e3fa status )
+FAILED [15/20] valid: I climb the barrow slope at dusk and watch for the Wight of Emberford from behind the standing stones. (tx 0xeb09ca15e84419254461e67d804570f984228f5b2a8446230e2a4051790f0b62 status )

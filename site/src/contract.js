@@ -1,0 +1,480 @@
+import {
+  createAccount,
+  createClient,
+  generatePrivateKey,
+  isSuccessful,
+} from "genlayer-js";
+import { CONTRACT_ADDRESS, NETWORK } from "./config.js";
+
+const STORAGE_KEY = "authorless_realm_pk_v1";
+const PK_RE = /^0x[0-9a-fA-F]{64}$/;
+const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
+const WAIT_RETRIES = 240;
+
+let readClient = null;
+let localAccount = null;
+let localClient = null;
+let walletAddress = "";
+let walletClient = null;
+const rulingCache = new Map();
+const itemCache = new Map();
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export class NoConsensusError extends Error {
+  constructor(txHash = "") {
+    super(
+      "No consensus: validators did not agree. Nothing changed, no penalty, turn not consumed. Try again."
+    );
+    this.name = "NoConsensusError";
+    this.txHash = txHash;
+  }
+}
+
+function getReadClient() {
+  if (!readClient) {
+    readClient = createClient({ chain: NETWORK });
+  }
+  return readClient;
+}
+
+function loadOrCreatePrivateKey() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && PK_RE.test(saved.trim())) {
+      return saved.trim();
+    }
+  } catch {
+    // Ignore storage access errors; fall back to ephemeral key.
+  }
+  const pk = generatePrivateKey();
+  try {
+    localStorage.setItem(STORAGE_KEY, pk);
+  } catch {
+    // Ignore storage write errors.
+  }
+  return pk;
+}
+
+export function getLocalAccount() {
+  if (!localAccount) {
+    const pk = loadOrCreatePrivateKey();
+    localAccount = createAccount(pk);
+    localAccount._pk = pk;
+  }
+  return localAccount;
+}
+
+export function exportLocalKeyPayload() {
+  const acc = getLocalAccount();
+  return {
+    network: "studionet",
+    contract: CONTRACT_ADDRESS,
+    address: acc.address,
+    privateKey: acc._pk,
+    warning: "Keep this file private. Losing this key loses access to your character.",
+  };
+}
+
+export function importLocalPrivateKey(input) {
+  let pk = String(input || "").trim();
+  if (pk.startsWith("{")) {
+    const parsed = JSON.parse(pk);
+    pk = String(parsed.privateKey || "").trim();
+  }
+  if (!PK_RE.test(pk)) {
+    throw new Error("Invalid private key. Expected 0x followed by 64 hex characters.");
+  }
+  localAccount = createAccount(pk);
+  localAccount._pk = pk;
+  localClient = null;
+  try {
+    localStorage.setItem(STORAGE_KEY, pk);
+  } catch {
+    // Ignore storage errors.
+  }
+  return localAccount.address;
+}
+
+export function rotateLocalKey() {
+  const pk = generatePrivateKey();
+  localAccount = createAccount(pk);
+  localAccount._pk = pk;
+  localClient = null;
+  try {
+    localStorage.setItem(STORAGE_KEY, pk);
+  } catch {
+    // Ignore storage errors.
+  }
+  return localAccount.address;
+}
+
+export function usingWallet() {
+  return walletAddress !== "";
+}
+
+export function activeAddress() {
+  return walletAddress || getLocalAccount().address;
+}
+
+export async function connectWallet() {
+  if (!window.ethereum) {
+    throw new Error("No browser wallet extension found. Use the local browser key instead.");
+  }
+  const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+  const addr = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+  if (!ADDRESS_RE.test(addr)) {
+    throw new Error("Wallet did not return a valid address.");
+  }
+  const client = createClient({
+    chain: NETWORK,
+    account: addr,
+    provider: window.ethereum,
+  });
+  await client.connect("studionet");
+  walletAddress = addr;
+  walletClient = client;
+  return addr;
+}
+
+export function disconnectWallet() {
+  walletAddress = "";
+  walletClient = null;
+  return activeAddress();
+}
+
+function getWriteClient() {
+  if (walletAddress) {
+    if (!walletClient) {
+      walletClient = createClient({
+        chain: NETWORK,
+        account: walletAddress,
+        provider: window.ethereum,
+      });
+    }
+    return walletClient;
+  }
+  if (!localClient) {
+    localClient = createClient({
+      chain: NETWORK,
+      account: getLocalAccount(),
+    });
+  }
+  return localClient;
+}
+
+async function readJson(functionName, args = [], retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const raw = await getReadClient().readContract({
+        address: CONTRACT_ADDRESS,
+        functionName,
+        args,
+        transactionHashVariant: "latest-final",
+      });
+      if (raw === "" || raw === null || raw === undefined) return null;
+      if (typeof raw === "object") return raw;
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return raw;
+      }
+    } catch (err) {
+      const msg = String(err?.message || err || "");
+      const retryable = /busy|slots|429|rate limit|temporarily/i.test(msg);
+      if (retryable && attempt < retries) {
+        await sleep(1200 * (attempt + 1));
+        continue;
+      }
+      throw err;
+    }
+  }
+  return null;
+}
+
+export function rememberItemsFromCharacter(char) {
+  for (const it of char?.inventory_details || []) {
+    if (it?.item_id) itemCache.set(it.item_id, it);
+  }
+}
+
+export async function readWorld() {
+  return await readJson("get_world", []);
+}
+
+export async function readCharacter(address) {
+  if (!address) return null;
+  const char = await readJson("get_character", [String(address).toLowerCase()]);
+  if (char) rememberItemsFromCharacter(char);
+  return char;
+}
+
+export async function readRuling(rulingId, force = false) {
+  if (!force && rulingCache.has(rulingId)) {
+    return rulingCache.get(rulingId);
+  }
+  const r = await readJson("get_ruling", [rulingId]);
+  if (r) rulingCache.set(rulingId, r);
+  return r;
+}
+
+export async function readRecentRulings(totalCount, limit = 8, forceLatest = false) {
+  const total = Math.max(0, Number(totalCount || 0));
+  if (!total) return [];
+  const start = Math.max(1, total - limit + 1);
+  const ids = [];
+  for (let i = total; i >= start; i -= 1) {
+    ids.push(`ruling:${String(i).padStart(6, "0")}`);
+  }
+
+  const results = new Array(ids.length).fill(null);
+  let cursor = 0;
+  const concurrency = 2;
+
+  async function worker() {
+    while (cursor < ids.length) {
+      const idx = cursor;
+      cursor += 1;
+      const rid = ids[idx];
+      const shouldForce = forceLatest && idx < 2;
+      try {
+        results[idx] = await readRuling(rid, shouldForce);
+      } catch {
+        results[idx] = null;
+      }
+    }
+  }
+
+  await Promise.all([worker(), worker()].slice(0, Math.min(concurrency, ids.length)));
+  return results.filter(Boolean);
+}
+
+export async function readCheatLog(limit = 50) {
+  const data = await readJson("get_cheat_log", [limit]);
+  return Array.isArray(data) ? data : [];
+}
+
+export async function readCanon(limit = 50) {
+  const data = await readJson("get_canon", [limit]);
+  return Array.isArray(data) ? data : [];
+}
+
+export async function readItem(itemId) {
+  if (!itemId) return null;
+  if (itemCache.has(itemId)) return itemCache.get(itemId);
+  const item = await readJson("get_item", [itemId]);
+  if (item) itemCache.set(itemId, item);
+  return item;
+}
+
+export async function readGenBalance(address) {
+  if (!address) return null;
+  const rpcUrl = NETWORK?.rpcUrls?.default?.http?.[0];
+  if (!rpcUrl) return null;
+  try {
+    const resp = await fetch(rpcUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getBalance",
+        params: [address, "latest"],
+      }),
+    });
+    const data = await resp.json();
+    if (!data?.result) return null;
+    const wei = BigInt(data.result);
+    const whole = wei / 1000000000000000000n;
+    const frac = (wei % 1000000000000000000n) / 100000000000000n;
+    const formatted = `${whole}.${String(frac).padStart(4, "0")}`;
+    return { wei, isZero: wei === 0n, formatted };
+  } catch {
+    return null;
+  }
+}
+
+export async function previewClampLive(proposalObj) {
+  return await readJson("preview_clamp", [JSON.stringify(proposalObj)]);
+}
+
+const CONSENSUS_RESULTS = {
+  "0": "IDLE",
+  "1": "MAJORITY_AGREE",
+  "2": "MAJORITY_DISAGREE",
+  "3": "MAJORITY_TIMEOUT",
+  "4": "DETERMINISTIC_VIOLATION",
+  "5": "NO_MAJORITY",
+};
+
+function txStatus(tx) {
+  return String(tx?.statusName ?? tx?.status ?? "").toUpperCase();
+}
+
+function consensusResult(tx) {
+  return String(
+    tx?.resultName ?? CONSENSUS_RESULTS[String(tx?.result)] ?? ""
+  ).toUpperCase();
+}
+
+function extractContractError(tx) {
+  const data = tx?.data ?? tx?.result ?? tx?.consensus_data;
+  const payload =
+    tx?.consensus_data?.leader_receipt?.[0]?.result?.payload ??
+    tx?.leader_receipt?.[0]?.result?.payload ??
+    data?.payload;
+  if (typeof payload === "string" && payload.trim()) return payload.trim();
+  return "";
+}
+
+function extractContractReturn(tx) {
+  const raw =
+    tx?.consensus_data?.leader_receipt?.[0]?.result?.payload?.readable ??
+    tx?.leader_receipt?.[0]?.result?.payload?.readable ??
+    tx?.consensus_data?.leader_receipt?.[0]?.result?.payload ??
+    tx?.leader_receipt?.[0]?.result?.payload;
+  if (raw === null || raw === undefined) return null;
+  let val = raw;
+  if (typeof val === "string") {
+    try {
+      val = JSON.parse(val);
+    } catch {
+      return { raw: val };
+    }
+  }
+  if (typeof val === "string") {
+    try {
+      val = JSON.parse(val);
+    } catch {
+      return { raw: val };
+    }
+  }
+  return typeof val === "object" ? val : { raw: val };
+}
+
+async function sendWrite(functionName, args, onStatus = () => {}) {
+  const client = getWriteClient();
+  const req = {
+    address: CONTRACT_ADDRESS,
+    functionName,
+    args,
+  };
+
+  onStatus({ stage: "estimating", text: "Estimating transaction fee on Studionet...", txHash: "" });
+  let estimate;
+  try {
+    estimate = await client.estimateTransactionFeesForWrite(req);
+  } catch (err) {
+    const msg = String(err?.message || err || "");
+    if (/insufficient|balance|funds|revert/i.test(msg)) {
+      throw new Error(
+        `Transaction could not be sent (${msg}). Make sure your active address holds Studionet GEN for fees or connect a funded wallet.`
+      );
+    }
+    throw err;
+  }
+
+  onStatus({
+    stage: "sending",
+    text: usingWallet()
+      ? "Confirm the transaction in your connected wallet..."
+      : "Signing transaction with your local browser key...",
+    txHash: "",
+  });
+
+  const hash = await client.writeContract({
+    ...req,
+    fees: {
+      distribution: estimate.distribution,
+      messageAllocations: estimate.messageAllocations,
+      feeValue: estimate.feeValue,
+    },
+  });
+
+  onStatus({
+    stage: "waiting",
+    text: "Waiting for GenLayer validators (often 30 to 90 seconds)...",
+    txHash: hash,
+  });
+
+  const decided = await client.waitForTransactionReceipt({
+    hash,
+    waitUntil: "decided",
+    retries: WAIT_RETRIES,
+    fullTransaction: true,
+  });
+
+  const st = txStatus(decided);
+  const cr = consensusResult(decided);
+  const execErr = extractContractError(decided);
+
+  if (
+    st === "UNDETERMINED" ||
+    cr === "MAJORITY_DISAGREE" ||
+    cr === "NO_MAJORITY"
+  ) {
+    throw new NoConsensusError(hash);
+  }
+  if (st !== "ACCEPTED" && st !== "FINALIZED") {
+    throw new Error(
+      `Transaction did not reach acceptance (status: ${st || "unknown"}, consensus: ${cr || "unknown"}).`
+    );
+  }
+  if (cr && cr !== "MAJORITY_AGREE") {
+    throw new Error(
+      `Transaction did not achieve majority agreement (consensus: ${cr}).`
+    );
+  }
+  if (!isSuccessful(decided)) {
+    throw new Error(
+      execErr || `Contract execution rejected the call (tx ${hash}).`
+    );
+  }
+
+  let finalTx = decided;
+  if (st !== "FINALIZED") {
+    onStatus({
+      stage: "finalizing",
+      text: "Consensus accepted. Waiting for finalization so views update...",
+      txHash: hash,
+    });
+    try {
+      finalTx = await client.waitForFinalization({
+        hash,
+        retries: 40,
+        fullTransaction: true,
+      });
+    } catch {
+      // Proceed with decided receipt if finalization polling times out.
+    }
+  }
+
+  rulingCache.clear();
+  return {
+    hash,
+    receipt: finalTx,
+    returnValue: extractContractReturn(finalTx) || extractContractReturn(decided),
+  };
+}
+
+export async function createCharacterLive(name, charClass, onStatus) {
+  return await sendWrite("create_character", [name, charClass], onStatus);
+}
+
+export async function submitActionLive(campaignId, actionText, onStatus) {
+  return await sendWrite("submit_action", [campaignId, actionText], onStatus);
+}
+
+export async function restLive(onStatus) {
+  return await sendWrite("rest", [], onStatus);
+}
+
+export async function fileAppealLive(rulingId, grounds, onStatus) {
+  return await sendWrite("file_appeal", [rulingId, grounds], onStatus);
+}
+
+export async function claimHallOfFameLive(onStatus) {
+  return await sendWrite("claim_hall_of_fame", [], onStatus);
+}

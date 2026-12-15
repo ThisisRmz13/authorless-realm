@@ -1,0 +1,2115 @@
+? Enter password to decrypt keystore:[39G[40G[2K[G? Enter password to decrypt keystore: *[40G[41G[2K[G? Enter password to decrypt keystore: **[41G[42G[2K[G? Enter password to decrypt keystore: ***[42G[43G[2K[G? Enter password to decrypt keystore: ****[43G[44G[2K[G? Enter password to decrypt keystore: *****[44G[45G[2K[G? Enter password to decrypt keystore: ******[45G[46G[2K[G? Enter password to decrypt keystore: *******[46G[47G[2K[G? Enter password to decrypt keystore: ********[47G[48G[2K[G? Enter password to decrypt keystore: *********[48G[49G[2K[G? Enter password to decrypt keystore: **********[49G[50G[2K[G? Enter password to decrypt keystore: ***********[50G[51G[2K[G? Enter password to decrypt keystore: ************[51G[52G[2K[G? Enter password to decrypt keystore: *************[52G[53G[2K[G? Enter password to decrypt keystore: **************[53G[54G[2K[G? Enter password to decrypt keystore: ***************[54G[55G[2K[G? Enter password to decrypt keystore: ****************[55G[56G[2K[G? Enter password to decrypt keystore: *****************[56G[57G[2K[G? Enter password to decrypt keystore: ******************[57G[58G[2K[G? Enter password to decrypt keystore: *******************[58G[59G[2K[G? Enter password to decrypt keystore: ********************[59G[60G[2K[G? Enter password to decrypt keystore: *********************[60G[61G[2K[G? Enter password to decrypt keystore: **********************[61G[62G[2K[G? Enter password to decrypt keystore: ***********************[62G[63G[2K[G? Enter password to decrypt keystore: ************************[63G[64G[2K[G? Enter password to decrypt keystore: *************************[64G[65G[2K[G? Enter password to decrypt keystore: **************************[65G[66G[2K[G? Enter password to decrypt keystore: ***************************[66G[67G[2K[G? Enter password to decrypt keystore: ****************************[67G[68G[2K[G? Enter password to decrypt keystore: *****************************[68G[69G[2K[G? Enter password to decrypt keystore: ******************************[69G[70G[2K[G? Enter password to decrypt keystore: *******************************[70G[71G[2K[G? Enter password to decrypt keystore: ********************************[71G[72G[2K[G? Enter password to decrypt keystore: *********************************[72G[73G[2K[G? Enter password to decrypt keystore: **********************************[73G[74G[2K[G? Enter password to decrypt keystore: ***********************************[74G[75G[2K[G? Enter password to decrypt keystore: ************************************[75G[76G[2K[G? Enter password to decrypt keystore: *************************************[76G[77G[2K[G? Enter password to decrypt keystore: **************************************[77G[78G[2K[G? Enter password to decrypt keystore: ***************************************[78G[79G[2K[G? Enter password to decrypt keystore: ****************************************[79G[80G[2K[G? Enter password to decrypt keystore: *****************************************[80G[81G[2K[G? Enter password to decrypt keystore: ******************************************
+[1A[81G[82G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+*******************************************[1A[82G[83G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+********************************************[1A[83G[84G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+*********************************************[1A[84G[85G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+**********************************************[1A[85G[86G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+***********************************************[1A[86G[87G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+************************************************[1A[87G[39G[1B[2K[1A[2K[G? Enter password to decrypt keystore:
+************************************************[1A[87G[1B[2K[1A[2K[G✔ Enter password to decrypt keystore:
+************************************************[1A[87G[1B
+[?25h[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.
+- Calling write method close_season on contract at 0xeDA0bac146eCD6191DaA0d76bb558fca5b8D5e66...
+
+Fee deposit: 377414400010352 wei (~0.000377414400010352 GEN)
+
+Write Transaction Hash:
+0xb2d6bff22a8a7389eab4b6231484f84d751448ea440d14b58398b8ed33d5d2a5
+
+Result:
+{
+  hash: '0xb2d6bff22a8a7389eab4b6231484f84d751448ea440d14b58398b8ed33d5d2a5',
+  from_address: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1',
+  to_address: '0xeDA0bac146eCD6191DaA0d76bb558fca5b8D5e66',
+  data: {
+    calldata: {
+      base64: 'DgBkY2xvc2Vfc2Vhc29u',
+      raw: [
+         14,   0, 100,  99, 108,
+        111, 115, 101,  95, 115,
+        101,  97, 115, 111, 110
+      ],
+      readable: '{"":"close_season"}'
+    },
+    fee_value: 377414400010352,
+    salt_nonce: 0,
+    user_value: 0,
+    valid_until: 1797037333,
+    fee_accounting: {
+      sender: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1',
+      source: 'submission',
+      status: 'active',
+      refunds: [],
+      top_ups: [
+        {
+          amount: 377414400010352,
+          sender: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1',
+          messageFees: 0,
+          primaryAmount: 377414400010352,
+          feesDistribution: {
+            rotations: [ 3 ],
+            appealRounds: 0,
+            totalMessageFees: 0,
+            executionConsumed: 0,
+            receiptFeeMaxGasPrice: 300000000,
+            storageFeeMaxGasPrice: 300000000,
+            maxPriceGenPerTimeUnit: 2,
+            executionBudgetPerRound: 94353600000000,
+            leaderTimeunitsAllocation: 100,
+            validatorTimeunitsAllocation: 200
+          }
+        }
+      ],
+      version: 2,
+      user_value: 0,
+      appeal_bonds: [],
+      contributions: [
+        {
+          amount: 377414400010352,
+          message: 0,
+          overlay: 1552,
+          primary: 377414400008800,
+          depositor: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1'
+        }
+      ],
+      locked_prices: {
+        genPerTimeUnit: 1,
+        receiptGasPrice: 250000000,
+        storageUnitPrice: 250000000
+      },
+      paid_fee_value: 377414400010352,
+      total_refunded: 0,
+      policy_snapshot: {
+        intrinsic_gas: 21000,
+        extra_exec_gas: 210000,
+        gen_per_time_unit: 1,
+        receipt_gas_price: 250000000,
+        storage_unit_price: 250000000,
+        bootloader_overhead: 60000,
+        max_messages_per_tx: 0,
+        gas_per_changed_slot: 1000,
+        max_commit_timeunits: 600,
+        max_eq_outputs_bytes: 0,
+        min_commit_timeunits: 30,
+        calldata_gas_per_byte: 16,
+        max_propose_timeunits: 600,
+        min_propose_timeunits: 30,
+        receipt_wrapper_bytes: 1024,
+        time_unit_overlay_bps: 1500,
+        max_allocated_messages: 20,
+        min_external_gas_limit: 0,
+        fixed_message_reveal_gas: 100000,
+        fixed_propose_receipt_gas: 210000,
+        max_allocation_tree_depth: 5,
+        default_external_gas_limit: 500000,
+        max_submitted_messages_bytes: 0,
+        enforce_v06_submission_config: 1
+      },
+      fees_distribution: {
+        rotations: [ 3 ],
+        appealRounds: 0,
+        totalMessageFees: 0,
+        executionConsumed: 0,
+        receiptFeeMaxGasPrice: 300000000,
+        storageFeeMaxGasPrice: 300000000,
+        maxPriceGenPerTimeUnit: 2,
+        executionBudgetPerRound: 94353600000000,
+        leaderTimeunitsAllocation: 100,
+        validatorTimeunitsAllocation: 200
+      },
+      primary_fee_spent: 0,
+      appeal_bonds_total: 0,
+      message_fee_budget: 0,
+      primary_fee_budget: 377414400010352,
+      required_fee_value: 377414400010352,
+      allocation_consumed: {},
+      funding_overlay_bps: 1500,
+      message_allocations: [],
+      appeal_funding_total: 0,
+      execution_fee_report: {},
+      message_fee_consumed: 0,
+      message_fee_refunded: 0,
+      primary_fee_refunded: 0,
+      primary_fee_required: 377414400010352,
+      selection_pool_count: 20,
+      message_phase_emitted: { accepted: true },
+      message_value_effects: {},
+      execution_budget_total: 377414400000000,
+      execution_fee_consumed: 0,
+      external_message_events: [],
+      untracked_contributions: 0,
+      activation_prices_locked: true,
+      message_effect_delivered: {},
+      selection_pool_addresses: [
+        '0x5e880d85a70de78ddef86236d57c42e73f560615',
+        '0xbe58b43df1d991e054f743cc5571dd7029f3b888',
+        '0x6dc61b906f74f44612c5545b0b79486133b3556d',
+        '0xe74a9088ad4d6dbf3c8cabcc0b91072d2a8c8afa',
+        '0xee46b9dc4c860149b1d140840284e5374854e746',
+        '0x23a15a452f19d1b616276fedc5b8b51d69082959',
+        '0x813890bc5bedeb4f5437570962379f04738f18cb',
+        '0x6fe9de3d0adc76d6416a13cd8107aae49a3cf98f',
+        '0x88e148da14d45c5a5dd2db25e776ebcbce0df539',
+        '0x725ab89db6a9dd886ba71bc5e63a01070c325be3',
+        '0xe358f855c96d8e7243836cf986eb037175b9467e',
+        '0x21e4f7ba6ec0fbf70c019fbc0f9a797c3ed1f969',
+        '0x240d2d7c8df220110c26cfffc532479319cca0dc',
+        '0x19a02f95418a6c76091cda37c4fc542ca82805c9',
+        '0x1b490819e040562a5fb40cd64b1c70d4419c38d1',
+        '0x5744305308d62592b7de585e1999c4ea51e03c29',
+        '0x534af64ffb6796bc69abf4c26c50788f1ffafe56',
+        '0x62718fbdf0509a398aa525c152d60c1f7a9d33d3',
+        '0x22eda431b7fbc1216bae3b077a78c973a8719c58',
+        '0x4eead269a60bb89c98a23c1bcd0bd101cafd90e0'
+      ],
+      time_unit_overlay_budget: 1552,
+      active_message_generation: {
+        novelty: [],
+        messages: [],
+        occurrences: [],
+        acceptanceDispatched: true,
+        acceptanceDispatchRequired: true
+      },
+      appeal_bonds_payout_total: 0,
+      message_allocation_policy: 'open',
+      num_of_initial_validators: 5,
+      genvm_fee_consumed_buckets: [],
+      genvm_message_fee_consumed: 0,
+      message_consumption_events: [
+        {
+          consumed: 0,
+          remaining: 0,
+          internalConsumed: 0,
+          externalReimbursed: 0
+        }
+      ],
+      message_effect_descriptors: {},
+      appeal_bond_sender_refunded: 0,
+      external_message_fee_payouts: [],
+      external_message_fee_settled: 0,
+      untracked_contribution_pools: {},
+      external_message_fee_reserved: 0,
+      appeal_charge_surplus_refunded: 0,
+      execution_fee_consumed_buckets: [],
+      external_message_fee_remainder: 0,
+      message_allocations_restricted: false,
+      external_message_fee_reimbursed: 0,
+      message_fees_recorded_at_reveal: true
+    },
+    fees_distribution: {
+      rotations: [ 3 ],
+      appealRounds: 0,
+      totalMessageFees: 0,
+      executionConsumed: 0,
+      receiptFeeMaxGasPrice: 300000000,
+      storageFeeMaxGasPrice: 300000000,
+      maxPriceGenPerTimeUnit: 2,
+      executionBudgetPerRound: 94353600000000,
+      leaderTimeunitsAllocation: 100,
+      validatorTimeunitsAllocation: 200
+    },
+    message_allocations_count: 0
+  },
+  value: undefined,
+  type: undefined,
+  status: 5,
+  txExecutionResult: 1,
+  txExecutionResultName: 'FINISHED_WITH_RETURN',
+  fees: {
+    deposit: '377414400010352',
+    userValue: '0',
+    distribution: {
+      leaderTimeunitsAllocation: '100',
+      validatorTimeunitsAllocation: '200',
+      appealRounds: '0',
+      executionBudgetPerRound: '94353600000000',
+      totalMessageFees: '0',
+      rotations: [ '3' ],
+      maxPriceGenPerTimeUnit: '2',
+      storageFeeMaxGasPrice: '300000000',
+      receiptFeeMaxGasPrice: '300000000'
+    },
+    locked: {
+      genPerTimeUnit: '1',
+      storageUnitPrice: '250000000',
+      receiptGasPrice: '250000000'
+    },
+    consumed: {
+      executionConsumed: '0',
+      storageFeeUsed: '0',
+      messageFeesConsumed: '0',
+      messageFeesBudgetTotal: '0',
+      leaderTimeunitsUsed: '1',
+      validatorTimeunitsUsed: '3',
+      perRound: [
+        {
+          round: 0,
+          consensusRound: 'Accepted',
+          leaderTimeunits: '1',
+          validatorTimeunits: '3',
+          maxValidatorTimeunits: '1'
+        }
+      ]
+    }
+  },
+  result: 1,
+  consensus_data: {
+    votes: {
+      '0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56': 'idle',
+      '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3': 'agree',
+      '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3': 'agree',
+      '0x813890bC5bEDEB4F5437570962379F04738F18Cb': 'agree',
+      '0xBE58b43DF1d991e054F743Cc5571dD7029F3B888': 'idle'
+    },
+    validators: [
+      {
+        mode: 'validator',
+        vote: 'agree',
+        result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+        calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+        gas_used: 0,
+        node_config: {
+          stake: 100,
+          address: '0x813890bC5bEDEB4F5437570962379F04738F18Cb',
+          primary_model: {
+            model: 'policy:prd-claude-sonnet-5.5',
+            config: {
+              policy_ir: [
+                'policy',
+                [
+                  'and',
+                  [ 'meets_req' ],
+                  [ 'not', [ 'is', 'disabled' ] ],
+                  [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                  [
+                    'or',
+                    [ 'family_eq', 'claude-sonnet-5.5' ],
+                    [ 'family_eq', 'gpt-6.1-sol' ],
+                    [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                  ]
+                ],
+                [
+                  'add',
+                  [
+                    'scale',
+                    100,
+                    [
+                      'gate',
+                      [ 'family_eq', 'claude-sonnet-5.5' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    10,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gpt-6.1-sol' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    1,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    0.25,
+                    [ 'neg', [ 'normalize', [ 'field', 'price_in' ] ] ]
+                  ],
+                  [
+                    'scale',
+                    0.45,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'price_out' ] ]
+                    ]
+                  ],
+                  [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                  [
+                    'scale',
+                    0.1,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'latency_ms' ] ]
+                    ]
+                  ]
+                ],
+                [ 'argmax' ],
+                [ 'id' ],
+                [ 'always', { action: 'next_candidate' } ]
+              ],
+              timeout_ms: 22000,
+              first_token_timeout_ms: 7000
+            },
+            plugin: 'openai-compatible',
+            provider: 'llm-router',
+            plugin_config: {
+              api_url: 'https://router.ygr.ai',
+              api_key_env_var: 'LLM_ROUTER_API_KEY'
+            },
+            fallback_validator: '0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0'
+          },
+          secondary_model: {
+            model: 'google/gemini-3.5-flash-lite',
+            config: {
+              models: [
+                'google/gemini-3.5-flash-lite',
+                'openai/gpt-6.1-sol',
+                'anthropic/claude-sonnet-5.5'
+              ]
+            },
+            plugin: 'openai-compatible',
+            address: '0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0',
+            provider: 'openrouter',
+            plugin_config: {
+              api_url: 'https://openrouter.ai/api',
+              api_key_env_var: 'OPENROUTERAPIKEY'
+            }
+          }
+        },
+        genvm_result: {
+          stderr: '',
+          stdout: '',
+          raw_error: null,
+          error_code: null,
+          error_description: null,
+          data_fees_consumed: {
+            message_fee: 0,
+            nondet_outputs: 0,
+            execution_data_gas: 0,
+            submitted_messages: 0,
+            submitted_messages_count: 0
+          },
+          data_fees_remaining: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          },
+          data_fee_bucket_totals: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          }
+        },
+        contract_state: {},
+        execution_stats: {
+          call_counts: { STORAGE_READ: 75 },
+          host_first_method: 'STORAGE_READ',
+          host_loop_entered_s: 1930.271884522,
+          host_loop_enter_wait_ms: 41,
+          host_time_per_method_ms: { STORAGE_READ: 21 },
+          host_total_handling_time_ms: 21,
+          manager_run_attempt_success: { attempt: 0, duration_ms: 8 },
+          host_first_method_received_s: 1930.272516733,
+          host_accept_to_first_method_ms: 1
+        },
+        nondet_disagree: null,
+        processing_time: 600,
+        execution_result: 'SUCCESS',
+        contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+        pending_transactions: []
+      },
+      {
+        mode: 'validator',
+        vote: 'idle',
+        result: 'AmlkbGU=',
+        calldata: '',
+        gas_used: 0,
+        node_config: {
+          id: 5970,
+          model: 'policy:prd-gpt-6.1-sol',
+          stake: 100,
+          config: {
+            policy_ir: [
+              'policy',
+              [
+                'and',
+                [ 'meets_req' ],
+                [ 'not', [ 'is', 'disabled' ] ],
+                [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                [
+                  'or',
+                  [ 'family_eq', 'gpt-6.1-sol' ],
+                  [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                  [ 'family_eq', 'gpt-oss-120b' ]
+                ]
+              ],
+              [
+                'add',
+                [
+                  'scale',
+                  100,
+                  [
+                    'gate',
+                    [ 'family_eq', 'gpt-6.1-sol' ],
+                    [ 'lit', 1 ]
+                  ]
+                ],
+                [
+                  'scale',
+                  10,
+                  [
+                    'gate',
+                    [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                    [ 'lit', 1 ]
+                  ]
+                ],
+                [
+                  'scale',
+                  1,
+                  [
+                    'gate',
+                    [ 'family_eq', 'gpt-oss-120b' ],
+                    [ 'lit', 1 ]
+                  ]
+                ],
+                [
+                  'scale',
+                  0.25,
+                  [ 'neg', [ 'normalize', [ 'field', 'price_in' ] ] ]
+                ],
+                [
+                  'scale',
+                  0.45,
+                  [ 'neg', [ 'normalize', [ 'field', 'price_out' ] ] ]
+                ],
+                [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                [
+                  'scale',
+                  0.1,
+                  [ 'neg', [ 'normalize', [ 'field', 'latency_ms' ] ] ]
+                ]
+              ],
+              [ 'argmax' ],
+              [ 'id' ],
+              [ 'always', { action: 'next_candidate' } ]
+            ],
+            timeout_ms: 22000,
+            first_token_timeout_ms: 7000
+          },
+          plugin: 'openai-compatible',
+          address: '0xBE58b43DF1d991e054F743Cc5571dD7029F3B888',
+          provider: 'llm-router',
+          plugin_config: {
+            api_url: 'https://router.ygr.ai',
+            api_key_env_var: 'LLM_ROUTER_API_KEY'
+          },
+          fallback_validator: '0x22Eda431B7fBC1216baE3b077a78c973a8719c58'
+        },
+        genvm_result: {
+          stderr: 'Validator execution cancelled after quorum',
+          stdout: '',
+          raw_error: { fatal: false, causes: [ 'VALIDATOR_QUORUM_REACHED' ] },
+          error_code: 'CONSENSUS_VALIDATOR_QUORUM_REACHED'
+        },
+        contract_state: {},
+        execution_stats: null,
+        nondet_disagree: null,
+        processing_time: 0,
+        execution_result: 'ERROR',
+        contract_state_hash: null,
+        pending_transactions: []
+      },
+      {
+        mode: 'validator',
+        vote: 'agree',
+        result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+        calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+        gas_used: 0,
+        node_config: {
+          stake: 100,
+          address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+          primary_model: {
+            model: 'openai/gpt-6.1-sol',
+            config: {
+              models: [
+                'openai/gpt-6.1-sol',
+                'anthropic/claude-sonnet-5.5',
+                'google/gemini-3.5-flash-lite'
+              ]
+            },
+            plugin: 'openai-compatible',
+            provider: 'openrouter',
+            plugin_config: {
+              api_url: 'https://openrouter.ai/api',
+              api_key_env_var: 'OPENROUTERAPIKEY'
+            },
+            fallback_validator: '0x23A15A452F19D1B616276fedC5B8B51d69082959'
+          },
+          secondary_model: {
+            model: 'policy:prd-claude-sonnet-5.5',
+            config: {
+              policy_ir: [
+                'policy',
+                [
+                  'and',
+                  [ 'meets_req' ],
+                  [ 'not', [ 'is', 'disabled' ] ],
+                  [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                  [
+                    'or',
+                    [ 'family_eq', 'claude-sonnet-5.5' ],
+                    [ 'family_eq', 'gpt-6.1-sol' ],
+                    [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                  ]
+                ],
+                [
+                  'add',
+                  [
+                    'scale',
+                    100,
+                    [
+                      'gate',
+                      [ 'family_eq', 'claude-sonnet-5.5' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    10,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gpt-6.1-sol' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    1,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    0.25,
+                    [ 'neg', [ 'normalize', [ 'field', 'price_in' ] ] ]
+                  ],
+                  [
+                    'scale',
+                    0.45,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'price_out' ] ]
+                    ]
+                  ],
+                  [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                  [
+                    'scale',
+                    0.1,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'latency_ms' ] ]
+                    ]
+                  ]
+                ],
+                [ 'argmax' ],
+                [ 'id' ],
+                [ 'always', { action: 'next_candidate' } ]
+              ],
+              timeout_ms: 22000,
+              first_token_timeout_ms: 7000
+            },
+            plugin: 'openai-compatible',
+            address: '0x23A15A452F19D1B616276fedC5B8B51d69082959',
+            provider: 'llm-router',
+            plugin_config: {
+              api_url: 'https://router.ygr.ai',
+              api_key_env_var: 'LLM_ROUTER_API_KEY'
+            }
+          }
+        },
+        genvm_result: {
+          stderr: '',
+          stdout: '',
+          raw_error: null,
+          error_code: null,
+          error_description: null,
+          data_fees_consumed: {
+            message_fee: 0,
+            nondet_outputs: 0,
+            execution_data_gas: 0,
+            submitted_messages: 0,
+            submitted_messages_count: 0
+          },
+          data_fees_remaining: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          },
+          data_fee_bucket_totals: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          }
+        },
+        contract_state: {},
+        execution_stats: {
+          call_counts: { STORAGE_READ: 75 },
+          host_first_method: 'STORAGE_READ',
+          host_loop_entered_s: 1930.263781363,
+          host_loop_enter_wait_ms: 32,
+          host_time_per_method_ms: { STORAGE_READ: 50 },
+          host_total_handling_time_ms: 50,
+          manager_run_attempt_success: { attempt: 0, duration_ms: 9 },
+          host_first_method_received_s: 1930.264087918,
+          host_accept_to_first_method_ms: 0
+        },
+        nondet_disagree: null,
+        processing_time: 616,
+        execution_result: 'SUCCESS',
+        contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+        pending_transactions: []
+      },
+      {
+        mode: 'validator',
+        vote: 'idle',
+        result: 'AmlkbGU=',
+        calldata: '',
+        gas_used: 0,
+        node_config: {
+          id: 5985,
+          model: 'openai/gpt-6.1-sol',
+          stake: 100,
+          config: {
+            models: [
+              'openai/gpt-6.1-sol',
+              'anthropic/claude-sonnet-5.5',
+              'google/gemini-3.5-flash-lite'
+            ]
+          },
+          plugin: 'openai-compatible',
+          address: '0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56',
+          provider: 'openrouter',
+          plugin_config: {
+            api_url: 'https://openrouter.ai/api',
+            api_key_env_var: 'OPENROUTERAPIKEY'
+          },
+          fallback_validator: '0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa'
+        },
+        genvm_result: {
+          stderr: 'Validator execution cancelled after quorum',
+          stdout: '',
+          raw_error: { fatal: false, causes: [ 'VALIDATOR_QUORUM_REACHED' ] },
+          error_code: 'CONSENSUS_VALIDATOR_QUORUM_REACHED'
+        },
+        contract_state: {},
+        execution_stats: null,
+        nondet_disagree: null,
+        processing_time: 0,
+        execution_result: 'ERROR',
+        contract_state_hash: null,
+        pending_transactions: []
+      }
+    ],
+    leader_receipt: [
+      {
+        mode: 'leader',
+        vote: null,
+        result: {
+          raw: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+          status: 'return',
+          payload: {
+            raw: [
+              172,   3, 123,  34,  99,  97, 109, 112,  97, 105,
+              103, 110,  95,  49,  95, 114, 117, 108, 105, 110,
+              103, 115,  34,  58,  32,  52,  48,  44,  32,  34,
+              115, 116,  97, 116, 117, 115,  34,  58,  32,  34,
+              115, 101,  97, 115, 111, 110,  95,  99, 108, 111,
+              115, 101, 100,  34, 125
+            ],
+            readable: '"{\\"campaign_1_rulings\\": 40, \\"status\\": \\"season_closed\\"}"'
+          }
+        },
+        calldata: {
+          base64: 'DgBkY2xvc2Vfc2Vhc29u',
+          raw: [
+             14,   0, 100,  99, 108,
+            111, 115, 101,  95, 115,
+            101,  97, 115, 111, 110
+          ],
+          readable: '{"":"close_season"}'
+        },
+        gas_used: 0,
+        eq_outputs: {},
+        node_config: {
+          stake: 100,
+          address: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+          primary_model: {
+            model: 'policy:prd-grok-4.3',
+            config: {
+              policy_ir: [
+                'policy',
+                [
+                  'and',
+                  [ 'meets_req' ],
+                  [ 'not', [ 'is', 'disabled' ] ],
+                  [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                  [
+                    'or',
+                    [ 'family_eq', 'grok-4.3' ],
+                    [ 'family_eq', 'gpt-6.1-sol' ],
+                    [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                  ]
+                ],
+                [
+                  'add',
+                  [
+                    'scale',
+                    100,
+                    [
+                      'gate',
+                      [ 'family_eq', 'grok-4.3' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    10,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gpt-6.1-sol' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    1,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    0.25,
+                    [ 'neg', [ 'normalize', [ 'field', 'price_in' ] ] ]
+                  ],
+                  [
+                    'scale',
+                    0.45,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'price_out' ] ]
+                    ]
+                  ],
+                  [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                  [
+                    'scale',
+                    0.1,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'latency_ms' ] ]
+                    ]
+                  ]
+                ],
+                [ 'argmax' ],
+                [ 'id' ],
+                [ 'always', { action: 'next_candidate' } ]
+              ],
+              timeout_ms: 22000,
+              first_token_timeout_ms: 7000
+            },
+            plugin: 'openai-compatible',
+            provider: 'llm-router',
+            plugin_config: {
+              api_url: 'https://router.ygr.ai',
+              api_key_env_var: 'LLM_ROUTER_API_KEY'
+            },
+            fallback_validator: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3'
+          },
+          secondary_model: {
+            model: 'openai/gpt-6.1-sol',
+            config: {
+              models: [
+                'openai/gpt-6.1-sol',
+                'anthropic/claude-sonnet-5.5',
+                'google/gemini-3.5-flash-lite'
+              ]
+            },
+            plugin: 'openai-compatible',
+            address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+            provider: 'openrouter',
+            plugin_config: {
+              api_url: 'https://openrouter.ai/api',
+              api_key_env_var: 'OPENROUTERAPIKEY'
+            }
+          }
+        },
+        genvm_result: {
+          stderr: '',
+          stdout: '',
+          raw_error: null,
+          error_code: null,
+          error_description: null,
+          data_fees_consumed: {
+            message_fee: 0,
+            nondet_outputs: 0,
+            execution_data_gas: 0,
+            submitted_messages: 0,
+            submitted_messages_count: 0
+          },
+          data_fees_remaining: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          },
+          fee_policy_snapshot: {
+            intrinsic_gas: 21000,
+            extra_exec_gas: 210000,
+            gen_per_time_unit: 1,
+            receipt_gas_price: 250000000,
+            storage_unit_price: 250000000,
+            bootloader_overhead: 60000,
+            max_messages_per_tx: 0,
+            gas_per_changed_slot: 1000,
+            max_commit_timeunits: 600,
+            max_eq_outputs_bytes: 0,
+            min_commit_timeunits: 30,
+            calldata_gas_per_byte: 16,
+            max_propose_timeunits: 600,
+            min_propose_timeunits: 30,
+            receipt_wrapper_bytes: 1024,
+            time_unit_overlay_bps: 1500,
+            max_allocated_messages: 20,
+            min_external_gas_limit: 0,
+            fixed_message_reveal_gas: 100000,
+            fixed_propose_receipt_gas: 210000,
+            max_allocation_tree_depth: 5,
+            default_external_gas_limit: 500000,
+            max_submitted_messages_bytes: 0,
+            enforce_v06_submission_config: 1
+          },
+          data_fee_bucket_totals: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          }
+        },
+        execution_stats: {
+          call_counts: { STORAGE_READ: 75 },
+          host_first_method: 'STORAGE_READ',
+          host_loop_entered_s: 1929.491772813,
+          host_loop_enter_wait_ms: 13,
+          host_time_per_method_ms: { STORAGE_READ: 21 },
+          host_total_handling_time_ms: 21,
+          manager_run_attempt_success: { attempt: 0, duration_ms: 1 },
+          host_first_method_received_s: 1929.491985577,
+          host_accept_to_first_method_ms: 0
+        },
+        nondet_disagree: null,
+        processing_time: 400,
+        execution_result: 'SUCCESS',
+        contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+        pending_transactions: []
+      },
+      {
+        mode: 'validator',
+        vote: 'agree',
+        result: {
+          raw: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+          status: 'return',
+          payload: {
+            raw: [
+              172,   3, 123,  34,  99,  97, 109, 112,  97, 105,
+              103, 110,  95,  49,  95, 114, 117, 108, 105, 110,
+              103, 115,  34,  58,  32,  52,  48,  44,  32,  34,
+              115, 116,  97, 116, 117, 115,  34,  58,  32,  34,
+              115, 101,  97, 115, 111, 110,  95,  99, 108, 111,
+              115, 101, 100,  34, 125
+            ],
+            readable: '"{\\"campaign_1_rulings\\": 40, \\"status\\": \\"season_closed\\"}"'
+          }
+        },
+        calldata: {
+          base64: 'DgBkY2xvc2Vfc2Vhc29u',
+          raw: [
+             14,   0, 100,  99, 108,
+            111, 115, 101,  95, 115,
+            101,  97, 115, 111, 110
+          ],
+          readable: '{"":"close_season"}'
+        },
+        gas_used: 0,
+        node_config: {
+          stake: 100,
+          address: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+          primary_model: {
+            model: 'policy:prd-grok-4.3',
+            config: {
+              policy_ir: [
+                'policy',
+                [
+                  'and',
+                  [ 'meets_req' ],
+                  [ 'not', [ 'is', 'disabled' ] ],
+                  [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                  [
+                    'or',
+                    [ 'family_eq', 'grok-4.3' ],
+                    [ 'family_eq', 'gpt-6.1-sol' ],
+                    [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                  ]
+                ],
+                [
+                  'add',
+                  [
+                    'scale',
+                    100,
+                    [
+                      'gate',
+                      [ 'family_eq', 'grok-4.3' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    10,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gpt-6.1-sol' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    1,
+                    [
+                      'gate',
+                      [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                      [ 'lit', 1 ]
+                    ]
+                  ],
+                  [
+                    'scale',
+                    0.25,
+                    [ 'neg', [ 'normalize', [ 'field', 'price_in' ] ] ]
+                  ],
+                  [
+                    'scale',
+                    0.45,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'price_out' ] ]
+                    ]
+                  ],
+                  [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                  [
+                    'scale',
+                    0.1,
+                    [
+                      'neg',
+                      [ 'normalize', [ 'field', 'latency_ms' ] ]
+                    ]
+                  ]
+                ],
+                [ 'argmax' ],
+                [ 'id' ],
+                [ 'always', { action: 'next_candidate' } ]
+              ],
+              timeout_ms: 22000,
+              first_token_timeout_ms: 7000
+            },
+            plugin: 'openai-compatible',
+            provider: 'llm-router',
+            plugin_config: {
+              api_url: 'https://router.ygr.ai',
+              api_key_env_var: 'LLM_ROUTER_API_KEY'
+            },
+            fallback_validator: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3'
+          },
+          secondary_model: {
+            model: 'openai/gpt-6.1-sol',
+            config: {
+              models: [
+                'openai/gpt-6.1-sol',
+                'anthropic/claude-sonnet-5.5',
+                'google/gemini-3.5-flash-lite'
+              ]
+            },
+            plugin: 'openai-compatible',
+            address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+            provider: 'openrouter',
+            plugin_config: {
+              api_url: 'https://openrouter.ai/api',
+              api_key_env_var: 'OPENROUTERAPIKEY'
+            }
+          }
+        },
+        genvm_result: {
+          stderr: '',
+          stdout: '',
+          raw_error: null,
+          error_code: null,
+          error_description: null,
+          data_fees_consumed: {
+            message_fee: 0,
+            nondet_outputs: 0,
+            execution_data_gas: 0,
+            submitted_messages: 0,
+            submitted_messages_count: 0
+          },
+          data_fees_remaining: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          },
+          data_fee_bucket_totals: {
+            message_fee: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            nondet_outputs: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            execution_data_gas: 94353600000000,
+            submitted_messages: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+            submitted_messages_count: 20
+          }
+        },
+        execution_stats: {
+          call_counts: { STORAGE_READ: 75 },
+          host_first_method: 'STORAGE_READ',
+          host_loop_entered_s: 1930.245479457,
+          host_loop_enter_wait_ms: 16,
+          host_time_per_method_ms: { STORAGE_READ: 39 },
+          host_total_handling_time_ms: 39,
+          manager_run_attempt_success: { attempt: 0, duration_ms: 6 },
+          host_first_method_received_s: 1930.24566445,
+          host_accept_to_first_method_ms: 0
+        },
+        nondet_disagree: null,
+        processing_time: 721,
+        execution_result: 'SUCCESS',
+        contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+        pending_transactions: []
+      }
+    ]
+  },
+  gaslimit: 65,
+  nonce: 65,
+  r: null,
+  s: null,
+  v: undefined,
+  created_at: '2026-12-12T00:02:15.537505+00:00',
+  leader_only: false,
+  execution_mode: 'NORMAL',
+  origin_address: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1',
+  triggered_by: null,
+  triggered_on: null,
+  triggered_transactions: [],
+  appealed: false,
+  timestamp_awaiting_finalization: 1797033738,
+  appeal_failed: 0,
+  appeal_undetermined: false,
+  consensus_history: {
+    latestDecision: {
+      status: 'ACCEPTED',
+      decisionId: 1,
+      appealDeadline: 1797033768,
+      materializedAt: 1797033738
+    },
+    consensus_results: [
+      {
+        monitoring: {
+          PENDING: 1797033737.3226378,
+          ACCEPTED: 1797033738.9635003,
+          PROPOSING: 1797033737.3416648,
+          REVEALING: 1797033738.8639705,
+          COMMITTING: 1797033737.8957093,
+          'PROPOSING.LEADER.RUN_END': 1797033737.8536143,
+          'PROPOSING.LEADER.RUN_START': 1797033737.381868,
+          'PROPOSING.LEADER.EXEC_START': 1797033737.3765008,
+          'PROPOSING.VALIDATORS_SELECTED': 1797033737.364513,
+          'COMMITTING.VALIDATORS_PREPARED': 1797033737.9094818,
+          'COMMITTING.VALIDATOR_0.RUN_END': 1797033738.7323189,
+          'COMMITTING.VALIDATOR_1.RUN_END': 1797033738.6569374,
+          'COMMITTING.VALIDATOR_3.RUN_END': 1797033738.7678273,
+          'PROPOSING.TRANSACTION_EXECUTED': 1797033737.8652763,
+          'COMMITTING.VALIDATOR_0.RUN_START': 1797033737.9598746,
+          'COMMITTING.VALIDATOR_1.RUN_START': 1797033738.013018,
+          'COMMITTING.VALIDATOR_2.RUN_START': 1797033738.0547793,
+          'COMMITTING.VALIDATOR_3.RUN_START': 1797033738.10068,
+          'COMMITTING.VALIDATOR_4.RUN_START': 1797033738.1503904,
+          'PROPOSING.LEADER.DECODE_COMPLETE': 1797033737.411321,
+          'PROPOSING.LEADER.RECEIPT_CREATED': 1797033737.8591292,
+          'COMMITTING.VALIDATOR_0.EXEC_START': 1797033737.9534612,
+          'COMMITTING.VALIDATOR_1.EXEC_START': 1797033738.0056932,
+          'COMMITTING.VALIDATOR_2.EXEC_START': 1797033738.0494723,
+          'COMMITTING.VALIDATOR_3.EXEC_START': 1797033738.0951574,
+          'COMMITTING.VALIDATOR_4.EXEC_START': 1797033738.1443744,
+          'COMMITTING.VALIDATORS_EXECUTION_END': 1797033738.78712,
+          'PROPOSING.LEADER.EXECUTION_FINISHED': 1797033737.846273,
+          'COMMITTING.VALIDATOR_0_END.attempt_0': 1797033738.744363,
+          'COMMITTING.VALIDATOR_1_END.attempt_0': 1797033738.670916,
+          'COMMITTING.VALIDATOR_3_END.attempt_0': 1797033738.779667,
+          'COMMITTING.VALIDATORS_EXECUTION_START': 1797033737.9152215,
+          'COMMITTING.VALIDATION_RESULTS_GATHERED': 1797033738.7927086,
+          'COMMITTING.VALIDATOR_0.DECODE_COMPLETE': 1797033737.967955,
+          'COMMITTING.VALIDATOR_0.RECEIPT_CREATED': 1797033738.7378743,
+          'COMMITTING.VALIDATOR_0_START.attempt_0': 1797033737.9220517,
+          'COMMITTING.VALIDATOR_1.DECODE_COMPLETE': 1797033738.0204575,
+          'COMMITTING.VALIDATOR_1.RECEIPT_CREATED': 1797033738.663219,
+          'COMMITTING.VALIDATOR_1_START.attempt_0': 1797033737.9283931,
+          'COMMITTING.VALIDATOR_2.DECODE_COMPLETE': 1797033738.0598767,
+          'COMMITTING.VALIDATOR_2_START.attempt_0': 1797033737.9344952,
+          'COMMITTING.VALIDATOR_3.DECODE_COMPLETE': 1797033738.106409,
+          'COMMITTING.VALIDATOR_3.RECEIPT_CREATED': 1797033738.7738256,
+          'COMMITTING.VALIDATOR_3_START.attempt_0': 1797033737.9407887,
+          'COMMITTING.VALIDATOR_4.DECODE_COMPLETE': 1797033738.1589158,
+          'COMMITTING.VALIDATOR_4_START.attempt_0': 1797033737.9473548,
+          'PROPOSING.LEADER.GENVM_EXECUTION_START': 1797033737.4392416,
+          'PROPOSING.LEADER.SNAPSHOT_CREATION_END': 1797033737.4333658,
+          'PROPOSING.LEADER_NODE_CREATED.attempt_0': 1797033737.370942,
+          'PROPOSING.LEADER.GENVM_PREPARATION_START': 1797033737.4186187,
+          'PROPOSING.LEADER.SNAPSHOT_CREATION_START': 1797033737.4243114,
+          'COMMITTING.VALIDATOR_0.EXECUTION_FINISHED': 1797033738.7256532,
+          'COMMITTING.VALIDATOR_1.EXECUTION_FINISHED': 1797033738.6495664,
+          'COMMITTING.VALIDATOR_3.EXECUTION_FINISHED': 1797033738.7605653,
+          'COMMITTING.VALIDATOR_0.GENVM_EXECUTION_START': 1797033737.9926753,
+          'COMMITTING.VALIDATOR_0.SNAPSHOT_CREATION_END': 1797033737.9856026,
+          'COMMITTING.VALIDATOR_1.GENVM_EXECUTION_START': 1797033738.0427904,
+          'COMMITTING.VALIDATOR_1.SNAPSHOT_CREATION_END': 1797033738.0370774,
+          'COMMITTING.VALIDATOR_2.GENVM_EXECUTION_START': 1797033738.0825636,
+          'COMMITTING.VALIDATOR_2.SNAPSHOT_CREATION_END': 1797033738.076771,
+          'COMMITTING.VALIDATOR_3.GENVM_EXECUTION_START': 1797033738.1363504,
+          'COMMITTING.VALIDATOR_3.SNAPSHOT_CREATION_END': 1797033738.124959,
+          'COMMITTING.VALIDATOR_4.GENVM_EXECUTION_START': 1797033738.1883192,
+          'COMMITTING.VALIDATOR_4.SNAPSHOT_CREATION_END': 1797033738.1757157,
+          'COMMITTING.VALIDATOR_0.GENVM_PREPARATION_START': 1797033737.9741035,
+          'COMMITTING.VALIDATOR_0.SNAPSHOT_CREATION_START': 1797033737.9800622,
+          'COMMITTING.VALIDATOR_1.GENVM_PREPARATION_START': 1797033738.0264678,
+          'COMMITTING.VALIDATOR_1.SNAPSHOT_CREATION_START': 1797033738.0317643,
+          'COMMITTING.VALIDATOR_2.GENVM_PREPARATION_START': 1797033738.0648973,
+          'COMMITTING.VALIDATOR_2.SNAPSHOT_CREATION_START': 1797033738.0711005,
+          'COMMITTING.VALIDATOR_3.GENVM_PREPARATION_START': 1797033738.113167,
+          'COMMITTING.VALIDATOR_3.SNAPSHOT_CREATION_START': 1797033738.1190927,
+          'COMMITTING.VALIDATOR_4.GENVM_PREPARATION_START': 1797033738.1644962,
+          'COMMITTING.VALIDATOR_4.SNAPSHOT_CREATION_START': 1797033738.1701868
+        },
+        leader_result: [
+          {
+            mode: 'leader',
+            vote: null,
+            result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+            calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+            gas_used: 0,
+            eq_outputs: {},
+            node_config: {
+              stake: 100,
+              address: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+              primary_model: {
+                model: 'policy:prd-grok-4.3',
+                config: {
+                  policy_ir: [
+                    'policy',
+                    [
+                      'and',
+                      [ 'meets_req' ],
+                      [ 'not', [ 'is', 'disabled' ] ],
+                      [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                      [
+                        'or',
+                        [ 'family_eq', 'grok-4.3' ],
+                        [ 'family_eq', 'gpt-6.1-sol' ],
+                        [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                      ]
+                    ],
+                    [
+                      'add',
+                      [
+                        'scale',
+                        100,
+                        [
+                          'gate',
+                          [ 'family_eq', 'grok-4.3' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        10,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gpt-6.1-sol' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        1,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.25,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_in' ] ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.45,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_out' ] ]
+                        ]
+                      ],
+                      [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                      [
+                        'scale',
+                        0.1,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'latency_ms' ] ]
+                        ]
+                      ]
+                    ],
+                    [ 'argmax' ],
+                    [ 'id' ],
+                    [ 'always', { action: 'next_candidate' } ]
+                  ],
+                  timeout_ms: 22000,
+                  first_token_timeout_ms: 7000
+                },
+                plugin: 'openai-compatible',
+                provider: 'llm-router',
+                plugin_config: {
+                  api_url: 'https://router.ygr.ai',
+                  api_key_env_var: 'LLM_ROUTER_API_KEY'
+                },
+                fallback_validator: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3'
+              },
+              secondary_model: {
+                model: 'openai/gpt-6.1-sol',
+                config: {
+                  models: [
+                    'openai/gpt-6.1-sol',
+                    'anthropic/claude-sonnet-5.5',
+                    'google/gemini-3.5-flash-lite'
+                  ]
+                },
+                plugin: 'openai-compatible',
+                address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+                provider: 'openrouter',
+                plugin_config: {
+                  api_url: 'https://openrouter.ai/api',
+                  api_key_env_var: 'OPENROUTERAPIKEY'
+                }
+              }
+            },
+            genvm_result: {
+              stderr: '',
+              stdout: '',
+              raw_error: null,
+              error_code: null,
+              error_description: null,
+              data_fees_consumed: {
+                message_fee: 0,
+                nondet_outputs: 0,
+                execution_data_gas: 0,
+                submitted_messages: 0,
+                submitted_messages_count: 0
+              },
+              data_fees_remaining: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              },
+              fee_policy_snapshot: {
+                intrinsic_gas: 21000,
+                extra_exec_gas: 210000,
+                gen_per_time_unit: 1,
+                receipt_gas_price: 250000000,
+                storage_unit_price: 250000000,
+                bootloader_overhead: 60000,
+                max_messages_per_tx: 0,
+                gas_per_changed_slot: 1000,
+                max_commit_timeunits: 600,
+                max_eq_outputs_bytes: 0,
+                min_commit_timeunits: 30,
+                calldata_gas_per_byte: 16,
+                max_propose_timeunits: 600,
+                min_propose_timeunits: 30,
+                receipt_wrapper_bytes: 1024,
+                time_unit_overlay_bps: 1500,
+                max_allocated_messages: 20,
+                min_external_gas_limit: 0,
+                fixed_message_reveal_gas: 100000,
+                fixed_propose_receipt_gas: 210000,
+                max_allocation_tree_depth: 5,
+                default_external_gas_limit: 500000,
+                max_submitted_messages_bytes: 0,
+                enforce_v06_submission_config: 1
+              },
+              data_fee_bucket_totals: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              }
+            },
+            contract_state: {},
+            execution_stats: {
+              call_counts: { STORAGE_READ: 75 },
+              host_first_method: 'STORAGE_READ',
+              host_loop_entered_s: 1929.491772813,
+              host_loop_enter_wait_ms: 13,
+              host_time_per_method_ms: { STORAGE_READ: 21 },
+              host_total_handling_time_ms: 21,
+              manager_run_attempt_success: { attempt: 0, duration_ms: 1 },
+              host_first_method_received_s: 1929.491985577,
+              host_accept_to_first_method_ms: 0
+            },
+            nondet_disagree: null,
+            processing_time: 400,
+            execution_result: 'SUCCESS',
+            contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+            pending_transactions: []
+          },
+          {
+            mode: 'validator',
+            vote: 'agree',
+            result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+            calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+            gas_used: 0,
+            node_config: {
+              stake: 100,
+              address: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+              primary_model: {
+                model: 'policy:prd-grok-4.3',
+                config: {
+                  policy_ir: [
+                    'policy',
+                    [
+                      'and',
+                      [ 'meets_req' ],
+                      [ 'not', [ 'is', 'disabled' ] ],
+                      [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                      [
+                        'or',
+                        [ 'family_eq', 'grok-4.3' ],
+                        [ 'family_eq', 'gpt-6.1-sol' ],
+                        [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                      ]
+                    ],
+                    [
+                      'add',
+                      [
+                        'scale',
+                        100,
+                        [
+                          'gate',
+                          [ 'family_eq', 'grok-4.3' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        10,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gpt-6.1-sol' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        1,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.25,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_in' ] ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.45,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_out' ] ]
+                        ]
+                      ],
+                      [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                      [
+                        'scale',
+                        0.1,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'latency_ms' ] ]
+                        ]
+                      ]
+                    ],
+                    [ 'argmax' ],
+                    [ 'id' ],
+                    [ 'always', { action: 'next_candidate' } ]
+                  ],
+                  timeout_ms: 22000,
+                  first_token_timeout_ms: 7000
+                },
+                plugin: 'openai-compatible',
+                provider: 'llm-router',
+                plugin_config: {
+                  api_url: 'https://router.ygr.ai',
+                  api_key_env_var: 'LLM_ROUTER_API_KEY'
+                },
+                fallback_validator: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3'
+              },
+              secondary_model: {
+                model: 'openai/gpt-6.1-sol',
+                config: {
+                  models: [
+                    'openai/gpt-6.1-sol',
+                    'anthropic/claude-sonnet-5.5',
+                    'google/gemini-3.5-flash-lite'
+                  ]
+                },
+                plugin: 'openai-compatible',
+                address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+                provider: 'openrouter',
+                plugin_config: {
+                  api_url: 'https://openrouter.ai/api',
+                  api_key_env_var: 'OPENROUTERAPIKEY'
+                }
+              }
+            },
+            genvm_result: {
+              stderr: '',
+              stdout: '',
+              raw_error: null,
+              error_code: null,
+              error_description: null,
+              data_fees_consumed: {
+                message_fee: 0,
+                nondet_outputs: 0,
+                execution_data_gas: 0,
+                submitted_messages: 0,
+                submitted_messages_count: 0
+              },
+              data_fees_remaining: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              },
+              data_fee_bucket_totals: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              }
+            },
+            contract_state: {},
+            execution_stats: {
+              call_counts: { STORAGE_READ: 75 },
+              host_first_method: 'STORAGE_READ',
+              host_loop_entered_s: 1930.245479457,
+              host_loop_enter_wait_ms: 16,
+              host_time_per_method_ms: { STORAGE_READ: 39 },
+              host_total_handling_time_ms: 39,
+              manager_run_attempt_success: { attempt: 0, duration_ms: 6 },
+              host_first_method_received_s: 1930.24566445,
+              host_accept_to_first_method_ms: 0
+            },
+            nondet_disagree: null,
+            processing_time: 721,
+            execution_result: 'SUCCESS',
+            contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+            pending_transactions: []
+          }
+        ],
+        status_changes: [
+          'PENDING',
+          'PROPOSING',
+          'COMMITTING',
+          'REVEALING',
+          'ACCEPTED'
+        ],
+        consensus_round: 'Accepted',
+        validator_results: [
+          {
+            mode: 'validator',
+            vote: 'agree',
+            result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+            calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+            gas_used: 0,
+            node_config: {
+              stake: 100,
+              address: '0x813890bC5bEDEB4F5437570962379F04738F18Cb',
+              primary_model: {
+                model: 'policy:prd-claude-sonnet-5.5',
+                config: {
+                  policy_ir: [
+                    'policy',
+                    [
+                      'and',
+                      [ 'meets_req' ],
+                      [ 'not', [ 'is', 'disabled' ] ],
+                      [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                      [
+                        'or',
+                        [ 'family_eq', 'claude-sonnet-5.5' ],
+                        [ 'family_eq', 'gpt-6.1-sol' ],
+                        [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                      ]
+                    ],
+                    [
+                      'add',
+                      [
+                        'scale',
+                        100,
+                        [
+                          'gate',
+                          [ 'family_eq', 'claude-sonnet-5.5' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        10,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gpt-6.1-sol' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        1,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.25,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_in' ] ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.45,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_out' ] ]
+                        ]
+                      ],
+                      [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                      [
+                        'scale',
+                        0.1,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'latency_ms' ] ]
+                        ]
+                      ]
+                    ],
+                    [ 'argmax' ],
+                    [ 'id' ],
+                    [ 'always', { action: 'next_candidate' } ]
+                  ],
+                  timeout_ms: 22000,
+                  first_token_timeout_ms: 7000
+                },
+                plugin: 'openai-compatible',
+                provider: 'llm-router',
+                plugin_config: {
+                  api_url: 'https://router.ygr.ai',
+                  api_key_env_var: 'LLM_ROUTER_API_KEY'
+                },
+                fallback_validator: '0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0'
+              },
+              secondary_model: {
+                model: 'google/gemini-3.5-flash-lite',
+                config: {
+                  models: [
+                    'google/gemini-3.5-flash-lite',
+                    'openai/gpt-6.1-sol',
+                    'anthropic/claude-sonnet-5.5'
+                  ]
+                },
+                plugin: 'openai-compatible',
+                address: '0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0',
+                provider: 'openrouter',
+                plugin_config: {
+                  api_url: 'https://openrouter.ai/api',
+                  api_key_env_var: 'OPENROUTERAPIKEY'
+                }
+              }
+            },
+            genvm_result: {
+              stderr: '',
+              stdout: '',
+              raw_error: null,
+              error_code: null,
+              error_description: null,
+              data_fees_consumed: {
+                message_fee: 0,
+                nondet_outputs: 0,
+                execution_data_gas: 0,
+                submitted_messages: 0,
+                submitted_messages_count: 0
+              },
+              data_fees_remaining: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              },
+              data_fee_bucket_totals: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              }
+            },
+            contract_state: {},
+            execution_stats: {
+              call_counts: { STORAGE_READ: 75 },
+              host_first_method: 'STORAGE_READ',
+              host_loop_entered_s: 1930.271884522,
+              host_loop_enter_wait_ms: 41,
+              host_time_per_method_ms: { STORAGE_READ: 21 },
+              host_total_handling_time_ms: 21,
+              manager_run_attempt_success: { attempt: 0, duration_ms: 8 },
+              host_first_method_received_s: 1930.272516733,
+              host_accept_to_first_method_ms: 1
+            },
+            nondet_disagree: null,
+            processing_time: 600,
+            execution_result: 'SUCCESS',
+            contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+            pending_transactions: []
+          },
+          {
+            mode: 'validator',
+            vote: 'idle',
+            result: 'AmlkbGU=',
+            calldata: '',
+            gas_used: 0,
+            node_config: {
+              id: 5970,
+              model: 'policy:prd-gpt-6.1-sol',
+              stake: 100,
+              config: {
+                policy_ir: [
+                  'policy',
+                  [
+                    'and',
+                    [ 'meets_req' ],
+                    [ 'not', [ 'is', 'disabled' ] ],
+                    [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                    [
+                      'or',
+                      [ 'family_eq', 'gpt-6.1-sol' ],
+                      [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                      [ 'family_eq', 'gpt-oss-120b' ]
+                    ]
+                  ],
+                  [
+                    'add',
+                    [
+                      'scale',
+                      100,
+                      [
+                        'gate',
+                        [ 'family_eq', 'gpt-6.1-sol' ],
+                        [ 'lit', 1 ]
+                      ]
+                    ],
+                    [
+                      'scale',
+                      10,
+                      [
+                        'gate',
+                        [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                        [ 'lit', 1 ]
+                      ]
+                    ],
+                    [
+                      'scale',
+                      1,
+                      [
+                        'gate',
+                        [ 'family_eq', 'gpt-oss-120b' ],
+                        [ 'lit', 1 ]
+                      ]
+                    ],
+                    [
+                      'scale',
+                      0.25,
+                      [
+                        'neg',
+                        [ 'normalize', [ 'field', 'price_in' ] ]
+                      ]
+                    ],
+                    [
+                      'scale',
+                      0.45,
+                      [
+                        'neg',
+                        [ 'normalize', [ 'field', 'price_out' ] ]
+                      ]
+                    ],
+                    [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                    [
+                      'scale',
+                      0.1,
+                      [
+                        'neg',
+                        [ 'normalize', [ 'field', 'latency_ms' ] ]
+                      ]
+                    ]
+                  ],
+                  [ 'argmax' ],
+                  [ 'id' ],
+                  [ 'always', { action: 'next_candidate' } ]
+                ],
+                timeout_ms: 22000,
+                first_token_timeout_ms: 7000
+              },
+              plugin: 'openai-compatible',
+              address: '0xBE58b43DF1d991e054F743Cc5571dD7029F3B888',
+              provider: 'llm-router',
+              plugin_config: {
+                api_url: 'https://router.ygr.ai',
+                api_key_env_var: 'LLM_ROUTER_API_KEY'
+              },
+              fallback_validator: '0x22Eda431B7fBC1216baE3b077a78c973a8719c58'
+            },
+            genvm_result: {
+              stderr: 'Validator execution cancelled after quorum',
+              stdout: '',
+              raw_error: { fatal: false, causes: [ 'VALIDATOR_QUORUM_REACHED' ] },
+              error_code: 'CONSENSUS_VALIDATOR_QUORUM_REACHED'
+            },
+            contract_state: {},
+            execution_stats: null,
+            nondet_disagree: null,
+            processing_time: 0,
+            execution_result: 'ERROR',
+            contract_state_hash: null,
+            pending_transactions: []
+          },
+          {
+            mode: 'validator',
+            vote: 'agree',
+            result: 'AKwDeyJjYW1wYWlnbl8xX3J1bGluZ3MiOiA0MCwgInN0YXR1cyI6ICJzZWFzb25fY2xvc2VkIn0=',
+            calldata: 'DgBkY2xvc2Vfc2Vhc29u',
+            gas_used: 0,
+            node_config: {
+              stake: 100,
+              address: '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+              primary_model: {
+                model: 'openai/gpt-6.1-sol',
+                config: {
+                  models: [
+                    'openai/gpt-6.1-sol',
+                    'anthropic/claude-sonnet-5.5',
+                    'google/gemini-3.5-flash-lite'
+                  ]
+                },
+                plugin: 'openai-compatible',
+                provider: 'openrouter',
+                plugin_config: {
+                  api_url: 'https://openrouter.ai/api',
+                  api_key_env_var: 'OPENROUTERAPIKEY'
+                },
+                fallback_validator: '0x23A15A452F19D1B616276fedC5B8B51d69082959'
+              },
+              secondary_model: {
+                model: 'policy:prd-claude-sonnet-5.5',
+                config: {
+                  policy_ir: [
+                    'policy',
+                    [
+                      'and',
+                      [ 'meets_req' ],
+                      [ 'not', [ 'is', 'disabled' ] ],
+                      [ 'cmp', 'success_rate', 'ge', 0.2 ],
+                      [
+                        'or',
+                        [ 'family_eq', 'claude-sonnet-5.5' ],
+                        [ 'family_eq', 'gpt-6.1-sol' ],
+                        [ 'family_eq', 'gemini-3.5-flash-lite' ]
+                      ]
+                    ],
+                    [
+                      'add',
+                      [
+                        'scale',
+                        100,
+                        [
+                          'gate',
+                          [ 'family_eq', 'claude-sonnet-5.5' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        10,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gpt-6.1-sol' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        1,
+                        [
+                          'gate',
+                          [ 'family_eq', 'gemini-3.5-flash-lite' ],
+                          [ 'lit', 1 ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.25,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_in' ] ]
+                        ]
+                      ],
+                      [
+                        'scale',
+                        0.45,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'price_out' ] ]
+                        ]
+                      ],
+                      [ 'scale', 0.2, [ 'field', 'success_rate' ] ],
+                      [
+                        'scale',
+                        0.1,
+                        [
+                          'neg',
+                          [ 'normalize', [ 'field', 'latency_ms' ] ]
+                        ]
+                      ]
+                    ],
+                    [ 'argmax' ],
+                    [ 'id' ],
+                    [ 'always', { action: 'next_candidate' } ]
+                  ],
+                  timeout_ms: 22000,
+                  first_token_timeout_ms: 7000
+                },
+                plugin: 'openai-compatible',
+                address: '0x23A15A452F19D1B616276fedC5B8B51d69082959',
+                provider: 'llm-router',
+                plugin_config: {
+                  api_url: 'https://router.ygr.ai',
+                  api_key_env_var: 'LLM_ROUTER_API_KEY'
+                }
+              }
+            },
+            genvm_result: {
+              stderr: '',
+              stdout: '',
+              raw_error: null,
+              error_code: null,
+              error_description: null,
+              data_fees_consumed: {
+                message_fee: 0,
+                nondet_outputs: 0,
+                execution_data_gas: 0,
+                submitted_messages: 0,
+                submitted_messages_count: 0
+              },
+              data_fees_remaining: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              },
+              data_fee_bucket_totals: {
+                message_fee: 1.157920892373162e+77,
+                nondet_outputs: 1.157920892373162e+77,
+                execution_data_gas: 94353600000000,
+                submitted_messages: 1.157920892373162e+77,
+                submitted_messages_count: 20
+              }
+            },
+            contract_state: {},
+            execution_stats: {
+              call_counts: { STORAGE_READ: 75 },
+              host_first_method: 'STORAGE_READ',
+              host_loop_entered_s: 1930.263781363,
+              host_loop_enter_wait_ms: 32,
+              host_time_per_method_ms: { STORAGE_READ: 50 },
+              host_total_handling_time_ms: 50,
+              manager_run_attempt_success: { attempt: 0, duration_ms: 9 },
+              host_first_method_received_s: 1930.264087918,
+              host_accept_to_first_method_ms: 0
+            },
+            nondet_disagree: null,
+            processing_time: 616,
+            execution_result: 'SUCCESS',
+            contract_state_hash: '56a4f224c35df0aba42b41fd34b7f997a7f2fb4d4e9a4762da2cab388ce4f44d',
+            pending_transactions: []
+          },
+          {
+            mode: 'validator',
+            vote: 'idle',
+            result: 'AmlkbGU=',
+            calldata: '',
+            gas_used: 0,
+            node_config: {
+              id: 5985,
+              model: 'openai/gpt-6.1-sol',
+              stake: 100,
+              config: {
+                models: [
+                  'openai/gpt-6.1-sol',
+                  'anthropic/claude-sonnet-5.5',
+                  'google/gemini-3.5-flash-lite'
+                ]
+              },
+              plugin: 'openai-compatible',
+              address: '0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56',
+              provider: 'openrouter',
+              plugin_config: {
+                api_url: 'https://openrouter.ai/api',
+                api_key_env_var: 'OPENROUTERAPIKEY'
+              },
+              fallback_validator: '0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa'
+            },
+            genvm_result: {
+              stderr: 'Validator execution cancelled after quorum',
+              stdout: '',
+              raw_error: { fatal: false, causes: [ 'VALIDATOR_QUORUM_REACHED' ] },
+              error_code: 'CONSENSUS_VALIDATOR_QUORUM_REACHED'
+            },
+            contract_state: {},
+            execution_stats: null,
+            nondet_disagree: null,
+            processing_time: 0,
+            execution_result: 'ERROR',
+            contract_state_hash: null,
+            pending_transactions: []
+          }
+        ]
+      }
+    ],
+    current_monitoring: {},
+    current_status_changes: []
+  },
+  timestamp_appeal: null,
+  appeal_processing_time: 0,
+  config_rotation_rounds: 3,
+  num_of_initial_validators: 5,
+  last_vote_timestamp: '1797033738',
+  rotation_count: 0,
+  appeal_leader_timeout: false,
+  leader_timeout_validators: [],
+  appeal_validators_timeout: false,
+  sim_config: {
+    signed_rollup_transaction: '0xf903b04180830f424094b7278a61aa25c888815afc32ad3cc52ff24fe57587015741a33ee870b9034435a251fb00000000000000000000000000000000000000000000000000000000000000200000000000000000000000003aa088ce7408b2ffbbfa6697b3eb0f0abfa87dc1000000000000000000000000eda0bac146ecd6191daa0d76bb558fca5b8d5e6600000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000006b1c9d1500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000002c00000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000000c80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055d068cfb00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000011e1a3000000000000000000000000000000000000000000000000000000000011e1a300000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000012d18f0e0064636c6f73655f736561736f6e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008301e481a06bb7fea5cde0f55543e7c64d4e959b198c93b895653b58b263bed9bc0ae4aac7a04e7739fb8b1309ecd54e1f510a74d866a31e50b9c4e8ae29b2f6f427f0d6d6ed'
+  },
+  value_credited: false,
+  current_timestamp: '1797033741',
+  sender: '0x3Aa088Ce7408b2FFBbfA6697B3Eb0f0AbfA87dC1',
+  recipient: '0xeDA0bac146eCD6191DaA0d76bb558fca5b8D5e66',
+  created_timestamp: '1797033735',
+  random_seed: '0x0000000000000000000000000000000000000000000000000000000000000000',
+  tx_id: '0xb2d6bff22a8a7389eab4b6231484f84d751448ea440d14b58398b8ed33d5d2a5',
+  read_state_block_range: { activation_block: '0', processing_block: '0', proposal_block: '0' },
+  activator: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+  last_leader: '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+  tx_slot: '54',
+  result_name: 'MAJORITY_AGREE',
+  tx_data: 'd18f0e0064636c6f73655f736561736f6e00',
+  tx_execution_hash: '',
+  eq_blocks_outputs: '0xcdc6c28000c0c080c5c480c28000',
+  messages: [],
+  queue_type: '2',
+  queue_position: '0',
+  num_of_rounds: '0',
+  last_round: {
+    round: '0',
+    leader_index: '0',
+    votes_committed: '5',
+    votes_revealed: '5',
+    appeal_bond: '0',
+    rotations_left: '3',
+    result: 1,
+    round_validators: [
+      '0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3',
+      '0x813890bC5bEDEB4F5437570962379F04738F18Cb',
+      '0xBE58b43DF1d991e054F743Cc5571dD7029F3B888',
+      '0x62718FbDf0509A398aA525C152D60c1F7A9d33D3',
+      '0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56'
+    ],
+    validator_votes_hash: [
+      '0x1783c53fd01ba59e64bad7195b6f43a08700069c5fe026ffb5d7c1ba7a313a32',
+      '0x0ce61ab65314f84249af88fa478a9abd397a2b6f5a1848015cdef93d1ed01e2e',
+      '0x13666a0c9c783e697318c21ecd0e637614b5408ea2f5c40052c79785d796fd7b',
+      '0xd7a376b10a74652183eac19d452ecd0a7e9569cab6e55c4dba5a8c6c4fa9b2a3',
+      '0xfe00c708fd9fff3597564b129cd8750031b3a6e7c3ecba36e06419775fbb0dc4'
+    ],
+    validator_votes: [ 1, 1, 3, 1, 3 ],
+    validator_votes_name: [ 'AGREE', 'AGREE', 'IDLE', 'AGREE', 'IDLE' ]
+  },
+  blockHash: null,
+  blockNumber: null,
+  chainId: undefined,
+  gas: undefined,
+  gasPrice: undefined,
+  maxFeePerBlobGas: undefined,
+  maxFeePerGas: undefined,
+  maxPriorityFeePerGas: undefined,
+  to: null,
+  transactionIndex: null,
+  typeHex: 2,
+  yParity: undefined,
+  statusName: 'ACCEPTED',
+  lifecycle: { state: 'decided', outcome: 'accepted' },
+  consensusStatus: 'ACCEPTED'
+}
+
+✔ Write operation successfully executed

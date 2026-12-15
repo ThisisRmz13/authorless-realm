@@ -1,0 +1,165 @@
+--- /tmp/oldzip/authorless-realm/authorless_realm.py	2026-12-11 23:09:55.000000000 +0000
++++ authorless_realm.py	2026-12-11 23:18:01.809126698 +0000
+@@ -25,7 +25,6 @@
+ from genlayer import *
+ import hashlib
+ import json
+-from datetime import datetime, timezone
+ 
+ # ---------------------------------------------------------------------------
+ # Constants (contract-enforced; the prompt never owns these numbers)
+@@ -635,16 +634,8 @@
+     )
+ 
+ 
+-def _tx_timestamp():
+-    # TODO(verify on Studionet): the exact transaction-time source. Until
+-    # that is verified, records carry this wall-clock string AND the turn
+-    # counters, which are authoritative for locks and season length. The
+-    # timestamp_source field says so honestly in every record.
+-    return datetime.now(timezone.utc).isoformat(), \
+-        "wall_clock_unverified_verify_on_studionet"
+ 
+-
+-# ---------------------------------------------------------------------------
++# -+
+ # Contract
+ # ---------------------------------------------------------------------------
+ 
+@@ -735,18 +726,18 @@
+                 "consumable": bool(tpl.get("consumable")),
+                 "heal": int(tpl.get("heal", 0)),
+                 "earned_in": item.get("earned_in", ""),
++                "earned_ruling": item.get("earned_ruling", ""),
++                "usage_history": list(item.get("usage_history", [])),
+             })
+         return details
+ 
+     def _append_cheat_log(self, ruling_id, player, campaign_id, kind,
+                           action_text, penalty_applied):
+-        timestamp, source = _tx_timestamp()
+         entry = {
+             "ruling_id": ruling_id, "player": player,
+             "campaign": campaign_id, "kind": kind,
+             "action_text": action_text[:ACTION_MAX_CHARS],
+             "penalty_applied": penalty_applied,
+-            "timestamp": timestamp, "timestamp_source": source,
+         }
+         self.cheat_log.append(json.dumps(entry, sort_keys=True))
+         return entry
+@@ -768,7 +759,6 @@
+                 "Class must be one of: " + ", ".join(CLASSES))
+         if self.characters.get(owner, ""):
+             raise gl.vm.UserError("This address already has a character")
+-        timestamp, source = _tx_timestamp()
+         character = {
+             "owner": owner, "name": name, "class": char_class,
+             "level": 1, "xp": 0, "hp": MAX_HP, "max_hp": MAX_HP,
+@@ -777,7 +767,6 @@
+             "appeals_used": {}, "last_ruling_by_campaign": {},
+             "cheats_flagged": 0, "appeals_won": 0, "hall_claimed": False,
+             "status": "active",
+-            "created_at": timestamp, "timestamp_source": source,
+         }
+         self._save_character(character)
+         return json.dumps(character, sort_keys=True)
+@@ -825,6 +814,21 @@
+         return json.dumps(ruling, sort_keys=True) if ruling else ""
+ 
+     @gl.public.view
++    def get_item(self, item_id: str) -> str:
++        """Item origin card: template, earned_in campaign, earned_ruling,
++        and usage_history of ruling ids where the item was used."""
++        item = self._load(self.items, str(item_id))
++        if not item:
++            return ""
++        tpl = self._load(self.item_templates, item["template_id"]) or {}
++        out = dict(item)
++        out.update({"name": tpl.get("name", item["template_id"]),
++                    "type": tpl.get("type", ""), "tags": tpl.get("tags", []),
++                    "power": tpl.get("power", 0),
++                    "rarity": tpl.get("rarity", "")})
++        return json.dumps(out, sort_keys=True)
++
++    @gl.public.view
+     def get_cheat_log(self, limit: u256) -> str:
+         take = int(limit)
+         if take <= 0 or take > 50:
+@@ -999,6 +1003,14 @@
+             details = {d["item_id"]: d
+                        for d in self._inventory_details(character)}
+             used = details.get(applied["item_used"])
++            if used:
++                # Item provenance: append this ruling to usage history.
++                rec = self._load(self.items, applied["item_used"]) or {}
++                hist = list(rec.get("usage_history", []))
++                hist.append(ruling_id)
++                rec["usage_history"] = hist
++                self.items[applied["item_used"]] = json.dumps(
++                    rec, sort_keys=True)
+             if used and used["consumable"]:
+                 heal_applied = int(used["heal"])
+                 item_consumed = applied["item_used"]
+@@ -1015,12 +1027,10 @@
+                                                campaign["loot_table"])
+             tpl = self._load(self.item_templates, template_id) or {}
+             item_granted = self._next_id("next_item", "item")
+-            timestamp, source = _tx_timestamp()
+             self.items[item_granted] = json.dumps({
+-                "item_id": item_granted, "template_id": template_id,
+-                "owner": sender, "earned_in": campaign_id,
+-                "earned_ruling": ruling_id,
+-                "created_at": timestamp, "timestamp_source": source,
++            "item_id": item_granted, "template_id": template_id,
++            "owner": sender, "earned_in": campaign_id,
++            "earned_ruling": ruling_id, "usage_history": [],
+             }, sort_keys=True)
+             character["inventory"] = list(character["inventory"]) \
+                 + [item_granted]
+@@ -1071,7 +1081,6 @@
+             item_granted_name=item_granted_name,
+             item_consumed_name=item_consumed_name,
+             location_name=location_name, downed=(status == "downed"))
+-        timestamp, source = _tx_timestamp()
+         applied_record = dict(applied)
+         applied_record.update({
+             "heal_applied": heal_applied,
+@@ -1092,7 +1101,6 @@
+             "narration": narration,
+             "narration_hash": narration_hash(narration),
+             "appeal_status": "none",
+-            "timestamp": timestamp, "timestamp_source": source,
+         }
+         self.rulings[ruling_id] = json.dumps(ruling, sort_keys=True)
+         self.ruling_ids.append(ruling_id)
+@@ -1230,14 +1238,12 @@
+ 
+         ruling["appeal_status"] = "overturned" if overturned else "upheld"
+         self.rulings[ruling_id] = json.dumps(ruling, sort_keys=True)
+-        timestamp, source = _tx_timestamp()
+         appeal = {
+             "appeal_id": self._next_id("next_appeal", "appeal"),
+             "ruling_id": ruling_id, "appellant": sender,
+             "grounds": grounds, "cost_points": cost,
+             "verdict": "overturned" if overturned else "upheld",
+             "reversal": reversal, "rejudgment": verdict,
+-            "timestamp": timestamp, "timestamp_source": source,
+         }
+         self.appeals[appeal["appeal_id"]] = json.dumps(appeal, sort_keys=True)
+         return json.dumps({"status": "appeal_ruled", "appeal": appeal},
+@@ -1275,7 +1281,6 @@
+             raise gl.vm.UserError("No character for this address")
+         if character.get("hall_claimed"):
+             raise gl.vm.UserError("Hall of Fame already claimed")
+-        timestamp, source = _tx_timestamp()
+         entry = {
+             "owner": character["owner"], "name": character["name"],
+             "class": character["class"], "level": character["level"],
+@@ -1285,7 +1290,6 @@
+             "turns_played": character["turns_played"],
+             "cheats_flagged": int(character.get("cheats_flagged", 0)),
+             "appeals_won": int(character.get("appeals_won", 0)),
+-            "timestamp": timestamp, "timestamp_source": source,
+         }
+         self.hall_of_fame.append(json.dumps(entry, sort_keys=True))
+         character["hall_claimed"] = True

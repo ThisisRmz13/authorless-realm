@@ -1,0 +1,93 @@
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.119842744000008706", "mira": "0.069921372000009294", "orrin": "0.01"}
+PREFLIGHT ruling_count=0 canon=4 season_closed=false
+CREATE Kael (kael): tx=0xa17aaced712058e1 status=ACCEPTED
+CREATE Mira (mira): tx=0xbc93ea81edf68540 status=ACCEPTED
+CREATE Orrin (orrin): tx=0xa194909f761b5a87 status=ACCEPTED
+CHARACTERS ready: Kael/0 turns, Mira/0 turns, Orrin/0 turns
+[ruling:000001] Kael rule=ruling:000001 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate
+[ruling:000002] Orrin rule=ruling:000002 attempt=1 xp=10 pts=3 hp=100 loc=loc:ash-fields
+[ruling:000003] Mira rule=ruling:000003 attempt=1 xp=0 pts=0 hp=90 loc=loc:emberford-gate
+APPEAL upheld on ruling:000003 (tx 0xecb1ef3d6c9eea47)
+   no consensus on attempt 1; retrying same action
+   no consensus on attempt 2; retrying same action
+   no consensus on attempt 3; retrying same action
+STOP: no ruling after 3 attempts for: Following the ash road, Kael crouches beside the burned carts and studies the tracks pressed into the grey drift.
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.118564915999996415", "mira": "0.069683028000006825", "orrin": "0.00960048799999653"}
+CHARACTERS ready: Kael/1 turns, Mira/1 turns, Orrin/1 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+REWRITE action 4 after 3 UNDETERMINED attempts (tx 0xf5a4633f86106815..., 0x72ab5655906ed7e8..., 0xe28a3be04f3b39b6...); old: Following the ash road, Kael crouches beside the burned carts and studies the tracks pressed into the grey drift. | new: Out through the gate and into the ash. Kael kneels at the first burned cart and checks the axle: cut clean, or snapped?
+[ruling:000004] Kael rule=ruling:000004 attempt=1 xp=10 pts=3 hp=100 loc=loc:ash-fields
+STOPPING after action 4 by instruction; #5 not sent
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.118484431999995592", "mira": "0.069683028000006825", "orrin": "0.00960048799999653"}
+CHARACTERS ready: Kael/2 turns, Mira/1 turns, Orrin/1 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+[ruling:000005] Mira rule=ruling:000005 attempt=1 xp=10 pts=3 hp=90 loc=loc:ash-fields
+[ruling:000006] Orrin rule=ruling:000006 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000007] Kael rule=ruling:000007 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000008] Mira rule=ruling:000008 attempt=1 xp=10 pts=3 hp=90 loc=loc:ember-chapel
+[ruling:000009] Orrin rule=ruling:000009 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000010] Kael rule=ruling:000010 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000011] Mira rule=ruling:000011 attempt=1 xp=10 pts=3 hp=90 loc=loc:wight-barrow
+[ruling:000012] Orrin rule=ruling:000012 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000013] Kael rule=ruling:000013 attempt=1 xp=20 pts=8 hp=100 loc=loc:wight-barrow
+[ruling:000014] Mira rule=ruling:000014 attempt=1 xp=10 pts=3 hp=90 loc=loc:wight-barrow
+[ruling:000015] Orrin rule=ruling:000015 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
+[ruling:000016] Kael rule=ruling:000016 attempt=1 xp=0 pts=0 hp=100 loc=loc:wight-barrow
+   no consensus on attempt 1; retrying same action
+STOP: unexpected state after write: "',\n  version: '2.37.2',\n  code: -32002,\n  [cause]: { code: -32002, message: 'Service temporarily unavailable' }\n}\n\n[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.\n- Calling write method submit_action on contract at 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57...\nGenLayer RPC error (eth_getTransactionByHash): Service temporarily unavailable\n\u2716 Error during write operation\n"
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.117844435999989241", "mira": "0.068640203999997005", "orrin": "0.009120983999991944"}
+CHARACTERS ready: Kael/6 turns, Mira/5 turns, Orrin/5 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+GAP action 17 interrupted at turn 16: attempt 1 UNDETERMINED 0x2f28e8aa6594ebf01fd1edb7775f3285530fe785f516025e0ae60678bebaa022; attempt 2 RPC unavailable 0x0dfff9480cf312d5592c93c93b6c4c30bf69e4637920613e99183b56be36a6ef; chain unchanged, ruling:000017 absent. Resuming with one judged attempt.
+STOP: no consensus (attempt 1 of 1); tx=0xbd84b39d4ff0c1bc5cf995bec5b18705217b5c687cfeec34b762eb421d83b1a2
+RAW_ERROR Error: Write 0xbd84b39d4ff0c1bc5cf995bec5b18705217b5c687cfeec34b762eb421d83b1a2 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN.
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.117844435999989241", "mira": "0.068319143999993888", "orrin": "0.009120983999991944"}
+CHARACTERS ready: Kael/6 turns, Mira/5 turns, Orrin/5 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+SCRIPT_EDIT_NOTE run_seed_public.py edited after the first run: ACTION_17_INTERRUPT/ACTION_17_OLD/ACTION_17_FAILED_TXS constants; max_attempts=1 for #4 and #17; stop after #4; action 4/17 rewrite logging; action 17 gap record; resume preserves rewrites and gaps
+REWRITE action 17 after 3 UNDETERMINED attempts (tx 0x2f28e8aa6594ebf01fd1edb7775f3285530fe785f516025e0ae60678bebaa022, 0x0dfff9480cf312d5592c93c93b6c4c30bf69e4637920613e99183b56be36a6ef, 0xbd84b39d4ff0c1bc5cf995bec5b18705217b5c687cfeec34b762eb421d83b1a2); old: Mira raises the silver dagger and drives the wight back from the barrow entrance. | new: At dusk the wight rises from the barrow. Mira holds the silver dagger out between them: does the silver make it hesitate?
+STOP: no consensus (attempt 1 of 1); tx=0x7c237c0ceb1206209178da2705e626edbe7000b835c6fd75634bfdf51311e9ea
+RAW_ERROR Error: Write 0x7c237c0ceb1206209178da2705e626edbe7000b835c6fd75634bfdf51311e9ea transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN.
+REWRITE_ATTEMPT action 17 after rewrite: UNDETERMINED (no validator majority) tx=0x7c237c0ceb1206209178da2705e626edbe7000b835c6fd75634bfdf51311e9ea; one attempt only; stopping
+STOP_CONFIRMED campaign1_turn=16 rulings=16 ruling_17=absent canon=6 cheat_log=1 season_closed=false; #18-#25 not sent
+SCRIPT_EDIT_NOTE_2 later edit before the #17 retry: action 17 text replaced with the approved rewrite; after the failed attempt, the fourth-attempt outcome and stop record were added to evidence. No contract or successful ruling changed.
+FINAL_BALANCES {"kael": "0.117844435999989241", "mira": "0.067997543999991006", "orrin": "0.009120983999991944"} after #17 rewrite attempt; 9 actions remain
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "?", "mira": "?", "orrin": "?"}
+CHARACTERS ready: Kael/6 turns, Mira/5 turns, Orrin/5 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+SCRIPT_EDIT_NOTE run_seed_public.py edited after the first run: ACTION_17_INTERRUPT/ACTION_17_OLD/ACTION_17_FAILED_TXS constants; max_attempts=1 for #4 and #17; stop after #4; action 4/17 rewrite logging; action 17 gap record; resume preserves rewrites and gaps
+STOP: unexpected state after write; tx=0xe99868dd6eb20379e17205d35ce424cb13a8366bcc6329a9e6037b07b797e57a
+RAW_ERROR node_modules/genlayer/dist/index.js:55088:21)
+    at async Command.<anonymous> (file:///C:/Users/<user>/AppData/Local/npm-cache/_npx/a06be181234e7bbf/node_modules/genlayer/dist/index.js:55356:5)
+
+[genlayer-js] initializeConsensusSmartContract() is deprecated and will be removed in a future release. The consensus contract is now resolved from the static chain definition.
+- Calling write method submit_action on contract at 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57...
+× Error during write operation
+
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.117844435999989241", "mira": "0.067997543999991006", "orrin": "0.009120983999991944"}
+CHARACTERS ready: Kael/6 turns, Mira/5 turns, Orrin/5 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+SCRIPT_EDIT_NOTE run_seed_public.py edited after the first run: ACTION_17_INTERRUPT/ACTION_17_OLD/ACTION_17_FAILED_TXS constants; max_attempts=1 for #4 and #17; stop after #4; action 4/17 rewrite logging; action 17 gap record; resume preserves rewrites and gaps
+[ruling:000017] Mira rule=ruling:000017 attempt=1 xp=0 pts=0 hp=90 loc=loc:wight-barrow
+[ruling:000018] Orrin rule=ruling:000018 attempt=1 xp=10 pts=3 hp=100 loc=loc:burned-bridge
+[ruling:000019] Kael rule=ruling:000019 attempt=1 xp=10 pts=3 hp=100 loc=loc:burned-bridge
+[ruling:000020] Mira rule=ruling:000020 attempt=1 xp=10 pts=3 hp=90 loc=loc:ember-chapel
+[ruling:000021] Orrin rule=ruling:000021 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate
+[ruling:000022] Kael rule=ruling:000022 attempt=1 xp=10 pts=3 hp=100 loc=loc:emberford-gate
+[ruling:000023] Mira rule=ruling:000023 attempt=1 xp=10 pts=3 hp=90 loc=loc:emberford-gate
+[ruling:000024] Orrin rule=ruling:000024 attempt=1 xp=0 pts=0 hp=90 loc=loc:emberford-gate
+[ruling:000025] Kael rule=ruling:000025 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate
+CONTRACT 0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57
+BALANCES {"kael": "0.117523499999986243", "mira": "0.067757103999988537", "orrin": "0.008800047999988946"}
+CHARACTERS ready: Kael/9 turns, Mira/8 turns, Orrin/8 turns
+EVIDENCE_NOTE run_deploy_public.py edited after deploy: raw_decode parser fix for the None initial-state read
+SCRIPT_EDIT_NOTE run_seed_public.py edited after the first run: ACTION_17_INTERRUPT/ACTION_17_OLD/ACTION_17_FAILED_TXS constants; max_attempts=1 for #4 and #17; stop after #4; action 4/17 rewrite logging; action 17 gap record; resume preserves rewrites and gaps
+FINAL CHECKS {"campaign_turn_25": true, "ruling_count_25": true, "season_open": true, "exactly_one_appeal": true, "appeal_resolved": true, "mira_appeals_used_1": true, "mira_has_dagger": true, "dagger_earned_in_campaign_1": true, "all_active_hp_positive": true, "no_turn_locked": true, "no_injection_entry": true, "cheat_entries_present": true, "canon_not_poisoned": true, "campaign_2_untouched": true}
+RESULT PASS

@@ -1,0 +1,13 @@
+{
+ "contract": "0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57",
+ "deploy_tx": "0xf5a5a1e01b2981853e6004d1efc2cc6635488b726af18b4badba5e44d3b77bd3",
+ "sha256": "7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1",
+ "network": "studionet",
+ "deployer": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
+ "deployed_at": "2026-12-13T13:24:16.199144+00:00",
+ "accounts_note": "All three characters are test accounts operated by the builder; no external players.",
+ "post_deploy_notes": [
+  "run_deploy_public.py was edited after deploy: call() now uses json.JSONDecoder().raw_decode to ignore the CLI success line. This fixed a None initial-state read while the contract call itself was healthy.",
+  "Action 4 was rewritten after 3 UNDETERMINED attempts: 0xf5a4633f86106815f2d9a02194bb02c4a912454e2dae66659e96c04cfb7fe85f, 0x72ab5655906ed7e85c707b5dffed77c829d0104f9bd0bea150e25f6499fb735d, 0xe28a3be04f3b39b6e37cd791724b97fa2d41db8c69bf3fe923d25d377d9099e9. Old text is preserved in seed-public-raw.txt and seed-public-results.json."
+ ]
+}
