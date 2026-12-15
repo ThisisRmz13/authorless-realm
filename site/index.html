@@ -4,50 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Authorless Realm | On-Chain RPG on GenLayer</title>
-  <!-- Design Read: Archival Chronicle layout with Crisp Stone (#F7F7F5), Deep Ink (#111827), and Veridian (#1E5B45) palette, dial ENERGY 2 / RHYTHM 2 / MOTION 1 -->
+  <!-- Design Read: Cult UI inspired tactile layered surface with sliding segmented tabs and asymmetric spotlight strip, dial ENERGY 2 / RHYTHM 3 / MOTION 2 -->
   <link rel="stylesheet" href="./src/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead-top">
-        <div>
-          <h1 class="brand-title">Authorless Realm</h1>
-          <p class="brand-claim">LLM proposes, contract decides. Persistent shared-world RPG on GenLayer Studionet.</p>
-        </div>
-        <div class="contract-strip">
-          <span>Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer"></a></span>
-          <button type="button" id="refresh-all" class="btn">Refresh Chain State</button>
-        </div>
-      </div>
-
-      <nav class="nav-bar" aria-label="Primary views">
-        <div class="nav-tabs" role="tablist">
-          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="chronicle">Ruling Chronicle</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cheatlog">Failed Cheat Log (<span id="cheat-tab-count">0</span>)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="canon">Canon Memory (<span id="canon-tab-count">0</span>)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="clamp">Clamp Sandbox</button>
-        </div>
-        <div class="season-pill" id="season-pill">
-          <span id="season-status-label">Loading season...</span>
-          <div class="season-bar" aria-hidden="true"><div class="season-fill" id="season-fill"></div></div>
-          <span id="season-count-label">0 / 40</span>
-        </div>
-      </nav>
+  <header class="top-strip">
+    <div class="container top-strip-inner">
+      <span>GenLayer Studionet (chain 61999) | Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer"></a></span>
+      <button type="button" id="refresh-all" class="btn">Refresh Chain State</button>
     </div>
   </header>
 
+  <section class="container hero-wrap" aria-label="World overview and portable item spotlight">
+    <div class="asymmetric-top">
+      <div class="tactile">
+        <h1 class="brand-title">Authorless Realm</h1>
+        <p class="brand-claim">LLM proposes, contract decides. Persistent shared-world RPG where validator proposals are clamped and applied in deterministic Python.</p>
+        <div class="season-row">
+          <div class="season-pill" id="season-pill">
+            <span id="season-status-label">Loading season...</span>
+            <div class="season-bar" aria-hidden="true"><div class="season-fill" id="season-fill"></div></div>
+            <span id="season-count-label">0 / 40</span>
+          </div>
+          <span class="mono" id="rulings-loaded-label" style="color:var(--muted);">Loading rulings...</span>
+        </div>
+      </div>
+
+      <div class="tactile tactile-inset">
+        <strong style="display:block;margin-bottom:6px;">Cross-Campaign Silver Dagger</strong>
+        <p style="font-size:0.88rem;margin:0 0 10px;color:var(--muted-inset);">Items live in the world registry, not one campaign. Mira holds <span class="mono">item:000002</span> from <span class="mono">ruling:000005</span> here; archived v1 <span class="mono">0xeDA0...5e66</span> proved <span class="mono">item:000007</span> across campaigns at <span class="mono">ruling:000039</span>.</p>
+        <button type="button" class="btn" id="demo-cross-btn">Demo: Cross-Campaign Proof</button>
+        <div id="cross-proof-box" class="compare-drawer hidden"></div>
+      </div>
+    </div>
+  </section>
+
   <main id="main-content" class="container">
-    <div id="global-status" class="feedback-box hidden" role="status" aria-live="polite"></div>
+    <nav class="nav-tabs-wrap" aria-label="Primary views">
+      <div class="seg-rail" role="tablist" id="seg-rail">
+        <div class="seg-indicator" id="seg-indicator" aria-hidden="true"></div>
+        <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="chronicle">Ruling Chronicle</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cheatlog">Failed Cheat Log (<span id="cheat-tab-count">0</span>)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="canon">Canon Memory (<span id="canon-tab-count">0</span>)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="clamp">Clamp Sandbox</button>
+      </div>
+    </nav>
+
+    <div id="global-status" class="feedback-box hidden" role="status" aria-live="polite" style="margin-bottom:18px;"></div>
 
     <div class="editorial-grid">
       <div>
-        <section id="tab-chronicle" class="panel" aria-labelledby="chronicle-heading">
+        <section id="tab-chronicle" class="tactile panel" aria-labelledby="chronicle-heading">
           <div class="panel-head">
             <h2 id="chronicle-heading" class="panel-title">Ruling Chronicle</h2>
-            <span class="mono" id="rulings-loaded-label" style="color:var(--muted);">Loading...</span>
           </div>
 
           <div class="filter-row">
@@ -74,7 +85,7 @@
           </div>
         </section>
 
-        <section id="tab-cheatlog" class="panel hidden" aria-labelledby="cheat-heading">
+        <section id="tab-cheatlog" class="tactile panel hidden" aria-labelledby="cheat-heading">
           <div class="panel-head">
             <h2 id="cheat-heading" class="panel-title">Failed Cheat Log (Public, Append-Only)</h2>
             <span class="status-tag status-cheat" id="rejected-counter">0 flagged entries</span>
@@ -95,7 +106,7 @@
           <div id="cheat-list" class="ruling-list"></div>
         </section>
 
-        <section id="tab-canon" class="panel hidden" aria-labelledby="canon-heading">
+        <section id="tab-canon" class="tactile panel hidden" aria-labelledby="canon-heading">
           <div class="panel-head">
             <h2 id="canon-heading" class="panel-title">Canon Memory</h2>
             <span class="mono" id="canon-count-label" style="color:var(--muted);">0 facts</span>
@@ -104,7 +115,7 @@
           <div id="canon-list" class="ruling-list"></div>
         </section>
 
-        <section id="tab-clamp" class="panel hidden" aria-labelledby="clamp-heading">
+        <section id="tab-clamp" class="tactile panel hidden" aria-labelledby="clamp-heading">
           <div class="panel-head">
             <h2 id="clamp-heading" class="panel-title">preview_clamp: Hand-Written Proposal, Real Clamp Code</h2>
           </div>
@@ -131,7 +142,7 @@
       </div>
 
       <aside class="desk" aria-label="Character desk and action submission">
-        <section class="panel">
+        <section class="tactile panel">
           <div class="panel-head">
             <h2 class="panel-title">Character &amp; Action Desk</h2>
           </div>
@@ -191,23 +202,12 @@
           <div id="action-feedback" class="feedback-box hidden" role="status" aria-live="polite"></div>
         </section>
 
-        <section class="panel">
-          <div class="panel-head">
-            <h2 class="panel-title">Cross-Campaign Silver Dagger</h2>
-          </div>
-          <p style="font-size:0.9rem;margin-top:0;">Items belong to the world registry, not one campaign. On archived evidence deploy <span class="mono">0xeDA0...5e66</span>, Silver Dagger (<span class="mono">item:000007</span>) was earned in Campaign 1 (<span class="mono">ruling:000036</span>) and cited against undead in Campaign 2 (<span class="mono">ruling:000039</span>). On this public demo deploy, Mira carries <span class="mono">item:000002</span> from <span class="mono">ruling:000005</span>.</p>
-          <div class="demo-row">
-            <button type="button" class="btn" id="demo-cross-btn">Demo: Cross-Campaign Proof</button>
-          </div>
-          <div id="cross-proof-box" class="compare-drawer hidden"></div>
-        </section>
-
-        <section class="panel">
+        <section class="tactile panel">
           <div class="panel-head">
             <h2 class="panel-title">Browser Key &amp; Wallet</h2>
           </div>
           <p style="font-size:0.85rem;margin-top:0;color:var(--muted);">A local key is created automatically in your browser. Losing it loses your character, so export a backup before clearing site data. Reading rulings and preview_clamp are free; sending writes requires Studionet test GEN (via <a href="https://studio.genlayer.com" target="_blank" rel="noopener noreferrer">GenLayer Studio</a> faucet) or a funded browser wallet.</p>
-          <div class="mono" id="active-addr-box" style="padding:8px;background:var(--bg);border:1px solid var(--border);margin-bottom:8px;"></div>
+          <div class="mono" id="active-addr-box" style="padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;margin-bottom:8px;"></div>
           <div class="mono" id="balance-box" style="font-size:0.85rem;margin-bottom:10px;color:var(--muted);">Studionet GEN balance: checking...</div>
           <div class="demo-row">
             <button type="button" class="btn" id="export-key-btn">Export Key</button>
@@ -225,7 +225,7 @@
           <div id="key-feedback" class="feedback-box hidden" role="status" aria-live="polite"></div>
         </section>
 
-        <section class="panel" id="hof-panel">
+        <section class="tactile panel" id="hof-panel">
           <div class="panel-head">
             <h2 class="panel-title">Season &amp; Hall of Fame</h2>
           </div>

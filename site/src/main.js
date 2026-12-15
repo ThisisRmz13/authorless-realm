@@ -111,6 +111,14 @@ function renderSeason() {
   document.getElementById("season-fill").style.width = `${pct}%`;
   document.getElementById("cheat-tab-count").textContent = String(w.cheat_log_count ?? state.cheatLog.length);
   document.getElementById("canon-tab-count").textContent = String(w.canon_count ?? state.canon.length);
+  requestAnimationFrame(() => {
+    const cur = document.querySelector("[data-tab][aria-selected='true']");
+    const segInd = document.getElementById("seg-indicator");
+    if (segInd && cur) {
+      segInd.style.width = `${cur.offsetWidth}px`;
+      segInd.style.transform = `translateX(${cur.offsetLeft - 4}px)`;
+    }
+  });
 }
 
 function renderRulings() {
@@ -644,12 +652,26 @@ function init() {
 
   renderKeyPanel();
 
-  // Tabs
+  // Tabs + Cult sliding indicator
   const tabBtns = document.querySelectorAll("[data-tab]");
+  const segInd = document.getElementById("seg-indicator");
+  function moveSegIndicator(btn) {
+    if (!segInd || !btn) return;
+    segInd.style.width = `${btn.offsetWidth}px`;
+    segInd.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+  }
+  const initialActiveTab = document.querySelector("[data-tab][aria-selected='true']");
+  requestAnimationFrame(() => moveSegIndicator(initialActiveTab));
+  window.addEventListener("resize", () => {
+    const cur = document.querySelector("[data-tab][aria-selected='true']");
+    moveSegIndicator(cur);
+  });
+
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-tab");
       tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      moveSegIndicator(btn);
       for (const id of ["chronicle", "cheatlog", "canon", "clamp"]) {
         document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
       }
