@@ -13,7 +13,16 @@
   <header class="top-strip">
     <div class="container top-strip-inner">
       <span>GenLayer Studionet (chain 61999) | Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer"></a></span>
-      <button type="button" id="refresh-all" class="btn">Refresh Chain State</button>
+      <div class="top-actions">
+        <div class="header-wallet">
+          <div class="header-wallet-meta">
+            <span id="header-wallet-label" class="header-wallet-status">Studio wallet connected</span>
+            <span id="header-wallet-addr" class="mono header-wallet-addr"></span>
+          </div>
+          <button type="button" id="header-wallet-btn" class="btn">Use your wallet</button>
+        </div>
+        <button type="button" id="refresh-all" class="btn">Refresh Chain State</button>
+      </div>
     </div>
   </header>
 
@@ -206,14 +215,14 @@
           <div class="panel-head">
             <h2 class="panel-title">Browser Key &amp; Wallet</h2>
           </div>
-          <p style="font-size:0.85rem;margin-top:0;color:var(--muted);">A local key is created automatically in your browser. Losing it loses your character, so export a backup before clearing site data. Reading rulings and preview_clamp are free; sending writes requires Studionet test GEN (via <a href="https://studio.genlayer.com" target="_blank" rel="noopener noreferrer">GenLayer Studio</a> faucet) or a funded browser wallet.</p>
+          <p style="font-size:0.85rem;margin-top:0;color:var(--muted);">Writes use the temporary Studio wallet in your browser by default. Use your wallet from the header if you prefer. Losing your local Studio key loses your character, so export a backup before clearing site data. Reading rulings and preview_clamp are free; sending writes uses Studionet test GEN (via <a href="https://studio.genlayer.com" target="_blank" rel="noopener noreferrer">GenLayer Studio</a> faucet) or your connected wallet.</p>
           <div class="mono" id="active-addr-box" style="padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;margin-bottom:8px;"></div>
           <div class="mono" id="balance-box" style="font-size:0.85rem;margin-bottom:10px;color:var(--muted);">Studionet GEN balance: checking...</div>
           <div class="demo-row">
             <button type="button" class="btn" id="export-key-btn">Export Key</button>
             <button type="button" class="btn" id="import-key-toggle">Import Key</button>
             <button type="button" class="btn" id="rotate-key-btn">New Key</button>
-            <button type="button" class="btn" id="wallet-btn">Connect Wallet</button>
+            <button type="button" class="btn" id="wallet-btn">Use your wallet</button>
           </div>
           <form id="import-key-form" class="hidden" style="margin-top:10px;">
             <label for="import-key-input" class="field-label">Paste exported JSON or 0x private key</label>

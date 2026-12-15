@@ -121,19 +121,66 @@ export function activeAddress() {
 
 export async function connectWallet() {
   if (!window.ethereum) {
-    throw new Error("No browser wallet extension found. Use the local browser key instead.");
+    throw new Error("No browser wallet extension found. Keep using the Studio wallet instead.");
   }
   const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
   const addr = Array.isArray(accounts) ? String(accounts[0] || "") : "";
   if (!ADDRESS_RE.test(addr)) {
     throw new Error("Wallet did not return a valid address.");
   }
+  const chainIdHex = `0x${Number(NETWORK.id).toString(16)}`;
+  try {
+    const currentChain = await window.ethereum.request({ method: "eth_chainId" });
+    if (String(currentChain || "").toLowerCase() !== chainIdHex.toLowerCase()) {
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: chainIdHex }],
+        });
+      } catch (switchErr) {
+        if (switchErr?.code === 4001) {
+          throw new Error("Network switch cancelled in wallet.");
+        }
+        if (switchErr?.code === 4902) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [
+              {
+                chainId: chainIdHex,
+                chainName: NETWORK.name || "GenLayer Studionet",
+                rpcUrls: NETWORK.rpcUrls?.default?.http || ["https://studio.genlayer.com/api"],
+                nativeCurrency: NETWORK.nativeCurrency || { name: "GEN", symbol: "GEN", decimals: 18 },
+              },
+            ],
+          });
+        }
+      }
+    }
+  } catch (err) {
+    if (err?.code === 4001 || /cancelled/i.test(String(err?.message || ""))) {
+      throw new Error("Wallet network approval cancelled.");
+    }
+  }
+
   const client = createClient({
     chain: NETWORK,
     account: addr,
     provider: window.ethereum,
   });
-  await client.connect("studionet");
+  try {
+    await client.connect("studionet");
+  } catch (err) {
+    if (err?.code === 4001) {
+      throw new Error("Wallet connection cancelled.");
+    }
+    const msg = String(err?.message || err || "");
+    if (!/snap|wallet_getSnaps|wallet_requestSnaps|unsupported|not found/i.test(msg)) {
+      // Allow EIP-1193 wallets without MetaMask Snaps; rethrow unexpected failures.
+      if (!/network|chain/i.test(msg)) {
+        throw err;
+      }
+    }
+  }
   walletAddress = addr;
   walletClient = client;
   return addr;
@@ -143,6 +190,27 @@ export function disconnectWallet() {
   walletAddress = "";
   walletClient = null;
   return activeAddress();
+}
+
+let walletListenerAttached = false;
+export function subscribeWalletChanges(onChange) {
+  if (walletListenerAttached || !window.ethereum?.on) return;
+  walletListenerAttached = true;
+  window.ethereum.on("accountsChanged", (accounts) => {
+    if (!walletAddress) return;
+    const next = Array.isArray(accounts) ? String(accounts[0] || "") : "";
+    if (ADDRESS_RE.test(next)) {
+      walletAddress = next;
+      walletClient = createClient({
+        chain: NETWORK,
+        account: next,
+        provider: window.ethereum,
+      });
+    } else {
+      disconnectWallet();
+    }
+    onChange();
+  });
 }
 
 function getWriteClient() {
@@ -172,7 +240,7 @@ async function readJson(functionName, args = [], retries = 2) {
         address: CONTRACT_ADDRESS,
         functionName,
         args,
-        transactionHashVariant: "latest-final",
+        transactionHashVariant: "latest-nonfinal",
       });
       if (raw === "" || raw === null || raw === undefined) return null;
       if (typeof raw === "object") return raw;
@@ -443,11 +511,11 @@ async function sendWrite(functionName, args, onStatus = () => {}) {
     try {
       finalTx = await client.waitForFinalization({
         hash,
-        retries: 40,
+        retries: 5,
         fullTransaction: true,
       });
     } catch {
-      // Proceed with decided receipt if finalization polling times out.
+      // Proceed with decided receipt; reads use latest-nonfinal so ACCEPTED state updates immediately.
     }
   }
 

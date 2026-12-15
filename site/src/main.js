@@ -26,6 +26,7 @@ import {
   restLive,
   rotateLocalKey,
   submitActionLive,
+  subscribeWalletChanges,
   usingWallet,
 } from "./contract.js";
 import { buildCanonicalNarration, sha256Hex } from "./narration.js";
@@ -523,11 +524,20 @@ function renderHallOfFame() {
 }
 
 function renderKeyPanel() {
-  document.getElementById("active-addr-box").textContent =
-    `${usingWallet() ? "Connected wallet" : "Local browser key"}: ${activeAddress()}`;
-  document.getElementById("wallet-btn").textContent = usingWallet()
-    ? "Use Local Key"
-    : "Connect Wallet";
+  const walletMode = usingWallet();
+  const addr = activeAddress();
+  const statusLabel = walletMode ? "Your wallet connected" : "Studio wallet connected";
+  const btnLabel = walletMode ? "Use Studio wallet" : "Use your wallet";
+
+  const headerLabel = document.getElementById("header-wallet-label");
+  const headerAddr = document.getElementById("header-wallet-addr");
+  const headerBtn = document.getElementById("header-wallet-btn");
+  if (headerLabel) headerLabel.textContent = statusLabel;
+  if (headerAddr) headerAddr.textContent = addr;
+  if (headerBtn) headerBtn.textContent = btnLabel;
+
+  document.getElementById("active-addr-box").textContent = `${statusLabel}: ${addr}`;
+  document.getElementById("wallet-btn").textContent = btnLabel;
   refreshBalance();
 }
 
@@ -856,22 +866,32 @@ function init() {
     if (state.activeProfile === "mine") await loadSelectedCharacter();
   });
 
-  document.getElementById("wallet-btn").addEventListener("click", async () => {
+  async function toggleWallet(feedbackBox) {
     if (usingWallet()) {
       disconnectWallet();
       renderKeyPanel();
-      setBox(keyFeedback, "ok", "Switched back to local browser key.");
+      setBox(feedbackBox, "ok", "Switched back to Studio wallet.");
       if (state.activeProfile === "mine") await loadSelectedCharacter();
       return;
     }
     try {
       const addr = await connectWallet();
       renderKeyPanel();
-      setBox(keyFeedback, "ok", `Connected wallet ${addr}.`);
+      setBox(feedbackBox, "ok", `Connected your wallet: ${addr}.`);
       if (state.activeProfile === "mine") await loadSelectedCharacter();
     } catch (err) {
-      setBox(keyFeedback, "error", err?.message || String(err));
+      setBox(feedbackBox, "error", err?.message || String(err));
     }
+  }
+
+  document.getElementById("wallet-btn").addEventListener("click", () => toggleWallet(keyFeedback));
+  document
+    .getElementById("header-wallet-btn")
+    .addEventListener("click", () => toggleWallet(document.getElementById("global-status")));
+
+  subscribeWalletChanges(async () => {
+    renderKeyPanel();
+    if (state.activeProfile === "mine") await loadSelectedCharacter();
   });
 
   document.getElementById("claim-hof-btn").addEventListener("click", async () => {
