@@ -153,6 +153,11 @@ an annotation entry; nothing is ever removed.
 - One world, two campaigns at launch. Campaign 1 is the full campaign;
   campaign 2 is deliberately minimal, just enough to prove items carry
   across campaigns.
+- Cross-campaign enforcement is partial in the frozen contract: while a
+  character stands in a location from another campaign, item grants are
+  suppressed, but a valid action submitted to another open campaign can still
+  earn the standard XP/points. Closing that gap needs a contract change and a
+  new deploy, so it remains documented behavior here.
 - Studionet only. Points and items only; there is no money, prize pot, or
   token anywhere in the contract.
 - Records carry no wall-clock timestamps at all so validators executing at

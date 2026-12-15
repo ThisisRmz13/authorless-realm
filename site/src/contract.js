@@ -463,7 +463,7 @@ async function sendWrite(functionName, args, onStatus = () => {}) {
 
   onStatus({
     stage: "waiting",
-    text: "Waiting for GenLayer validators (often 30 to 90 seconds)...",
+    text: "Waiting for GenLayer validators (often 30 to 90 seconds, longer when Studionet is congested)...",
     txHash: hash,
   });
 

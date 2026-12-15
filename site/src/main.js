@@ -642,8 +642,6 @@ async function runWriteFlow(feedbackEl, fn) {
       const rid = rv.ruling?.ruling_id ? ` (${rv.ruling.ruling_id})` : "";
       setBox(feedbackEl, "ok", `Transaction accepted and recorded on-chain${rid}.`, res.hash);
     }
-    await refreshAll();
-    refreshBalance();
   } catch (err) {
     if (err instanceof NoConsensusError) {
       setBox(feedbackEl, "warn", err.message, err.txHash);
@@ -651,6 +649,9 @@ async function runWriteFlow(feedbackEl, fn) {
       setBox(feedbackEl, "error", err?.message || String(err));
     }
   } finally {
+    // Refresh even on error so a landed-but-unreported tx is visible before retry.
+    await refreshAll();
+    refreshBalance();
     state.busy = false;
   }
 }
