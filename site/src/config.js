@@ -1,8 +1,8 @@
 import { studionet } from "genlayer-js/chains";
 
-export const CONTRACT_ADDRESS = "0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57";
+export const CONTRACT_ADDRESS = "0x8674165e6a31485A741D895D2bf411D46136b8a7";
 export const CONTRACT_SHA256 =
-  "7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1";
+  "b5ea47f288de4f1428097f0a483b8c3d99ea68f19ee2fb6f65d78ccfdb156f56";
 export const NETWORK = studionet;
 export const NETWORK_LABEL = "GenLayer Studionet (chain 61999)";
 export const EXPLORER_URL = "https://explorer-studio.genlayer.com";

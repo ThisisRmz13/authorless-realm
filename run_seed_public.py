@@ -36,8 +36,9 @@ RESULTS_PATH = os.path.join(BASE, "seed-public-results.json")
 FINAL_PATH = os.path.join(BASE, "seed-public-final-state.json")
 INITIAL_PATH = os.path.join(BASE, "deploy-public-initial-world.json")
 CONTRACT_FILE = os.path.join(BASE, "authorless_realm.py")
-EXPECTED_SHA = "7f881ea80b4c33ac2b3083cac7e763291199b8eed5374f1754df7067cd510fa1"
+EXPECTED_SHA = "b5ea47f288de4f1428097f0a483b8c3d99ea68f19ee2fb6f65d78ccfdb156f56"
 CAMPAIGN = "campaign:1"
+OLD_CONTRACT = "0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57"
 MAX_ATTEMPTS = 3  # writes per action, retries only when no ruling exists
 
 ACCOUNTS = {
@@ -442,27 +443,13 @@ def main():
                                  "targets; recorded values are whatever the "
                                  "judge returned. Successful rulings were "
                                  "never resubmitted."),
-            "deploy_script_note": (
-                "run_deploy_public.py was edited after deploy: call() now "
-                "uses json.JSONDecoder().raw_decode to ignore the CLI "
-                "success line. This fixed a None initial-state read while "
-                "the contract call itself was healthy."),
-            "script_edit_note": (
-                "run_seed_public.py was edited after the first run. Exactly: "
-                "(1) ACTION_17_INTERRUPT, ACTION_17_OLD and "
-                "ACTION_17_FAILED_TXS constants added; (2) submit() takes a "
-                "max_attempts argument and actions 4 and 17 are capped at "
-                "1 attempt; (3) main() stops after action 4; (4) action 4 "
-                "and action 17 rewrite logging added to the log and rewrites "
-                "list; (5) the interrupted action 17 gap record was added; "
-                "(6) the resume loader now preserves rewrites and gaps. "
-                "No contract or successful ruling was changed."),
+            "resubmit_note": (
+                "Fresh deploy on 2026-12-16 of authorless_realm.py with the "
+                "validator canon-endorsement fix (sha256 b5ea47f28...). "
+                "Old deploy evidence is preserved in *.old.json files; "
+                "historical action-4/17 interrupt records belong only to the "
+                "old contract."),
             "started_at": datetime.now(timezone.utc).isoformat(),
-            "script_edit_note_3": (
-                "Resumed from ruling 16 on 2026-12-14: action 17 replaced with "
-                "non-combat item-free barrow scouting; actions 18-25 aligned "
-                "with Orrin's actual location (ash-fields) and clean step-by-step "
-                "returns to Emberford Gate; CLI path falls back to local npm-cache."),
         },
         "actions": [], "appeal": {}, "final": {},
     }
@@ -518,12 +505,8 @@ def main():
         "%s/%d turns" % (ACCOUNTS[k]["name"],
                          int(chars_now[k].get("turns_played", 0)))
         for k in ("kael", "mira", "orrin")))
-    note("EVIDENCE_NOTE run_deploy_public.py edited after deploy: "
-         "raw_decode parser fix for the None initial-state read")
-    note("SCRIPT_EDIT_NOTE run_seed_public.py edited after the first run: "
-         "ACTION_17_INTERRUPT/ACTION_17_OLD/ACTION_17_FAILED_TXS constants; "
-         "max_attempts=1 for #4 and #17; stop after #4; action 4/17 rewrite "
-         "logging; action 17 gap record; resume preserves rewrites and gaps")
+    note("RUN_NOTE fresh seed on contract %s after canon-endorsement fix; "
+         "historical action-4/17 records were old-contract-only" % CONTRACT)
 
     for n, base in enumerate(ACTIONS, 1):
         if n <= done:
@@ -539,7 +522,7 @@ def main():
         if n == 25 and not has_dagger("mira"):
             note("DAGGER still missing; using turn-25 fallback")
             action = FALLBACK_25
-        if n == 4:
+        if n == 4 and CONTRACT == OLD_CONTRACT:
             if not any(r.get("action_n") == 4
                        for r in results.get("rewrites", [])):
                 results.setdefault("rewrites", []).append({
@@ -558,7 +541,7 @@ def main():
                                    for t in ACTION_4_FAILED_TXS),
                          ACTION_4_OLD, base[1]))
                 save()
-        if n == 17:
+        if n == 17 and CONTRACT == OLD_CONTRACT:
             if not any(g.get("blocked_action_n") == 17
                        for g in results.get("gaps", [])):
                 mira = chars_now["mira"]
@@ -593,7 +576,7 @@ def main():
                          turn, ACTION_17_INTERRUPT["attempt_1"]["tx"],
                          ACTION_17_INTERRUPT["attempt_2"]["tx"]))
                 save()
-        if n == 17:
+        if n == 17 and CONTRACT == OLD_CONTRACT:
             if not any(r.get("action_n") == 17
                        for r in results.get("rewrites", [])):
                 results.setdefault("rewrites", []).append({

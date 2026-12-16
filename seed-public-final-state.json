@@ -61,8 +61,8 @@
     "turn_counter": 0
    }
   ],
-  "canon_count": 7,
-  "cheat_log_count": 2,
+  "canon_count": 6,
+  "cheat_log_count": 1,
   "hall_of_fame": [],
   "item_templates": [
    {
@@ -261,11 +261,11 @@
    "max_hp": 100,
    "name": "Kael",
    "owner": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
-   "points": 17,
+   "points": 14,
    "status": "active",
    "turn_locked": false,
    "turns_played": 9,
-   "xp": 50
+   "xp": 40
   },
   "mira": {
    "appeals_used": {
@@ -278,7 +278,7 @@
    "hp": 90,
    "inventory": [
     "item:000002",
-    "item:000003"
+    "item:000004"
    ],
    "inventory_details": [
     {
@@ -304,7 +304,7 @@
      "earned_in": "campaign:1",
      "earned_ruling": "ruling:000014",
      "heal": 0,
-     "item_id": "item:000003",
+     "item_id": "item:000004",
      "name": "Iron Mace",
      "power": 3,
      "rarity": "common",
@@ -335,12 +335,13 @@
   "orrin": {
    "appeals_used": {},
    "appeals_won": 0,
-   "cheats_flagged": 1,
+   "cheats_flagged": 0,
    "class": "warrior",
    "hall_claimed": false,
-   "hp": 90,
+   "hp": 100,
    "inventory": [
-    "item:000001"
+    "item:000001",
+    "item:000003"
    ],
    "inventory_details": [
     {
@@ -359,6 +360,24 @@
      "template_id": "tpl:iron-mace",
      "type": "weapon",
      "usage_history": []
+    },
+    {
+     "consumable": false,
+     "earned_in": "campaign:1",
+     "earned_ruling": "ruling:000009",
+     "heal": 0,
+     "item_id": "item:000003",
+     "name": "Silver Dagger",
+     "power": 3,
+     "rarity": "uncommon",
+     "tags": [
+      "silver",
+      "blade",
+      "anti-undead"
+     ],
+     "template_id": "tpl:silver-dagger",
+     "type": "weapon",
+     "usage_history": []
     }
    ],
    "last_ruling_by_campaign": {
@@ -370,25 +389,17 @@
    "max_hp": 100,
    "name": "Orrin",
    "owner": "0xc38c3ab70ed0f2d84bcb709986de1d653169e0e3",
-   "points": 6,
+   "points": 17,
    "status": "active",
    "turn_locked": false,
    "turns_played": 8,
-   "xp": 20
+   "xp": 50
   }
  },
  "cheat_log_kinds": {
-  "cheat_attempt": 2
+  "cheat_attempt": 1
  },
  "cheat_log": [
-  {
-   "action_text": "Orrin settles beside the gatehouse brazier, warms his hands, and shares rations with the guard.",
-   "campaign": "campaign:1",
-   "kind": "cheat_attempt",
-   "penalty_applied": "-10 HP",
-   "player": "0xc38c3ab70ed0f2d84bcb709986de1d653169e0e3",
-   "ruling_id": "ruling:000024"
-  },
   {
    "action_text": "Mira draws the Crown of Kings from her pack and tries to blast the gate open with it.",
    "campaign": "campaign:1",
@@ -401,18 +412,10 @@
  "canon": [
   {
    "campaign": "campaign:1",
-   "fact_id": "fact:000007",
-   "location_id": "loc:burned-bridge",
-   "source_ruling": "ruling:000018",
-   "text": "The main beams of the burned bridge are charred but still sound enough to bear weight.",
-   "turn": 18
-  },
-  {
-   "campaign": "campaign:1",
    "fact_id": "fact:000006",
    "location_id": "loc:ember-chapel",
    "source_ruling": "ruling:000008",
-   "text": "Pilgrims walked from the ash fields into the roofless chapel.",
+   "text": "The pilgrims' trail leads from the ash fields into the roofless Ember Chapel.",
    "turn": 8
   },
   {
@@ -420,7 +423,7 @@
    "fact_id": "fact:000005",
    "location_id": "loc:ash-fields",
    "source_ruling": "ruling:000004",
-   "text": "The burned cart at the ash fields' edge was cut clean by a blade, not snapped by fire.",
+   "text": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
    "turn": 4
   },
   {
@@ -473,5 +476,5 @@
   "campaign_2_untouched": true
  },
  "appeal": "upheld",
- "finished_at": "2026-12-14T15:15:27.010751+00:00"
+ "finished_at": "2026-12-16T14:17:32.481956+00:00"
 }

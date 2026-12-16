@@ -280,6 +280,19 @@ check("appeal equivalence hp tolerance 2",
       and not ar.appeal_proposals_equivalent({"overturn": True, "hp_delta": 0},
                                              {"overturn": False, "hp_delta": 0}))
 
+# Canon endorsement (validators must endorse the leader's canon wording).
+check("canon endorsement: same fact reworded is endorsed",
+      ar.canon_facts_equivalent(
+          "Lyra bribed the toll keeper with a silver coin.",
+          "Lyra bribed the toll keeper with silver."))
+check("canon endorsement: contradictory fact is not endorsed",
+      not ar.canon_facts_equivalent(
+          "Lyra bribed the toll keeper with a silver coin.",
+          "A dragon destroyed Emberford last winter."))
+check("canon endorsement: empty text never endorsed",
+      not ar.canon_facts_equivalent("", "Anything here.")
+      and not ar.canon_facts_equivalent("Anything here.", ""))
+
 # Malformed normalization.
 for raw in (None, "junk", 42, ["x"]):
     p = ar.normalize_proposal(raw)
@@ -538,6 +551,33 @@ check("no consensus: no penalty, no state change, turn not consumed",
       out["status"] == "no_consensus"
       and (before["hp"], before["points"], before["turns_played"])
       == (after["hp"], after["points"], after["turns_played"]))
+
+# Canon endorsement integration: unendorsed leader canon is NOT appended,
+# but the rest of the ruling stands. Endorsed canon is appended.
+SENDER["address"] = "0x" + "3" * 40
+canon_before = json.loads(realm.get_world())["canon_count"]
+_lead = proposal(has_canon_fact=True,
+                 canon_fact="Lyra bribed the toll keeper with a silver coin.",
+                 xp_delta=10, points_delta=3, reason="Bribe accepted.")
+set_responses(_lead, _lead,
+              {"canon_fact": "A dragon destroyed Emberford last winter."})
+out = json.loads(realm.submit_action(
+    "campaign:1", "I bribe the toll keeper with a silver coin."))
+check("unendorsed canon dropped, ruling still applied",
+      out["status"] == "ruled"
+      and out["ruling"]["applied"]["canon_fact_id"] == ""
+      and not out["ruling"]["applied"]["has_canon_fact"]
+      and out["ruling"]["applied"]["xp_delta"] == 10
+      and json.loads(realm.get_world())["canon_count"] == canon_before)
+set_responses(_lead, _lead,
+              {"canon_fact": "Lyra bribed the toll keeper with silver."})
+out = json.loads(realm.submit_action(
+    "campaign:1", "I bribe the toll keeper with a silver coin again."))
+check("endorsed canon appended",
+      out["status"] == "ruled"
+      and out["ruling"]["applied"]["canon_fact_id"] != ""
+      and json.loads(realm.get_world())["canon_count"] == canon_before + 1)
+SENDER["address"] = "0x" + "1" * 40
 
 # Consumable heal is deterministic from the template.
 stored = json.loads(realm.characters[SENDER["address"]])
