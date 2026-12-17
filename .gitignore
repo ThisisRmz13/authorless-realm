@@ -5,4 +5,5 @@ __pycache__/
 site/node_modules/
 site/dist/
 *-raw.txt
+*-raw.txt.old2
 *-receipt*.txt

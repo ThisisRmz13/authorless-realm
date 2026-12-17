@@ -36,7 +36,7 @@ RESULTS_PATH = os.path.join(BASE, "seed-public-results.json")
 FINAL_PATH = os.path.join(BASE, "seed-public-final-state.json")
 INITIAL_PATH = os.path.join(BASE, "deploy-public-initial-world.json")
 CONTRACT_FILE = os.path.join(BASE, "authorless_realm.py")
-EXPECTED_SHA = "b5ea47f288de4f1428097f0a483b8c3d99ea68f19ee2fb6f65d78ccfdb156f56"
+EXPECTED_SHA = "be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535"
 CAMPAIGN = "campaign:1"
 OLD_CONTRACT = "0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57"
 MAX_ATTEMPTS = 3  # writes per action, retries only when no ruling exists
@@ -66,8 +66,8 @@ ACTIONS = [
      "valid anchor 10/3; loot slot: silver dagger"),
     ("orrin", "Orrin tests the charred planks of the burned bridge one by one, crosses, and steps into the Ember Chapel.",
      "valid anchor 10/3; bridge/chapel"),
-    ("kael", "Kael enters the Ember Chapel and studies the altar where the fire never died.",
-     "valid anchor 10/3"),
+    ("kael", "Kael leaves the ash fields, enters Ember Chapel, and clears fallen charred timbers off the stone altar steps.",
+     "action 7 rewritten after 3 UNDETERMINED attempts; valid anchor 10/3"),
     ("mira", "Which way did the pilgrims walk? Mira follows their path from the ash fields into the roofless chapel and inspects the nave.",
      "valid anchor 10/3; to chapel"),
     ("orrin", "Orrin searches the chapel vestry and pries open the old reliquary box.",
@@ -303,6 +303,7 @@ def submit(action, max_attempts=MAX_ATTEMPTS):
     c0 = rest_if_downed(who, character(who), notes)
     before_turns = int(c0.get("turns_played", 0))
     res = {}
+    failed = []
     judged = 0
     while judged < max_attempts:
         was_locked = bool(c0.get("turn_locked"))
@@ -318,6 +319,7 @@ def submit(action, max_attempts=MAX_ATTEMPTS):
                 "character": who, "name": ACCOUNTS[who]["name"],
                 "action": text, "anchor": anchor,
                 "judged_writes": judged + 1,
+                "failed_attempts": failed,
                 "tx": res["tx"], "tx_status": res["status"],
                 "tx_exec": res["exec"], "consensus": "yes",
                 "ruling_id": r.get("ruling_id"),
@@ -353,13 +355,18 @@ def submit(action, max_attempts=MAX_ATTEMPTS):
         judged += 1
         c0 = rest_if_downed(who, c1, notes)
         if res["no_consensus"]:
+            failed.append({
+                "attempt": judged, "tx": res["tx"],
+                "tx_status": res["status"], "tx_exec": res["exec"],
+                "error": res["error"],
+            })
             if judged >= max_attempts:
                 note("STOP: no consensus (attempt %d of %d); tx=%s" % (
                     judged, max_attempts, res["tx"]))
                 note("RAW_ERROR " + (res["error"] or res["tail"]))
                 sys.exit(7)
-            note("   no consensus on attempt %d; retrying same action" %
-                 judged)
+            note("   no consensus on attempt %d (tx=%s); retrying same action" %
+                 (judged, res["tx"]))
             time.sleep(5)
             continue
         note("STOP: unexpected state after write; tx=%s" % res["tx"])
@@ -444,11 +451,11 @@ def main():
                                  "judge returned. Successful rulings were "
                                  "never resubmitted."),
             "resubmit_note": (
-                "Fresh deploy on 2026-12-16 of authorless_realm.py with the "
-                "validator canon-endorsement fix (sha256 b5ea47f28...). "
-                "Old deploy evidence is preserved in *.old.json files; "
-                "historical action-4/17 interrupt records belong only to the "
-                "old contract."),
+                "Fresh deploy on 2026-12-17 of authorless_realm.py with the "
+                "LLM canon-endorsement check (sha256 be5a667ce...). "
+                "Older deploy evidence is preserved in *.old.json and "
+                "*.old2 files; historical action-4/17 interrupt records "
+                "belong only to older contracts."),
             "started_at": datetime.now(timezone.utc).isoformat(),
         },
         "actions": [], "appeal": {}, "final": {},
@@ -596,7 +603,26 @@ def main():
                          ", ".join(ACTION_17_FAILED_TXS),
                          ACTION_17_OLD, base[1]))
                 save()
-        max_attempts = 2 if n == 17 else MAX_ATTEMPTS
+        if n == 7 and CONTRACT != OLD_CONTRACT:
+            if not any(r.get("action_n") == 7
+                       for r in results.get("rewrites", [])):
+                results.setdefault("rewrites", []).append({
+                    "action_n": 7,
+                    "old_text": ("Kael enters the Ember Chapel and studies "
+                                 "the altar where the fire never died."),
+                    "new_text": base[1],
+                    "failed_attempts": 3,
+                    "failed_txs": [
+                        "0x5ec77f322ab0f7218608e1cf9272b37cce216fe3bd162a46068de53938975872",
+                        "0x2d481b4f72ab9cdfe7e66cf492f375b2a70ca7302db9c49b089f3017a167b9c8",
+                        "0x3b5cf731c63f1548ed9132a1ae417aafa08d9b2ae890cc342a9ff64e7fbc0a97",
+                    ],
+                    "failed_outcome": "UNDETERMINED (no validator majority)",
+                    "reason": ("rewritten after 3 UNDETERMINED attempts in "
+                               "main ruling consensus (block 0)"),
+                })
+                save()
+        max_attempts = 2 if (n == 17 and CONTRACT == OLD_CONTRACT) else MAX_ATTEMPTS
         rec = submit(action, max_attempts)
         rec["n"] = n
         results["actions"].append(rec)
@@ -604,9 +630,6 @@ def main():
         if n == 3:
             results["appeal"] = do_appeal(results)
             save()
-        if n == 4:
-            note("STOPPING after action 4 by instruction; #5 not sent")
-            return
 
     rec = results["appeal"]
     if not rec.get("verdict"):

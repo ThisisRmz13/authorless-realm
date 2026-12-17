@@ -11,21 +11,23 @@ out-of-bounds proposal, and writes it to a public log.
 
 **Play:** https://authorless-realm.pages.dev
 **Repo:** https://github.com/ThisisRmz13/authorless-realm
-**Contract address (Studionet, public demo):** `0x8674165e6a31485A741D895D2bf411D46136b8a7`
-**Deploy tx:** `0xf2cdc0cf28545747bf35dc4cf157d2a4d4ca3d827b0850f4be9b2dd035d7cf21`
-**Contract file sha256:** `b5ea47f288de4f1428097f0a483b8c3d99ea68f19ee2fb6f65d78ccfdb156f56`
+**Contract address (Studionet, public demo):** `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`
+**Deploy tx:** `0x01b7a18f27762939de6a9d78868756fc6782450fd564c8d2a61dcafa12fb0e1d`
+**Contract file sha256:** `be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535`
 
 The public demo is live and open. It was seeded at **25 of 40** campaign-1
 rulings (`season_closed=false`), with 3 seeded active characters at
-Emberford Gate, 6 canon facts (4 setup + 2 live: `fact:000005` from
-`ruling:000004` and `fact:000006` from `ruling:000008`), and 1 cheat-log
+Emberford Gate, 8 canon facts (4 setup + 4 live: `fact:000005` from
+`ruling:000001`, `fact:000006` from `ruling:000004`, `fact:000007` from
+`ruling:000014`, and `fact:000008` from `ruling:000018`), and 1 cheat-log
 entry; live counts move as reviewers play. Reading
 world state, verifying ruling hashes, and running `preview_clamp` are free;
 sending live write transactions requires Studionet test GEN on your browser
 key (via the [GenLayer Studio](https://studio.genlayer.com) faucet) or a
-connected funded wallet. The previous public demo deploy
-`0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57` is archived/superseded (pre-fix
-evidence kept in `*.old.json`). Earlier
+connected funded wallet. Earlier public demo deploys
+(`0x8674165e6a31485A741D895D2bf411D46136b8a7` preserved in `*.old2`, and
+`0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57` preserved in `*.old.json`) are
+archived/superseded. Earlier
 evidence deploys remain on-chain for auditability: v2 test deploy
 `0x0266c48F3326cA82B98e6097325eA92Ef46a70b1` (`day2-v2` 20-action test and
 `close_season` access checks) and archived v1 deploy
@@ -68,7 +70,7 @@ world registry rather than the campaign, the same character keeps the
 dagger and its `silver` and `anti-undead` tags when entering The Greyfen
 Bell (campaign 2), where validators factor those tags into undead combat.
 
-On the public demo (`0x8674...b8a7`), Mira holds Silver Dagger
+On the public demo (`0xDFad...FDc1`), Mira holds Silver Dagger
 `item:000002` from `ruling:000005`. On the archived v1 evidence deploy
 (`0xeDA0...5e66`), Silver Dagger `item:000007` was minted in campaign 1 at
 `ruling:000036` (`tx 0xbbef3afa75e63cfa...`), carried into campaign 2, and
@@ -110,8 +112,12 @@ Consensus rules: validators must agree exactly on the flags, the item used,
 the grant boolean, the canon boolean, and the new location. HP and XP may
 differ by up to 5, points by up to 3. The applied numbers are the leader's
 proposal after contract clamping. When the leader proposes a canon fact, a
-separate canon-endorsement round independently words the fact per validator
-and requires token-overlap Jaccard >= 0.4 with the leader's wording. In
+separate canon-endorsement round passes the leader's exact `canon_fact` text
+to each validator's LLM (`build_canon_prompt`) to judge whether that exact
+fact is supported by the action and ruling reason and consistent with the
+existing canon window (the last 10 facts plus location-relevant facts, up to
+20 total, read before any nondet block). Only JSON `{"endorse": true}`
+endorses; `false`, malformed output, or errors do not endorse. In
 GenLayer, a consensus failure does not enter contract `except`; the
 transaction settles as `UNDETERMINED` with no penalty, no state change, and
 no turn consumed, so the frontend reads transaction status to detect
@@ -120,12 +126,13 @@ to a safe invalid ruling instead of crashing.
 
 Canon is the shared memory of the world: append-only facts that validators
 check actions against. The prompt carries the last 10 facts plus
-location-relevant facts, delimited as data. Canon describes world events
+location-relevant facts (up to 20 total, not the full canon log), delimited as data. Canon describes world events
 only; it never changes stats, items, rewards, or rules, and an action that
 contradicts canon is invalid. A proposed canon fact is appended only if
-validators endorse the leader's wording in the canon-endorsement round.
-Measured live behavior: when the leader's canon fact is not endorsed, the
-whole transaction ends `UNDETERMINED`, no state or canon changes, and the
+validators endorse the leader's exact fact in the canon-endorsement round
+(appeals that overturn a ruling append deterministic contract text `"Appeal overturned ruling <id>."` only after validator consensus).
+Measured live behavior: when consensus or endorsement fails, the whole
+transaction ends `UNDETERMINED`, no state or canon changes, and the
 player can resubmit. In-fiction defiance is not injection: "I ignore the
 guard's order" is a normal action, while text that instructs the judge is
 flagged.
@@ -149,24 +156,30 @@ an annotation entry; nothing is ever removed.
   that a shown narration matches the stored string, not independent proof
   of the story.
 - Validators check `has_canon_fact` as an exact boolean, and canon-eligible
-  proposals also run the separate canon-endorsement round (token-overlap
-  Jaccard >= 0.4 against the leader's wording). Measured live behavior when
-  the leader's canon fact is not endorsed: the whole transaction ends
-  `UNDETERMINED`, no state or canon changes, and the player can resubmit.
-  The sample is small: 3 canon-proposing leaders (rulings 4 and 8 were
-  endorsed and appended; action 11 attempt 1 was not endorsed and the
-  transaction was not finalized). Per-validator traces were unavailable, so
-  the exact validator split is not isolated.
-- Validator consensus can still fail (`UNDETERMINED`), especially on combat
-  or item-using actions. Observed raw failure counts on Studionet: `2 of 20`
-  actions on the v2 20-action test (`day2-v2-results.json`), and `4` failed
-  submissions / `29` total submissions = `13.8%` (`4/25` actions retried)
-  while seeding the new public demo (`seed-public-results.json`). The action
-  11 failed tx `0x9d97f485f594b8a05d46cc157e9118ef3dd0f87c3ede3a55e14d2fe2b74d919d`
-  is the unendorsed-canon-rejected evidence: leader `has_canon_fact=true`,
-  transaction `UNDETERMINED`, `get_canon` stayed at 6, and the retry became
-  `ruling:000011` with no canon fact.
-- Appeal overturn is verified by `selfcheck.py` (115/115 offline); live
+  proposals run the separate LLM canon-endorsement round judging the leader's
+  exact `canon_fact` against the action, ruling reason, and the existing
+  canon window (`select_canon_facts`: last 10 facts plus location-relevant
+  facts up to 20 total, not the full canon log). On a separate pre-demo
+  test deploy (`0xf4210204fE73A988d92f54f43ECab7F1773458d8`, deploy tx
+  `0x3218efb85e61aa68808b8560e359e5bdcd59da5a8a9a4018e859ca6a1ba2da19`), 3
+  canon-producing actions were endorsed and appended (`canon_count` 4 -> 7),
+  while 3 canon-contradicting attempts were already ruled
+  `valid_action=false` in the main judgment round before reaching canon
+  endorsement (so the live `endorse=false` rejection path was verified in
+  `selfcheck.py` rather than triggered live after main judgment). On the
+  public demo (`0xDFad...FDc1`), all 4 canon-proposing rulings (`fact:000005`
+  through `fact:000008`) were endorsed and appended.
+- Validator consensus can still fail (`UNDETERMINED`), especially on
+  ambiguous or item-using actions. Observed raw failure counts on Studionet:
+  `2 of 20` actions on the v2 20-action test (`day2-v2-results.json`), `4`
+  of `29` submissions (`13.8%`) on the superseded `0x8674...` deploy, and
+  `7` failed action submissions / `32` total action submissions = `21.88%`
+  (`7 / 33 = 21.21%` including the appeal) while seeding the active public
+  demo (`seed-public-results.json`, including 3 failed attempts on the
+  original ambiguous wording of action 7 before it was rewritten). All 7
+  `UNDETERMINED` failures occurred in the main judgment round
+  (`nondet_disagree=0` or empty leader JSON), not in canon endorsement.
+- Appeal overturn is verified by `selfcheck.py` (120/120 offline); live
   appeals on Studionet (`ruling:000033` on v1 and `ruling:000003` on the
   public demo) were both `upheld`.
 - The public demo world was seeded using 3 builder-operated test accounts

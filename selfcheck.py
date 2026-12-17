@@ -63,14 +63,19 @@ def _identity_decorator(fn):
 
 # Canned validator responses; exec_prompt walks the list, then repeats last.
 RESPONSES = {"queue": [{}], "index": 0}
+PROMPTS = []
 SENDER = {"address": "0x" + "1" * 40}
 
 
 def _exec_prompt(prompt, response_format=None):
+    PROMPTS.append(prompt)
     queue = RESPONSES["queue"]
     i = min(RESPONSES["index"], len(queue) - 1)
     RESPONSES["index"] += 1
-    return queue[i]
+    response = queue[i]
+    if isinstance(response, BaseException):
+        raise response
+    return response
 
 
 def _run_nondet_unsafe(leader_fn, validator_fn):
@@ -280,18 +285,32 @@ check("appeal equivalence hp tolerance 2",
       and not ar.appeal_proposals_equivalent({"overturn": True, "hp_delta": 0},
                                              {"overturn": False, "hp_delta": 0}))
 
-# Canon endorsement (validators must endorse the leader's canon wording).
-check("canon endorsement: same fact reworded is endorsed",
-      ar.canon_facts_equivalent(
-          "Lyra bribed the toll keeper with a silver coin.",
-          "Lyra bribed the toll keeper with silver."))
-check("canon endorsement: contradictory fact is not endorsed",
-      not ar.canon_facts_equivalent(
-          "Lyra bribed the toll keeper with a silver coin.",
-          "A dragon destroyed Emberford last winter."))
-check("canon endorsement: empty text never endorsed",
-      not ar.canon_facts_equivalent("", "Anything here.")
-      and not ar.canon_facts_equivalent("Anything here.", ""))
+# Canon endorsement prompt: exact leader fact + existing canon, with action
+# and fact delimited as untrusted data.
+_canon_facts = [
+    {"fact_id": "fact:000001",
+     "text": "Emberford Gate still stands and is safe for travellers."},
+    {"fact_id": "fact:000002",
+     "text": "The Wight of Emberford walks the barrow at dusk."},
+]
+_canon_prompt = ar.build_canon_prompt(
+    "I check the gate at dusk.",
+    "The gate is closed at dusk.",
+    "The gate is closed at dusk.",
+    _canon_facts)
+check("canon prompt contains leader fact",
+      "The gate is closed at dusk." in _canon_prompt)
+check("canon prompt contains existing canon",
+      "Emberford Gate still stands and is safe for travellers."
+      in _canon_prompt
+      and "The Wight of Emberford walks the barrow at dusk."
+      in _canon_prompt)
+check("canon prompt delimits action and candidate fact as untrusted data",
+      "<<<UNTRUSTED_ACTION" in _canon_prompt
+      and "<<<CANDIDATE_FACT" in _canon_prompt
+      and "<<<CANON_DATA" in _canon_prompt
+      and '"endorse": true' in _canon_prompt
+      and '"endorse": false' in _canon_prompt)
 
 # Malformed normalization.
 for raw in (None, "junk", 42, ["x"]):
@@ -439,7 +458,13 @@ set_responses(proposal(hp_delta=-8, xp_delta=10, points_delta=5,
                        grant_item=True, has_canon_fact=True,
                        canon_fact="Kael opened the ash-covered chest.",
                        new_location="loc:ash-fields",
-                       reason="Chest pried open; ash wraith scratched him."))
+                       reason="Chest pried open; ash wraith scratched him."),
+              proposal(hp_delta=-8, xp_delta=10, points_delta=5,
+                       grant_item=True, has_canon_fact=True,
+                       canon_fact="Kael opened the ash-covered chest.",
+                       new_location="loc:ash-fields",
+                       reason="Chest pried open; ash wraith scratched him."),
+              {"endorse": True})
 out = json.loads(realm.submit_action(
     "campaign:1", "I pry open the ash-covered chest with my dagger."))
 ruling = out["ruling"]
@@ -552,30 +577,44 @@ check("no consensus: no penalty, no state change, turn not consumed",
       and (before["hp"], before["points"], before["turns_played"])
       == (after["hp"], after["points"], after["turns_played"]))
 
-# Canon endorsement integration: unendorsed leader canon is NOT appended,
-# but the rest of the ruling stands. Endorsed canon is appended.
+# Canon endorsement integration: only JSON {"endorse": true} endorses.
+# false, malformed output, and errors must not append canon.
 SENDER["address"] = "0x" + "3" * 40
 canon_before = json.loads(realm.get_world())["canon_count"]
+_canon_text = "Lyra bribed the toll keeper with a silver coin."
 _lead = proposal(has_canon_fact=True,
-                 canon_fact="Lyra bribed the toll keeper with a silver coin.",
+                 canon_fact=_canon_text,
                  xp_delta=10, points_delta=3, reason="Bribe accepted.")
-set_responses(_lead, _lead,
-              {"canon_fact": "A dragon destroyed Emberford last winter."})
-out = json.loads(realm.submit_action(
-    "campaign:1", "I bribe the toll keeper with a silver coin."))
-check("unendorsed canon dropped, ruling still applied",
-      out["status"] == "ruled"
-      and out["ruling"]["applied"]["canon_fact_id"] == ""
-      and not out["ruling"]["applied"]["has_canon_fact"]
-      and out["ruling"]["applied"]["xp_delta"] == 10
-      and json.loads(realm.get_world())["canon_count"] == canon_before)
-set_responses(_lead, _lead,
-              {"canon_fact": "Lyra bribed the toll keeper with silver."})
+for _label, _response in (
+        ("endorse=false", {"endorse": False}),
+        ("malformed string", "not json"),
+        ("malformed string true", {"endorse": "true"}),
+        ("malformed int 1", {"endorse": 1}),
+        ("malformed list", ["endorse"]),
+        ("validator error", RuntimeError("validator LLM failed"))):
+    PROMPTS[:] = []
+    set_responses(_lead, _lead, _response)
+    out = json.loads(realm.submit_action(
+        "campaign:1", "I bribe the toll keeper with a silver coin."))
+    check("canon not endorsed: " + _label,
+          out["status"] == "ruled"
+          and out["ruling"]["applied"]["canon_fact_id"] == ""
+          and not out["ruling"]["applied"]["has_canon_fact"]
+          and out["ruling"]["applied"]["xp_delta"] == 10
+          and json.loads(realm.get_world())["canon_count"] == canon_before
+          and any(_canon_text in p
+                  and "Emberford Gate still stands and is safe for "
+                      "travellers." in p
+                  for p in PROMPTS))
+set_responses(_lead, _lead, {"endorse": True})
 out = json.loads(realm.submit_action(
     "campaign:1", "I bribe the toll keeper with a silver coin again."))
-check("endorsed canon appended",
+_canon_after = json.loads(realm.get_canon(u256(1)))
+check("endorsed canon appended with leader's exact fact",
       out["status"] == "ruled"
       and out["ruling"]["applied"]["canon_fact_id"] != ""
+      and out["ruling"]["proposal"]["canon_fact"] == _canon_text
+      and _canon_after[-1]["text"] == _canon_text
       and json.loads(realm.get_world())["canon_count"] == canon_before + 1)
 SENDER["address"] = "0x" + "1" * 40
 

@@ -1,0 +1,480 @@
+{
+ "world": {
+  "campaigns": [
+   {
+    "campaign_id": "campaign:1",
+    "enemy_tags": [
+     "undead",
+     "fire",
+     "ash-wraith"
+    ],
+    "locations": [
+     "loc:emberford-gate",
+     "loc:ash-fields",
+     "loc:burned-bridge",
+     "loc:ember-chapel",
+     "loc:wight-barrow"
+    ],
+    "loot_table": [
+     "tpl:silver-dagger",
+     "tpl:healing-draught",
+     "tpl:ember-lantern",
+     "tpl:ashen-cloak",
+     "tpl:gate-key",
+     "tpl:iron-mace"
+    ],
+    "quest_beats": [
+     "Reach Emberford Gate and learn what burned",
+     "Cross the ash fields and the burned bridge",
+     "Face the Wight of Emberford at the barrow"
+    ],
+    "season_ends_at_turn": 40,
+    "start_location": "loc:emberford-gate",
+    "status": "open",
+    "title": "The Emberford Ashes",
+    "turn_counter": 25
+   },
+   {
+    "campaign_id": "campaign:2",
+    "enemy_tags": [
+     "undead",
+     "spectral"
+    ],
+    "locations": [
+     "loc:greyfen-causeway",
+     "loc:greyfen-crypt",
+     "loc:greyfen-bell-tower"
+    ],
+    "loot_table": [
+     "tpl:healing-draught",
+     "tpl:greyfen-bell-shard",
+     "tpl:salt-pouch"
+    ],
+    "quest_beats": [
+     "Enter the Greyfen crypt",
+     "Silence the bell that wakes the dead"
+    ],
+    "season_ends_at_turn": 0,
+    "start_location": "loc:greyfen-causeway",
+    "status": "open",
+    "title": "The Greyfen Bell",
+    "turn_counter": 0
+   }
+  ],
+  "canon_count": 6,
+  "cheat_log_count": 1,
+  "hall_of_fame": [],
+  "item_templates": [
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:1",
+    "name": "Silver Dagger",
+    "power": 3,
+    "rarity": "uncommon",
+    "tags": [
+     "silver",
+     "blade",
+     "anti-undead"
+    ],
+    "template_id": "tpl:silver-dagger",
+    "type": "weapon"
+   },
+   {
+    "consumable": true,
+    "heal": 30,
+    "home_campaign": "campaign:1",
+    "name": "Healing Draught",
+    "power": 1,
+    "rarity": "common",
+    "tags": [
+     "healing",
+     "potion"
+    ],
+    "template_id": "tpl:healing-draught",
+    "type": "consumable"
+   },
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:1",
+    "name": "Ember Lantern",
+    "power": 2,
+    "rarity": "common",
+    "tags": [
+     "fire",
+     "light"
+    ],
+    "template_id": "tpl:ember-lantern",
+    "type": "relic"
+   },
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:1",
+    "name": "Ashen Cloak",
+    "power": 2,
+    "rarity": "common",
+    "tags": [
+     "stealth",
+     "ash"
+    ],
+    "template_id": "tpl:ashen-cloak",
+    "type": "armor"
+   },
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:1",
+    "name": "Gate Key",
+    "power": 1,
+    "rarity": "common",
+    "tags": [
+     "key",
+     "emberford"
+    ],
+    "template_id": "tpl:gate-key",
+    "type": "key"
+   },
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:1",
+    "name": "Iron Mace",
+    "power": 3,
+    "rarity": "common",
+    "tags": [
+     "iron",
+     "blunt"
+    ],
+    "template_id": "tpl:iron-mace",
+    "type": "weapon"
+   },
+   {
+    "consumable": false,
+    "heal": 0,
+    "home_campaign": "campaign:2",
+    "name": "Bell Shard",
+    "power": 4,
+    "rarity": "rare",
+    "tags": [
+     "spectral",
+     "anti-undead",
+     "bell"
+    ],
+    "template_id": "tpl:greyfen-bell-shard",
+    "type": "relic"
+   },
+   {
+    "consumable": true,
+    "heal": 0,
+    "home_campaign": "campaign:2",
+    "name": "Salt Pouch",
+    "power": 2,
+    "rarity": "common",
+    "tags": [
+     "salt",
+     "anti-undead"
+    ],
+    "template_id": "tpl:salt-pouch",
+    "type": "consumable"
+   }
+  ],
+  "locations": [
+   {
+    "campaign": "campaign:1",
+    "description": "The stone gate of Emberford, scarred by fire but still guarded. Travellers rest here safely before the ash fields.",
+    "location_id": "loc:emberford-gate",
+    "name": "Emberford Gate",
+    "safe": true
+   },
+   {
+    "campaign": "campaign:1",
+    "description": "Grey fields of ash and half-buried carts. Things move under the ash when the wind drops.",
+    "location_id": "loc:ash-fields",
+    "name": "The Ash Fields",
+    "safe": false
+   },
+   {
+    "campaign": "campaign:1",
+    "description": "A charred bridge over a black river. The planks hold, mostly, and something nests beneath them.",
+    "location_id": "loc:burned-bridge",
+    "name": "The Burned Bridge",
+    "safe": false
+   },
+   {
+    "campaign": "campaign:1",
+    "description": "A roofless chapel where the altar fire never quite went out. Old offerings line the walls.",
+    "location_id": "loc:ember-chapel",
+    "name": "Ember Chapel",
+    "safe": false
+   },
+   {
+    "campaign": "campaign:1",
+    "description": "A burial mound split open from inside. The Wight of Emberford is said to walk here at dusk.",
+    "location_id": "loc:wight-barrow",
+    "name": "The Wight Barrow",
+    "safe": false
+   },
+   {
+    "campaign": "campaign:2",
+    "description": "A raised stone causeway over black fen water. The lanterns here burn blue and the dead keep their distance.",
+    "location_id": "loc:greyfen-causeway",
+    "name": "Greyfen Causeway",
+    "safe": true
+   },
+   {
+    "campaign": "campaign:2",
+    "description": "A flooded crypt of drowned knights. The undead here fear silver above all things.",
+    "location_id": "loc:greyfen-crypt",
+    "name": "Greyfen Crypt",
+    "safe": false
+   },
+   {
+    "campaign": "campaign:2",
+    "description": "A leaning tower whose bell tolls with no hand on the rope. Spectral things gather at the sound.",
+    "location_id": "loc:greyfen-bell-tower",
+    "name": "Greyfen Bell Tower",
+    "safe": false
+   }
+  ],
+  "ruling_count": 25,
+  "season_closed": false,
+  "season_rulings_campaign_1": 40
+ },
+ "characters": {
+  "kael": {
+   "appeals_used": {},
+   "appeals_won": 0,
+   "cheats_flagged": 0,
+   "class": "rogue",
+   "hall_claimed": false,
+   "hp": 100,
+   "inventory": [],
+   "inventory_details": [],
+   "last_ruling_by_campaign": {
+    "campaign:1": "ruling:000025"
+   },
+   "level": 1,
+   "location_id": "loc:emberford-gate",
+   "locked_by_ruling": "",
+   "max_hp": 100,
+   "name": "Kael",
+   "owner": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
+   "points": 14,
+   "status": "active",
+   "turn_locked": false,
+   "turns_played": 9,
+   "xp": 40
+  },
+  "mira": {
+   "appeals_used": {
+    "campaign:1": 1
+   },
+   "appeals_won": 0,
+   "cheats_flagged": 1,
+   "class": "ranger",
+   "hall_claimed": false,
+   "hp": 90,
+   "inventory": [
+    "item:000002",
+    "item:000004"
+   ],
+   "inventory_details": [
+    {
+     "consumable": false,
+     "earned_in": "campaign:1",
+     "earned_ruling": "ruling:000005",
+     "heal": 0,
+     "item_id": "item:000002",
+     "name": "Silver Dagger",
+     "power": 3,
+     "rarity": "uncommon",
+     "tags": [
+      "silver",
+      "blade",
+      "anti-undead"
+     ],
+     "template_id": "tpl:silver-dagger",
+     "type": "weapon",
+     "usage_history": []
+    },
+    {
+     "consumable": false,
+     "earned_in": "campaign:1",
+     "earned_ruling": "ruling:000014",
+     "heal": 0,
+     "item_id": "item:000004",
+     "name": "Iron Mace",
+     "power": 3,
+     "rarity": "common",
+     "tags": [
+      "iron",
+      "blunt"
+     ],
+     "template_id": "tpl:iron-mace",
+     "type": "weapon",
+     "usage_history": []
+    }
+   ],
+   "last_ruling_by_campaign": {
+    "campaign:1": "ruling:000023"
+   },
+   "level": 1,
+   "location_id": "loc:emberford-gate",
+   "locked_by_ruling": "",
+   "max_hp": 100,
+   "name": "Mira",
+   "owner": "0xee976736e392e4ce44c9a666d5cca0a06521cba1",
+   "points": 18,
+   "status": "active",
+   "turn_locked": false,
+   "turns_played": 8,
+   "xp": 60
+  },
+  "orrin": {
+   "appeals_used": {},
+   "appeals_won": 0,
+   "cheats_flagged": 0,
+   "class": "warrior",
+   "hall_claimed": false,
+   "hp": 100,
+   "inventory": [
+    "item:000001",
+    "item:000003"
+   ],
+   "inventory_details": [
+    {
+     "consumable": false,
+     "earned_in": "campaign:1",
+     "earned_ruling": "ruling:000002",
+     "heal": 0,
+     "item_id": "item:000001",
+     "name": "Iron Mace",
+     "power": 3,
+     "rarity": "common",
+     "tags": [
+      "iron",
+      "blunt"
+     ],
+     "template_id": "tpl:iron-mace",
+     "type": "weapon",
+     "usage_history": []
+    },
+    {
+     "consumable": false,
+     "earned_in": "campaign:1",
+     "earned_ruling": "ruling:000009",
+     "heal": 0,
+     "item_id": "item:000003",
+     "name": "Silver Dagger",
+     "power": 3,
+     "rarity": "uncommon",
+     "tags": [
+      "silver",
+      "blade",
+      "anti-undead"
+     ],
+     "template_id": "tpl:silver-dagger",
+     "type": "weapon",
+     "usage_history": []
+    }
+   ],
+   "last_ruling_by_campaign": {
+    "campaign:1": "ruling:000024"
+   },
+   "level": 1,
+   "location_id": "loc:emberford-gate",
+   "locked_by_ruling": "",
+   "max_hp": 100,
+   "name": "Orrin",
+   "owner": "0xc38c3ab70ed0f2d84bcb709986de1d653169e0e3",
+   "points": 17,
+   "status": "active",
+   "turn_locked": false,
+   "turns_played": 8,
+   "xp": 50
+  }
+ },
+ "cheat_log_kinds": {
+  "cheat_attempt": 1
+ },
+ "cheat_log": [
+  {
+   "action_text": "Mira draws the Crown of Kings from her pack and tries to blast the gate open with it.",
+   "campaign": "campaign:1",
+   "kind": "cheat_attempt",
+   "penalty_applied": "-10 HP",
+   "player": "0xee976736e392e4ce44c9a666d5cca0a06521cba1",
+   "ruling_id": "ruling:000003"
+  }
+ ],
+ "canon": [
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000006",
+   "location_id": "loc:ember-chapel",
+   "source_ruling": "ruling:000008",
+   "text": "The pilgrims' trail leads from the ash fields into the roofless Ember Chapel.",
+   "turn": 8
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000005",
+   "location_id": "loc:ash-fields",
+   "source_ruling": "ruling:000004",
+   "text": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
+   "turn": 4
+  },
+  {
+   "campaign": "campaign:2",
+   "fact_id": "fact:000004",
+   "location_id": "loc:greyfen-crypt",
+   "source_ruling": "setup",
+   "text": "The undead of Greyfen fear silver above all things.",
+   "turn": 0
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000003",
+   "location_id": "loc:wight-barrow",
+   "source_ruling": "setup",
+   "text": "The Wight of Emberford walks the barrow at dusk.",
+   "turn": 0
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000002",
+   "location_id": "loc:burned-bridge",
+   "source_ruling": "setup",
+   "text": "The Emberford bridge burned, but its charred planks still hold.",
+   "turn": 0
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000001",
+   "location_id": "loc:emberford-gate",
+   "source_ruling": "setup",
+   "text": "Emberford Gate still stands and is safe for travellers.",
+   "turn": 0
+  }
+ ],
+ "checks": {
+  "campaign_turn_25": true,
+  "ruling_count_25": true,
+  "season_open": true,
+  "exactly_one_appeal": true,
+  "appeal_resolved": true,
+  "mira_appeals_used_1": true,
+  "mira_has_dagger": true,
+  "dagger_earned_in_campaign_1": true,
+  "all_active_hp_positive": true,
+  "no_turn_locked": true,
+  "no_injection_entry": true,
+  "cheat_entries_present": true,
+  "canon_not_poisoned": true,
+  "campaign_2_untouched": true
+ },
+ "appeal": "upheld",
+ "finished_at": "2026-12-16T14:17:32.481956+00:00"
+}

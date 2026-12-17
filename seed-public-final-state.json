@@ -61,7 +61,7 @@
     "turn_counter": 0
    }
   ],
-  "canon_count": 6,
+  "canon_count": 8,
   "cheat_log_count": 1,
   "hall_of_fame": [],
   "item_templates": [
@@ -261,11 +261,11 @@
    "max_hp": 100,
    "name": "Kael",
    "owner": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
-   "points": 14,
+   "points": 17,
    "status": "active",
    "turn_locked": false,
    "turns_played": 9,
-   "xp": 40
+   "xp": 50
   },
   "mira": {
    "appeals_used": {
@@ -389,11 +389,11 @@
    "max_hp": 100,
    "name": "Orrin",
    "owner": "0xc38c3ab70ed0f2d84bcb709986de1d653169e0e3",
-   "points": 17,
+   "points": 20,
    "status": "active",
    "turn_locked": false,
    "turns_played": 8,
-   "xp": 50
+   "xp": 60
   }
  },
  "cheat_log_kinds": {
@@ -412,19 +412,35 @@
  "canon": [
   {
    "campaign": "campaign:1",
-   "fact_id": "fact:000006",
-   "location_id": "loc:ember-chapel",
-   "source_ruling": "ruling:000008",
-   "text": "The pilgrims' trail leads from the ash fields into the roofless Ember Chapel.",
-   "turn": 8
+   "fact_id": "fact:000008",
+   "location_id": "loc:burned-bridge",
+   "source_ruling": "ruling:000018",
+   "text": "Orrin confirmed that the charred main beams of the burned bridge still hold weight.",
+   "turn": 18
   },
   {
    "campaign": "campaign:1",
-   "fact_id": "fact:000005",
+   "fact_id": "fact:000007",
+   "location_id": "loc:wight-barrow",
+   "source_ruling": "ruling:000014",
+   "text": "The Wight Barrow's outer chamber holds an offering niche, now opened and emptied.",
+   "turn": 14
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000006",
    "location_id": "loc:ash-fields",
    "source_ruling": "ruling:000004",
    "text": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
    "turn": 4
+  },
+  {
+   "campaign": "campaign:1",
+   "fact_id": "fact:000005",
+   "location_id": "loc:emberford-gate",
+   "source_ruling": "ruling:000001",
+   "text": "The gate guard recounts the tragic night the bridge was put to the torch.",
+   "turn": 1
   },
   {
    "campaign": "campaign:2",
@@ -476,5 +492,5 @@
   "campaign_2_untouched": true
  },
  "appeal": "upheld",
- "finished_at": "2026-12-16T14:17:32.481956+00:00"
+ "finished_at": "2026-12-17T16:07:51.223452+00:00"
 }

@@ -25,6 +25,7 @@ import {
   readWorld,
   restLive,
   rotateLocalKey,
+  setRateLimitHandler,
   submitActionLive,
   subscribeWalletChanges,
   usingWallet,
@@ -34,7 +35,7 @@ import { buildCanonicalNarration, sha256Hex } from "./narration.js";
 const state = {
   world: null,
   rulings: [],
-  rulingsLimit: 8,
+  rulingsLimit: 5,
   cheatLog: [],
   canon: [],
   activeProfile: "mine", // "mine" | "mira" | "kael" | "orrin"
@@ -128,12 +129,6 @@ function renderRulings() {
   const campFilter = document.getElementById("filter-campaign").value;
   const outFilter = document.getElementById("filter-outcome").value;
   const total = Number(state.world?.ruling_count || state.rulings.length);
-  document.getElementById("rulings-loaded-label").textContent =
-    `Showing ${state.rulings.length} of ${total} rulings`;
-
-  const loadOlderBtn = document.getElementById("load-older-btn");
-  loadOlderBtn.classList.toggle("hidden", state.rulings.length >= total);
-
   const filtered = state.rulings.filter((r) => {
     const ap = r.applied || {};
     if (campFilter !== "all" && r.campaign !== campFilter) return false;
@@ -145,15 +140,41 @@ function renderRulings() {
     return true;
   });
 
+  const filtersActive = campFilter !== "all" || outFilter !== "all";
+  document.getElementById("rulings-loaded-label").textContent = filtersActive
+    ? `Showing ${filtered.length} matching (${state.rulings.length} of ${total} loaded)`
+    : `Showing ${state.rulings.length} of ${total} rulings`;
+
+  const loadOlderBtn = document.getElementById("load-older-btn");
+  loadOlderBtn.classList.toggle("hidden", state.rulings.length >= total);
+
   if (!filtered.length) {
-    list.appendChild(
-      el("div", {
-        className: "feedback-box",
-        text: total === 0
-          ? "No rulings recorded on this contract yet. Create a character and submit the first action."
-          : "No rulings match the current filters. Reset filters to view loaded rulings.",
-      })
-    );
+    if (total === 0) {
+      list.appendChild(
+        el("div", {
+          className: "feedback-box",
+          text: "No rulings recorded on this contract yet. Create a character and submit the first action.",
+        })
+      );
+    } else {
+      const resetBtn = el("button", {
+        type: "button",
+        className: "btn",
+        style: "margin-left:10px;",
+        text: "Reset filters",
+        onClick: () => {
+          document.getElementById("filter-campaign").value = "all";
+          document.getElementById("filter-outcome").value = "all";
+          renderRulings();
+        },
+      });
+      list.appendChild(
+        el("div", { className: "feedback-box" }, [
+          document.createTextNode("No rulings match the current filters."),
+          resetBtn,
+        ])
+      );
+    }
     return;
   }
 
@@ -560,14 +581,14 @@ async function refreshBalance() {
   }
 }
 
-async function loadSelectedCharacter() {
+async function loadSelectedCharacter(force = false) {
   const key = state.activeProfile;
   const addr =
     key === "mine"
       ? activeAddress()
       : SEEDED_CHARACTERS.find((s) => s.key === key)?.address;
   try {
-    const c = await readCharacter(addr);
+    const c = await readCharacter(addr, force);
     state.charactersByKey[key] = c || null;
   } catch (err) {
     if (!state.charactersByKey[key] || state.charactersByKey[key]?._error) {
@@ -578,15 +599,15 @@ async function loadSelectedCharacter() {
   renderHallOfFame();
 }
 
-async function refreshAll() {
+async function refreshAll(force = false) {
   const globalStatus = document.getElementById("global-status");
   try {
-    const w = await readWorld();
+    const w = await readWorld(force);
     state.world = w;
     const [rulings, cheatLog, canon] = await Promise.all([
-      readRecentRulings(w?.ruling_count || 0, state.rulingsLimit),
-      readCheatLog(50),
-      readCanon(50),
+      readRecentRulings(w?.ruling_count || 0, state.rulingsLimit, force),
+      readCheatLog(50, force),
+      readCanon(50, force),
     ]);
     state.rulings = rulings;
     state.cheatLog = cheatLog;
@@ -596,12 +617,45 @@ async function refreshAll() {
     renderRulings();
     renderCheatLog();
     renderCanon();
-    await loadSelectedCharacter();
+    await loadSelectedCharacter(force);
   } catch (err) {
     setBox(
       globalStatus,
       "error",
       `Could not read contract ${CONTRACT_ADDRESS} on Studionet: ${err?.message || err}`
+    );
+    if (!state.world) {
+      document.getElementById("ruling-list").textContent = "";
+      document.getElementById("ruling-list").appendChild(
+        el("div", {
+          className: "feedback-box warn",
+          text: "Could not load rulings (Studionet RPC busy or rate limited). Click Refresh Chain State to retry.",
+        })
+      );
+      document.getElementById("hof-body").textContent = "Unavailable until chain state loads.";
+      if (state.charactersByKey[state.activeProfile] === undefined) {
+        state.charactersByKey[state.activeProfile] = { _error: err?.message || "RPC busy" };
+        renderCharacterDesk();
+      }
+    }
+  }
+}
+
+async function loadOlderRulings() {
+  const globalStatus = document.getElementById("global-status");
+  const total = Number(state.world?.ruling_count || 0);
+  if (!total) return;
+  state.rulingsLimit = Math.min(total, state.rulingsLimit + 8);
+  try {
+    // readRecentRulings uses rulingCache for already-loaded rulings and fetches only newly revealed older ones.
+    state.rulings = await readRecentRulings(total, state.rulingsLimit, false);
+    globalStatus.classList.add("hidden");
+    renderRulings();
+  } catch (err) {
+    setBox(
+      globalStatus,
+      "warn",
+      `Could not load older rulings yet (${err?.message || err}). Try again in a moment.`
     );
   }
 }
@@ -650,7 +704,7 @@ async function runWriteFlow(feedbackEl, fn) {
     }
   } finally {
     // Refresh even on error so a landed-but-unreported tx is visible before retry.
-    await refreshAll();
+    await refreshAll(true);
     refreshBalance();
     state.busy = false;
   }
@@ -689,7 +743,11 @@ function init() {
     });
   });
 
-  document.getElementById("refresh-all").addEventListener("click", refreshAll);
+  setRateLimitHandler((msg) => {
+    setBox(document.getElementById("global-status"), "warn", msg);
+  });
+
+  document.getElementById("refresh-all").addEventListener("click", () => refreshAll(true));
   document.getElementById("filter-campaign").addEventListener("change", renderRulings);
   document.getElementById("filter-outcome").addEventListener("change", renderRulings);
   document.getElementById("campaign-select").addEventListener("change", renderCharacterDesk);
@@ -698,9 +756,8 @@ function init() {
     if (loadBtn.disabled) return;
     loadBtn.disabled = true;
     loadBtn.textContent = "Loading...";
-    state.rulingsLimit += 8;
     try {
-      await refreshAll();
+      await loadOlderRulings();
     } finally {
       loadBtn.disabled = false;
       loadBtn.textContent = "Load Older Rulings";

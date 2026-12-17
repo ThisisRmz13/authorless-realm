@@ -1,48 +1,45 @@
-CONTRACT 0x8674165e6a31485A741D895D2bf411D46136b8a7
-BALANCES {"kael": "0.11744487199998542", "mira": "0.067757103999988537", "orrin": "0.008800047999988946"}
+CONTRACT 0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1
+BALANCES {"kael": "0.114968403999962075", "mira": "0.065996643999971133", "orrin": "0.006478671999967894"}
 PREFLIGHT ruling_count=0 canon=4 season_closed=false
-CREATE Kael (kael): tx=0x89270fa8d73e1068 status=ACCEPTED
-CREATE Mira (mira): tx=0xa33798384708c340 status=ACCEPTED
-CREATE Orrin (orrin): tx=0x403a3322842e06a5 status=ACCEPTED
+CREATE Kael (kael): tx=0x57b3b1be160a57ed status=ACCEPTED
+CREATE Mira (mira): tx=0x991db1301b2d82dc status=ACCEPTED
+CREATE Orrin (orrin): tx=0xbb8dfd83027a76db status=ACCEPTED
 CHARACTERS ready: Kael/0 turns, Mira/0 turns, Orrin/0 turns
-RUN_NOTE fresh seed on contract 0x8674165e6a31485A741D895D2bf411D46136b8a7 after canon-endorsement fix; historical action-4/17 records were old-contract-only
-[ruling:000001] Kael rule=ruling:000001 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate
-[ruling:000002] Orrin rule=ruling:000002 attempt=1 xp=10 pts=3 hp=100 loc=loc:ash-fields
+RUN_NOTE fresh seed on contract 0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1 after canon-endorsement fix; historical action-4/17 records were old-contract-only
+   no consensus on attempt 1 (tx=0x1d5cf0d528e9787fd2b458b8f4e66b3462103bbbbea6f449d78b9bf625d88ab8); retrying same action
+[ruling:000001] Kael rule=ruling:000001 attempt=2 xp=10 pts=3 hp=100 loc=loc:emberford-gate
+   no consensus on attempt 1 (tx=0xf64df3aed3fb10469fda688b1f547d317be8772cfda473d803ea027674e0181c); retrying same action
+   no consensus on attempt 2 (tx=0x186fca442dde2023f5726108e7013fa5f4525e799b5d525a6400ed6a04356e6a); retrying same action
+[ruling:000002] Orrin rule=ruling:000002 attempt=3 xp=10 pts=3 hp=100 loc=loc:ash-fields
 [ruling:000003] Mira rule=ruling:000003 attempt=1 xp=0 pts=0 hp=90 loc=loc:emberford-gate
-APPEAL upheld on ruling:000003 (tx 0xd81c38a5a088dc3d)
+APPEAL upheld on ruling:000003 (tx 0x82f6db081a259a66)
 [ruling:000004] Kael rule=ruling:000004 attempt=1 xp=10 pts=3 hp=100 loc=loc:ash-fields
-STOPPING after action 4 by instruction; #5 not sent
-CONTRACT 0x8674165e6a31485A741D895D2bf411D46136b8a7
-BALANCES {"kael": "0.117125019999982186", "mira": "0.067439283999985303", "orrin": "0.008560231999986536"}
-CHARACTERS ready: Kael/2 turns, Mira/1 turns, Orrin/1 turns
-RUN_NOTE fresh seed on contract 0x8674165e6a31485A741D895D2bf411D46136b8a7 after canon-endorsement fix; historical action-4/17 records were old-contract-only
 [ruling:000005] Mira rule=ruling:000005 attempt=1 xp=10 pts=3 hp=90 loc=loc:ash-fields
 [ruling:000006] Orrin rule=ruling:000006 attempt=1 xp=20 pts=8 hp=100 loc=loc:ember-chapel
-   no consensus on attempt 1; retrying same action
-[ruling:000007] Kael rule=ruling:000007 attempt=2 xp=0 pts=0 hp=100 loc=loc:ash-fields
+   no consensus on attempt 1 (tx=0x5ec77f322ab0f7218608e1cf9272b37cce216fe3bd162a46068de53938975872); retrying same action
+   no consensus on attempt 2 (tx=0x2d481b4f72ab9cdfe7e66cf492f375b2a70ca7302db9c49b089f3017a167b9c8); retrying same action
+STOP: no consensus (attempt 3 of 3); tx=0x3b5cf731c63f1548ed9132a1ae417aafa08d9b2ae890cc342a9ff64e7fbc0a97
+RAW_ERROR Error: Write 0x3b5cf731c63f1548ed9132a1ae417aafa08d9b2ae890cc342a9ff64e7fbc0a97 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN.
+CONTRACT 0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1
+BALANCES {"kael": "0.113207639999946489", "mira": "0.065597755999967312", "orrin": "0.005277007999956602"}
+CHARACTERS ready: Kael/2 turns, Mira/2 turns, Orrin/2 turns
+RUN_NOTE fresh seed on contract 0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1 after canon-endorsement fix; historical action-4/17 records were old-contract-only
+[ruling:000007] Kael rule=ruling:000007 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
 [ruling:000008] Mira rule=ruling:000008 attempt=1 xp=10 pts=3 hp=90 loc=loc:ember-chapel
-   no consensus on attempt 1; retrying same action
+   no consensus on attempt 1 (tx=0xa59a0bc38abd5e91b0e0a3421cac32837c3ef3fea53afd5de132b6b8f8aa2177); retrying same action
 [ruling:000009] Orrin rule=ruling:000009 attempt=2 xp=10 pts=3 hp=100 loc=loc:ember-chapel
 [ruling:000010] Kael rule=ruling:000010 attempt=1 xp=0 pts=0 hp=100 loc=loc:ash-fields
-   no consensus on attempt 1; retrying same action
-[ruling:000011] Mira rule=ruling:000011 attempt=2 xp=10 pts=3 hp=90 loc=loc:wight-barrow
+[ruling:000011] Mira rule=ruling:000011 attempt=1 xp=10 pts=3 hp=90 loc=loc:wight-barrow
 [ruling:000012] Orrin rule=ruling:000012 attempt=1 xp=10 pts=3 hp=100 loc=loc:ember-chapel
-   no consensus on attempt 1; retrying same action
-[ruling:000013] Kael rule=ruling:000013 attempt=2 xp=20 pts=8 hp=100 loc=loc:burned-bridge
+[ruling:000013] Kael rule=ruling:000013 attempt=1 xp=20 pts=8 hp=100 loc=loc:burned-bridge
 [ruling:000014] Mira rule=ruling:000014 attempt=1 xp=10 pts=3 hp=90 loc=loc:wight-barrow
 [ruling:000015] Orrin rule=ruling:000015 attempt=1 xp=0 pts=0 hp=100 loc=loc:ember-chapel
 [ruling:000016] Kael rule=ruling:000016 attempt=1 xp=0 pts=0 hp=100 loc=loc:burned-bridge
 [ruling:000017] Mira rule=ruling:000017 attempt=1 xp=0 pts=0 hp=90 loc=loc:wight-barrow
-CONTRACT 0x8674165e6a31485A741D895D2bf411D46136b8a7
-BALANCES {"kael": "0.115844219999970776", "mira": "0.066556483999976777", "orrin": "0.007277903999975597"}
-CHARACTERS ready: Kael/6 turns, Mira/6 turns, Orrin/6 turns
-RUN_NOTE fresh seed on contract 0x8674165e6a31485A741D895D2bf411D46136b8a7 after canon-endorsement fix; historical action-4/17 records were old-contract-only
+[ruling:000018] Orrin rule=ruling:000018 attempt=1 xp=10 pts=3 hp=100 loc=loc:burned-bridge
 [ruling:000019] Kael rule=ruling:000019 attempt=1 xp=0 pts=0 hp=100 loc=loc:burned-bridge
 [ruling:000020] Mira rule=ruling:000020 attempt=1 xp=10 pts=3 hp=90 loc=loc:ember-chapel
-CONTRACT 0x8674165e6a31485A741D895D2bf411D46136b8a7
-BALANCES {"kael": "0.115764387999969953", "mira": "0.066476799999975954", "orrin": "0.00695773599997248"}
-CHARACTERS ready: Kael/7 turns, Mira/7 turns, Orrin/7 turns
-RUN_NOTE fresh seed on contract 0x8674165e6a31485A741D895D2bf411D46136b8a7 after canon-endorsement fix; historical action-4/17 records were old-contract-only
+[ruling:000021] Orrin rule=ruling:000021 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate
 [ruling:000022] Kael rule=ruling:000022 attempt=1 xp=10 pts=3 hp=100 loc=loc:emberford-gate
 [ruling:000023] Mira rule=ruling:000023 attempt=1 xp=10 pts=3 hp=90 loc=loc:emberford-gate
 [ruling:000024] Orrin rule=ruling:000024 attempt=1 xp=0 pts=0 hp=100 loc=loc:emberford-gate

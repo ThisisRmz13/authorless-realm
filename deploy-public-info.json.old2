@@ -1,0 +1,9 @@
+{
+ "contract": "0x8674165e6a31485A741D895D2bf411D46136b8a7",
+ "deploy_tx": "0xf2cdc0cf28545747bf35dc4cf157d2a4d4ca3d827b0850f4be9b2dd035d7cf21",
+ "sha256": "b5ea47f288de4f1428097f0a483b8c3d99ea68f19ee2fb6f65d78ccfdb156f56",
+ "network": "studionet",
+ "deployer": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
+ "deployed_at": "2026-12-16T13:04:25.435508+00:00",
+ "accounts_note": "All three characters are test accounts operated by the builder; no external players."
+}

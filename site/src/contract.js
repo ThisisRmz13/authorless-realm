@@ -18,6 +18,24 @@ let walletAddress = "";
 let walletClient = null;
 const rulingCache = new Map();
 const itemCache = new Map();
+const characterCache = new Map();
+let worldCache = null;
+let cheatLogCache = null;
+let canonCache = null;
+let rateLimitHandler = null;
+let lastReadStartMs = 0;
+
+export function setRateLimitHandler(fn) {
+  rateLimitHandler = typeof fn === "function" ? fn : null;
+}
+
+export function clearReadCaches() {
+  worldCache = null;
+  cheatLogCache = null;
+  canonCache = null;
+  characterCache.clear();
+  rulingCache.clear();
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -233,8 +251,14 @@ function getWriteClient() {
   return localClient;
 }
 
-async function readJson(functionName, args = [], retries = 2) {
+async function readJson(functionName, args = [], retries = 4) {
   for (let attempt = 0; attempt <= retries; attempt += 1) {
+    // Space out read requests slightly to stay comfortably below Studionet's 30 req/min limit.
+    const now = Date.now();
+    const waitMs = Math.max(0, lastReadStartMs + 140 - now);
+    lastReadStartMs = now + waitMs;
+    if (waitMs > 0) await sleep(waitMs);
+
     try {
       const raw = await getReadClient().readContract({
         address: CONTRACT_ADDRESS,
@@ -251,9 +275,18 @@ async function readJson(functionName, args = [], retries = 2) {
       }
     } catch (err) {
       const msg = String(err?.message || err || "");
-      const retryable = /busy|slots|429|rate limit|temporarily/i.test(msg);
+      const isRateLimit = /429|rate.?limit|too many/i.test(msg) || err?.status === 429;
+      const retryable = isRateLimit || /busy|slots|temporarily|network|fetch/i.test(msg);
       if (retryable && attempt < retries) {
-        await sleep(1200 * (attempt + 1));
+        const delayMs = isRateLimit
+          ? Math.min(16000, 3000 * (2 ** attempt))
+          : 1500 * (attempt + 1);
+        if (isRateLimit && rateLimitHandler) {
+          rateLimitHandler(
+            `Studionet RPC rate limited (30 req/min). Retrying automatically in ${Math.round(delayMs / 1000)}s (${attempt + 1}/${retries})...`
+          );
+        }
+        await sleep(delayMs);
         continue;
       }
       throw err;
@@ -268,14 +301,22 @@ export function rememberItemsFromCharacter(char) {
   }
 }
 
-export async function readWorld() {
-  return await readJson("get_world", []);
+export async function readWorld(force = false) {
+  if (!force && worldCache) return worldCache;
+  const w = await readJson("get_world", []);
+  if (w) worldCache = w;
+  return w;
 }
 
-export async function readCharacter(address) {
+export async function readCharacter(address, force = false) {
   if (!address) return null;
-  const char = await readJson("get_character", [String(address).toLowerCase()]);
+  const key = String(address).toLowerCase();
+  if (!force && characterCache.has(key)) {
+    return characterCache.get(key);
+  }
+  const char = await readJson("get_character", [key]);
   if (char) rememberItemsFromCharacter(char);
+  characterCache.set(key, char || null);
   return char;
 }
 
@@ -288,7 +329,7 @@ export async function readRuling(rulingId, force = false) {
   return r;
 }
 
-export async function readRecentRulings(totalCount, limit = 8, forceLatest = false) {
+export async function readRecentRulings(totalCount, limit = 5, forceLatest = false) {
   const total = Math.max(0, Number(totalCount || 0));
   if (!total) return [];
   const start = Math.max(1, total - limit + 1);
@@ -319,14 +360,20 @@ export async function readRecentRulings(totalCount, limit = 8, forceLatest = fal
   return results.filter(Boolean);
 }
 
-export async function readCheatLog(limit = 50) {
+export async function readCheatLog(limit = 50, force = false) {
+  if (!force && cheatLogCache) return cheatLogCache;
   const data = await readJson("get_cheat_log", [limit]);
-  return Array.isArray(data) ? data : [];
+  const arr = Array.isArray(data) ? data : [];
+  cheatLogCache = arr;
+  return arr;
 }
 
-export async function readCanon(limit = 50) {
+export async function readCanon(limit = 50, force = false) {
+  if (!force && canonCache) return canonCache;
   const data = await readJson("get_canon", [limit]);
-  return Array.isArray(data) ? data : [];
+  const arr = Array.isArray(data) ? data : [];
+  canonCache = arr;
+  return arr;
 }
 
 export async function readItem(itemId) {
@@ -519,7 +566,7 @@ async function sendWrite(functionName, args, onStatus = () => {}) {
     }
   }
 
-  rulingCache.clear();
+  clearReadCaches();
   return {
     hash,
     receipt: finalTx,

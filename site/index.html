@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Authorless Realm: an on-chain shared-world text RPG on GenLayer Studionet where LLM validators propose rulings, endorse canon facts, and deterministic Python enforces state.">
   <title>Authorless Realm | On-Chain RPG on GenLayer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B45'/%3E%3Cpath d='M32 12L48 20v14c0 10.5-6.8 18.8-16 22-9.2-3.2-16-11.5-16-22V20l16-8z' fill='none' stroke='%23F4F3EF' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 33l5 5 10-11' fill='none' stroke='%23F4F3EF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <!-- Design Read: Cult UI inspired tactile layered surface with sliding segmented tabs and asymmetric spotlight strip, dial ENERGY 2 / RHYTHM 3 / MOTION 2 -->
   <link rel="stylesheet" href="./src/styles.css">
 </head>
@@ -12,7 +14,7 @@
 
   <header class="top-strip">
     <div class="container top-strip-inner">
-      <span>GenLayer Studionet (chain 61999) | Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer"></a></span>
+      <span>GenLayer Studionet (chain 61999) | Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer"></a> | <a href="https://github.com/ThisisRmz13/authorless-realm" target="_blank" rel="noopener noreferrer">GitHub</a></span>
       <div class="top-actions">
         <div class="header-wallet">
           <div class="header-wallet-meta">
@@ -120,7 +122,7 @@
             <h2 id="canon-heading" class="panel-title">Canon Memory</h2>
             <span class="mono" id="canon-count-label" style="color:var(--muted);">0 facts</span>
           </div>
-          <p style="margin-top:0;">Shared world facts appended only by valid, unflagged rulings (or initial world setup). Canon is delimited as data in validator prompts and never alters stats or caps.</p>
+          <p style="margin-top:0;">Shared world facts from initial setup or valid, unflagged rulings where validators independently endorse the leader's exact canon fact against the action and existing canon. Canon is delimited as data in validator prompts and never alters stats or caps.</p>
           <div id="canon-list" class="ruling-list"></div>
         </section>
 
@@ -248,7 +250,7 @@
   </main>
 
   <footer class="container">
-    <p>Authorless Realm on GenLayer Studionet (chain 61999). Public demo seeded with 3 builder-operated test accounts. Points and items only; no money or token anywhere.</p>
+    <p>Authorless Realm on GenLayer Studionet (chain 61999). Public demo seeded with 3 builder-operated test accounts. Points and items only; no money or token anywhere. <a href="https://github.com/ThisisRmz13/authorless-realm" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
   </footer>
 
   <script type="module" src="./src/main.js"></script>
