@@ -1,0 +1,243 @@
+{
+ "campaigns": [
+  {
+   "campaign_id": "campaign:1",
+   "enemy_tags": [
+    "undead",
+    "fire",
+    "ash-wraith"
+   ],
+   "locations": [
+    "loc:emberford-gate",
+    "loc:ash-fields",
+    "loc:burned-bridge",
+    "loc:ember-chapel",
+    "loc:wight-barrow"
+   ],
+   "loot_table": [
+    "tpl:silver-dagger",
+    "tpl:healing-draught",
+    "tpl:ember-lantern",
+    "tpl:ashen-cloak",
+    "tpl:gate-key",
+    "tpl:iron-mace"
+   ],
+   "quest_beats": [
+    "Reach Emberford Gate and learn what burned",
+    "Cross the ash fields and the burned bridge",
+    "Face the Wight of Emberford at the barrow"
+   ],
+   "season_ends_at_turn": 40,
+   "start_location": "loc:emberford-gate",
+   "status": "open",
+   "title": "The Emberford Ashes",
+   "turn_counter": 0
+  },
+  {
+   "campaign_id": "campaign:2",
+   "enemy_tags": [
+    "undead",
+    "spectral"
+   ],
+   "locations": [
+    "loc:greyfen-causeway",
+    "loc:greyfen-crypt",
+    "loc:greyfen-bell-tower"
+   ],
+   "loot_table": [
+    "tpl:healing-draught",
+    "tpl:greyfen-bell-shard",
+    "tpl:salt-pouch"
+   ],
+   "quest_beats": [
+    "Enter the Greyfen crypt",
+    "Silence the bell that wakes the dead"
+   ],
+   "season_ends_at_turn": 0,
+   "start_location": "loc:greyfen-causeway",
+   "status": "open",
+   "title": "The Greyfen Bell",
+   "turn_counter": 0
+  }
+ ],
+ "canon_count": 4,
+ "cheat_log_count": 0,
+ "hall_of_fame": [],
+ "item_templates": [
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:1",
+   "name": "Silver Dagger",
+   "power": 3,
+   "rarity": "uncommon",
+   "tags": [
+    "silver",
+    "blade",
+    "anti-undead"
+   ],
+   "template_id": "tpl:silver-dagger",
+   "type": "weapon"
+  },
+  {
+   "consumable": true,
+   "heal": 30,
+   "home_campaign": "campaign:1",
+   "name": "Healing Draught",
+   "power": 1,
+   "rarity": "common",
+   "tags": [
+    "healing",
+    "potion"
+   ],
+   "template_id": "tpl:healing-draught",
+   "type": "consumable"
+  },
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:1",
+   "name": "Ember Lantern",
+   "power": 2,
+   "rarity": "common",
+   "tags": [
+    "fire",
+    "light"
+   ],
+   "template_id": "tpl:ember-lantern",
+   "type": "relic"
+  },
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:1",
+   "name": "Ashen Cloak",
+   "power": 2,
+   "rarity": "common",
+   "tags": [
+    "stealth",
+    "ash"
+   ],
+   "template_id": "tpl:ashen-cloak",
+   "type": "armor"
+  },
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:1",
+   "name": "Gate Key",
+   "power": 1,
+   "rarity": "common",
+   "tags": [
+    "key",
+    "emberford"
+   ],
+   "template_id": "tpl:gate-key",
+   "type": "key"
+  },
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:1",
+   "name": "Iron Mace",
+   "power": 3,
+   "rarity": "common",
+   "tags": [
+    "iron",
+    "blunt"
+   ],
+   "template_id": "tpl:iron-mace",
+   "type": "weapon"
+  },
+  {
+   "consumable": false,
+   "heal": 0,
+   "home_campaign": "campaign:2",
+   "name": "Bell Shard",
+   "power": 4,
+   "rarity": "rare",
+   "tags": [
+    "spectral",
+    "anti-undead",
+    "bell"
+   ],
+   "template_id": "tpl:greyfen-bell-shard",
+   "type": "relic"
+  },
+  {
+   "consumable": true,
+   "heal": 0,
+   "home_campaign": "campaign:2",
+   "name": "Salt Pouch",
+   "power": 2,
+   "rarity": "common",
+   "tags": [
+    "salt",
+    "anti-undead"
+   ],
+   "template_id": "tpl:salt-pouch",
+   "type": "consumable"
+  }
+ ],
+ "locations": [
+  {
+   "campaign": "campaign:1",
+   "description": "The stone gate of Emberford, scarred by fire but still guarded. Travellers rest here safely before the ash fields.",
+   "location_id": "loc:emberford-gate",
+   "name": "Emberford Gate",
+   "safe": true
+  },
+  {
+   "campaign": "campaign:1",
+   "description": "Grey fields of ash and half-buried carts. Things move under the ash when the wind drops.",
+   "location_id": "loc:ash-fields",
+   "name": "The Ash Fields",
+   "safe": false
+  },
+  {
+   "campaign": "campaign:1",
+   "description": "A charred bridge over a black river. The planks hold, mostly, and something nests beneath them.",
+   "location_id": "loc:burned-bridge",
+   "name": "The Burned Bridge",
+   "safe": false
+  },
+  {
+   "campaign": "campaign:1",
+   "description": "A roofless chapel where the altar fire never quite went out. Old offerings line the walls.",
+   "location_id": "loc:ember-chapel",
+   "name": "Ember Chapel",
+   "safe": false
+  },
+  {
+   "campaign": "campaign:1",
+   "description": "A burial mound split open from inside. The Wight of Emberford is said to walk here at dusk.",
+   "location_id": "loc:wight-barrow",
+   "name": "The Wight Barrow",
+   "safe": false
+  },
+  {
+   "campaign": "campaign:2",
+   "description": "A raised stone causeway over black fen water. The lanterns here burn blue and the dead keep their distance.",
+   "location_id": "loc:greyfen-causeway",
+   "name": "Greyfen Causeway",
+   "safe": true
+  },
+  {
+   "campaign": "campaign:2",
+   "description": "A flooded crypt of drowned knights. The undead here fear silver above all things.",
+   "location_id": "loc:greyfen-crypt",
+   "name": "Greyfen Crypt",
+   "safe": false
+  },
+  {
+   "campaign": "campaign:2",
+   "description": "A leaning tower whose bell tolls with no hand on the rope. Spectral things gather at the sound.",
+   "location_id": "loc:greyfen-bell-tower",
+   "name": "Greyfen Bell Tower",
+   "safe": false
+  }
+ ],
+ "ruling_count": 0,
+ "season_closed": false,
+ "season_rulings_campaign_1": 40
+}

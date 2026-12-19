@@ -36,9 +36,9 @@ RESULTS_PATH = os.path.join(BASE, "seed-public-results.json")
 FINAL_PATH = os.path.join(BASE, "seed-public-final-state.json")
 INITIAL_PATH = os.path.join(BASE, "deploy-public-initial-world.json")
 CONTRACT_FILE = os.path.join(BASE, "authorless_realm.py")
-EXPECTED_SHA = "be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535"
+EXPECTED_SHA = "aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a"
 CAMPAIGN = "campaign:1"
-OLD_CONTRACT = "0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57"
+OLD_CONTRACT = "0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1"
 MAX_ATTEMPTS = 3  # writes per action, retries only when no ruling exists
 
 ACCOUNTS = {
@@ -451,10 +451,11 @@ def main():
                                  "judge returned. Successful rulings were "
                                  "never resubmitted."),
             "resubmit_note": (
-                "Fresh deploy on 2026-12-17 of authorless_realm.py with the "
-                "LLM canon-endorsement check (sha256 be5a667ce...). "
-                "Older deploy evidence is preserved in *.old.json and "
-                "*.old2 files; historical action-4/17 interrupt records "
+                "Fresh deploy on 2026-12-19 of authorless_realm.py requiring "
+                "the canon-round payload to equal the first-round candidate "
+                "before validator LLM endorsement (sha256 aa0619585...). "
+                "Older deploy evidence is preserved in *.old.json, *.old2, "
+                "and *.old3 files; historical action-4/17 interrupt records "
                 "belong only to older contracts."),
             "started_at": datetime.now(timezone.utc).isoformat(),
         },

@@ -1,18 +1,22 @@
 # Authorless Realm — build status
 
-Dec 17, 2026. Contract upgraded with LLM validator canon endorsement (`sha256: be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535`), tested on a separate pre-demo deploy, deployed and seeded to 25/40 rulings on Studionet (`0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`), static frontend (`site/`) rebuilt with RPC rate-limit backoff/caching, GitHub link, updated Canon Memory copy, favicon, meta description, and mobile layout fixes, and verified live read-only against Studionet. Ready to push to GitHub (`origin main`), confirm Cloudflare deployment, and resubmit.
+Dec 19, 2026. Contract upgraded to require the canon-round payload to equal the first-round `leader_canon` candidate before asking validators to endorse it, and to verify and assign the returned `endorsed_canon` string (`sha256: aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a`), verified offline (`selfcheck.py` **122/122** pass), deployed and seeded to 25/40 rulings on Studionet (`0x87A218d702118B4642EC009779db4aE92A642966`). Static frontend (`site/`) updated to point at `0x87A218d702118B4642EC009779db4aE92A642966`.
 
 ## Deployments (Studionet)
 
-- **LLM canon-endorsement deploy (active public demo):** `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`
+- **Active public demo (canon-round equality fix):** `0x87A218d702118B4642EC009779db4aE92A642966`
+  - Deploy tx: `0xabb52b0218ca28cce813a05fe5dfc71477c56eeccbf6fdf9fe88411f654ccef9` (`ACCEPTED`)
+  - Contract file sha256: `aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a`
+  - World state: **25 / 40** campaign-1 rulings (`season_closed=false`, 15 turns open for reviewers), `campaign:2` untouched (`turn_counter=0`), **canon_count=9** (4 setup + 5 live endorsed: `fact:000005` from `ruling:000004`, `fact:000006` from `ruling:000007`, `fact:000007` from `ruling:000008`, `fact:000008` from `ruling:000009`, `fact:000009` from `ruling:000014`), 1 cheat-log entry (`ruling:000003` with upheld appeal), 0 injection entries.
+  - Seeded test characters (all active, unlocked, at `loc:emberford-gate`):
+    - Kael (`rogue`): 100 HP, 60 XP, 18 pts, 9 turns, no items
+    - Mira (`ranger`): 90 HP, 60 XP, 18 pts, 8 turns, carries `Silver Dagger` (`item:000002`, earned `campaign:1` `ruling:000005`) and `Iron Mace` (`item:000004`, earned `campaign:1` `ruling:000014`)
+    - Orrin (`warrior`): 100 HP, 50 XP, 17 pts, 8 turns, carries `Iron Mace` (`item:000001`, earned `campaign:1` `ruling:000002`) and `Silver Dagger` (`item:000003`, earned `campaign:1` `ruling:000009`)
+  - Evidence: `deploy-public-*`, `seed-public-*`, `seed-public-final-state.json` (14/14 checks `PASS`), `seed-public-results.json`.
+
+- **Previous LLM canon-endorsement deploy (archived/superseded, `*.old3`):** `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`
   - Deploy tx: `0x01b7a18f27762939de6a9d78868756fc6782450fd564c8d2a61dcafa12fb0e1d` (`ACCEPTED`)
   - Contract file sha256: `be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535`
-  - World state: **25 / 40** campaign-1 rulings (`season_closed=false`, 15 turns open for reviewers), `campaign:2` untouched (`turn_counter=0`), **canon_count=8** (4 setup + 4 live: `fact:000005` from `ruling:000001`, `fact:000006` from `ruling:000004`, `fact:000007` from `ruling:000014`, `fact:000008` from `ruling:000018`), 1 cheat-log entry (`ruling:000003` with upheld appeal), 0 injection entries.
-  - Seeded test characters (all active, unlocked, at `loc:emberford-gate`):
-    - Kael (`rogue`): 100 HP, 50 XP, 17 pts, 9 turns, no items
-    - Mira (`ranger`): 90 HP, 60 XP, 18 pts, 8 turns — carries `Silver Dagger` (`item:000002`, earned `campaign:1` `ruling:000005`) and `Iron Mace` (`item:000004`, earned `campaign:1` `ruling:000014`)
-    - Orrin (`warrior`): 100 HP, 60 XP, 20 pts, 8 turns — carries `Iron Mace` (`item:000001`, earned `campaign:1` `ruling:000002`) and `Silver Dagger` (`item:000003`, earned `campaign:1` `ruling:000009`)
-  - Evidence: `deploy-public-*`, `seed-public-*`, `seed-public-final-state.json` (14/14 checks `PASS`), with `seed-public-results.json` containing the same final state.
 
 - **Pre-demo LLM canon test deploy (archived test contract):** `0xf4210204fE73A988d92f54f43ECab7F1773458d8`
   - Deploy tx: `0x3218efb85e61aa68808b8560e359e5bdcd59da5a8a9a4018e859ca6a1ba2da19` (`ACCEPTED`)
@@ -35,27 +39,22 @@ Dec 17, 2026. Contract upgraded with LLM validator canon endorsement (`sha256: b
   - Deploy tx: `0x67507139e4d98144cf83c50709bb51cd5c7342ce37d4ad045b6236aa16dee2a9`
   - Contract file sha256: `1c6ce0e60f9082a1b43db72707fb6d1c65becfa099105dbcc3812aff2a7a62f1`
 
-## LLM canon endorsement fix
+## Canon-round equality fix
 
-- **Contract:** `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`
-- **Deploy tx:** `0x01b7a18f27762939de6a9d78868756fc6782450fd564c8d2a61dcafa12fb0e1d`
-- **Contract sha256:** `be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535`
-- **Live verification (Studionet):** `ruling_count=25`, `canon_count=8` (4 setup + 4 live: `fact:000005` from `ruling:000001`, `fact:000006` from `ruling:000004`, `fact:000007` from `ruling:000014`, `fact:000008` from `ruling:000018`), `season_closed=false`, campaign 2 turn 0, 14/14 final checks `PASS`.
-- **Fix:** `submit_action` step 3b replaces token-overlap matching with an LLM validator judgment of the leader's exact `canon_fact`. When `canon_eligible(proposal)` is true, the leader returns its exact `canon_fact`, and each validator runs `build_canon_prompt` against the untrusted action, ruling reason, and the existing canon window (`select_canon_facts`: last 10 facts + location-relevant facts up to 20 total, read before any nondet block). Only JSON `{"endorse": true}` endorses; `false`, malformed output, or any error counts as not endorsed.
-- **Measured UNDETERMINED rate:** `7` failed action submissions / `32` total action submissions = **21.88%** (`7 / 33 = 21.21%` including the accepted appeal):
-  - Action 1 attempt 1 (`0x1d5cf0d528e9787fd2b458b8f4e66b3462103bbbbea6f449d78b9bf625d88ab8`): main ruling consensus (`has_canon_fact=false`, block 0).
-  - Action 2 attempts 1 & 2 (`0xf64df3aed3fb10469fda688b1f547d317be8772cfda473d803ea027674e0181c`, `0x186fca442dde2023f5726108e7013fa5f4525e799b5d525a6400ed6a04356e6a`): main ruling consensus (`nondet_disagree=0` on attempt 1; malformed/empty leader JSON on attempt 2).
-  - Original Action 7 attempts 1, 2, 3 (`0x5ec77f322ab0f7218608e1cf9272b37cce216fe3bd162a46068de53938975872`, `0x2d481b4f72ab9cdfe7e66cf492f375b2a70ca7302db9c49b089f3017a167b9c8`, `0x3b5cf731c63f1548ed9132a1ae417aafa08d9b2ae890cc342a9ff64e7fbc0a97`): main ruling consensus (`nondet_disagree=0` on ambiguous `0/0` vs `10/3` wording; rewritten Action 7 passed on attempt 1).
-  - Action 9 attempt 1 (`0xa59a0bc38abd5e91b0e0a3421cac32837c3ef3fea53afd5de132b6b8f8aa2177`): main ruling consensus (`nondet_disagree=0`).
-- **Measured canon-endorsement behavior:** 0 of 7 `UNDETERMINED` failures occurred in canon endorsement; all 4 canon-proposing rulings (`fact:000005`..`fact:000008`) were endorsed and appended. `file_appeal` appends only deterministic contract text (`"Appeal overturned ruling " + ruling_id + "."`) after validator consensus on overturn; no unendorsed LLM append path exists.
-- **Frontend:** `site/src/config.js` points at `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`; `site/dist` rebuilt with RPC rate-limit backoff/caching, reduced initial RPC calls, incremental `Load Older Rulings`, `Reset filters`, GitHub repo links, updated Canon Memory description, favicon, meta description, and 390px mobile overflow fixes. Verified live via `vite preview` against Studionet (0 console errors, 0 failed network requests, 0 HTTP 429).
+- **Contract:** `0x87A218d702118B4642EC009779db4aE92A642966`
+- **Deploy tx:** `0xabb52b0218ca28cce813a05fe5dfc71477c56eeccbf6fdf9fe88411f654ccef9`
+- **Contract sha256:** `aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a`
+- **Live verification (Studionet):** `ruling_count=25`, `canon_count=9` (4 setup + 5 live endorsed: `fact:000005` from `ruling:000004`, `fact:000006` from `ruling:000007`, `fact:000007` from `ruling:000008`, `fact:000008` from `ruling:000009`, `fact:000009` from `ruling:000014`), `season_closed=false`, campaign 2 turn 0, 14/14 final checks `PASS`.
+- **Fix:** `submit_action` step 3b requires `fact == leader_canon` inside `canon_validator_fn` BEFORE calling `gl.nondet.exec_prompt`, and captures/verifies `endorsed_canon == leader_canon` from `gl.vm.run_nondet_unsafe` before assigning `proposal["canon_fact"]` (clearing canon if mismatched or raised).
+- **Measured UNDETERMINED rate:** `1` failed action submission / `26` total action submissions = **3.85%** (`1 / 27 = 3.70%` including the accepted appeal): attempt 1 of action 4 (`0xe426f17396f8b0464517572d68091192031b6ebb2f28f2af6355475ba0e683d9`).
+- **Frontend:** `site/src/config.js` points at `0x87A218d702118B4642EC009779db4aE92A642966` (`sha256: aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a`).
 
 ## Proven & verified
 
-- `selfcheck.py`: **120/120 pass**.
+- `selfcheck.py`: **122/122 pass** (including `mismatched canon payload rejected before validator LLM` and `mismatched canon return value never appends round-1 fact`).
 - No wall-clock timestamps anywhere in contract records.
 - Consensus failures surface as `UNDETERMINED` transactions (no state change, no penalty, turn not consumed).
-- Static frontend (`site/` + `site/dist/`): Vite + `genlayer-js`, rebuilt and verified live read-only against `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1` (`25/40`, 8 canon facts, 1 cheat log, hash match, mobile 390px 0 overflow).
+- Static frontend (`site/` + `site/dist/`): Vite + `genlayer-js`, rebuilt and verified live against `0x87A218d702118B4642EC009779db4aE92A642966` (`25/40`, 9 canon facts, 1 cheat log, hash match, mobile 375x812 0 overflow).
 
 ## Remaining work
 

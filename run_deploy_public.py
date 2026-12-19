@@ -25,7 +25,7 @@ RAW = os.path.join(BASE, "deploy-public-raw.txt")
 INFO = os.path.join(BASE, "deploy-public-info.json")
 INITIAL = os.path.join(BASE, "deploy-public-initial-world.json")
 CONTRACT_FILE = os.path.join(BASE, "authorless_realm.py")
-EXPECTED_SHA = "be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535"
+EXPECTED_SHA = "aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a"
 
 
 def clean(s):

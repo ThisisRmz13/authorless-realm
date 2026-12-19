@@ -11,21 +11,22 @@ out-of-bounds proposal, and writes it to a public log.
 
 **Play:** https://authorless-realm.pages.dev
 **Repo:** https://github.com/ThisisRmz13/authorless-realm
-**Contract address (Studionet, public demo):** `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1`
-**Deploy tx:** `0x01b7a18f27762939de6a9d78868756fc6782450fd564c8d2a61dcafa12fb0e1d`
-**Contract file sha256:** `be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535`
+**Contract address (Studionet, public demo):** `0x87A218d702118B4642EC009779db4aE92A642966`
+**Deploy tx:** `0xabb52b0218ca28cce813a05fe5dfc71477c56eeccbf6fdf9fe88411f654ccef9`
+**Contract file sha256:** `aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a`
 
 The public demo is live and open. It was seeded at **25 of 40** campaign-1
 rulings (`season_closed=false`), with 3 seeded active characters at
-Emberford Gate, 8 canon facts (4 setup + 4 live: `fact:000005` from
-`ruling:000001`, `fact:000006` from `ruling:000004`, `fact:000007` from
-`ruling:000014`, and `fact:000008` from `ruling:000018`), and 1 cheat-log
-entry; live counts move as reviewers play. Reading
-world state, verifying ruling hashes, and running `preview_clamp` are free;
-sending live write transactions requires Studionet test GEN on your browser
-key (via the [GenLayer Studio](https://studio.genlayer.com) faucet) or a
-connected funded wallet. Earlier public demo deploys
-(`0x8674165e6a31485A741D895D2bf411D46136b8a7` preserved in `*.old2`, and
+Emberford Gate, 9 canon facts (4 setup + 5 live: `fact:000005` from
+`ruling:000004`, `fact:000006` from `ruling:000007`, `fact:000007` from
+`ruling:000008`, `fact:000008` from `ruling:000009`, and `fact:000009` from
+`ruling:000014`), and 1 cheat-log entry; live counts move as reviewers play.
+Reading world state, verifying ruling hashes, and running `preview_clamp`
+are free; sending live write transactions requires Studionet test GEN on
+your browser key (via the [GenLayer Studio](https://studio.genlayer.com)
+faucet) or a connected funded wallet. Earlier public demo deploys
+(`0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1` preserved in `*.old3`,
+`0x8674165e6a31485A741D895D2bf411D46136b8a7` preserved in `*.old2`, and
 `0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57` preserved in `*.old.json`) are
 archived/superseded. Earlier
 evidence deploys remain on-chain for auditability: v2 test deploy
@@ -70,7 +71,7 @@ world registry rather than the campaign, the same character keeps the
 dagger and its `silver` and `anti-undead` tags when entering The Greyfen
 Bell (campaign 2), where validators factor those tags into undead combat.
 
-On the public demo (`0xDFad...FDc1`), Mira holds Silver Dagger
+On the public demo (`0x87A2...2966`), Mira holds Silver Dagger
 `item:000002` from `ruling:000005`. On the archived v1 evidence deploy
 (`0xeDA0...5e66`), Silver Dagger `item:000007` was minted in campaign 1 at
 `ruling:000036` (`tx 0xbbef3afa75e63cfa...`), carried into campaign 2, and
@@ -159,27 +160,30 @@ an annotation entry; nothing is ever removed.
   proposals run the separate LLM canon-endorsement round judging the leader's
   exact `canon_fact` against the action, ruling reason, and the existing
   canon window (`select_canon_facts`: last 10 facts plus location-relevant
-  facts up to 20 total, not the full canon log). On a separate pre-demo
-  test deploy (`0xf4210204fE73A988d92f54f43ECab7F1773458d8`, deploy tx
-  `0x3218efb85e61aa68808b8560e359e5bdcd59da5a8a9a4018e859ca6a1ba2da19`), 3
-  canon-producing actions were endorsed and appended (`canon_count` 4 -> 7),
-  while 3 canon-contradicting attempts were already ruled
+  facts up to 20 total, not the full canon log). Before asking validator LLMs
+  to endorse, `canon_validator_fn` requires the canon-round payload to equal
+  the first-round `leader_canon` candidate, and the contract checks the
+  returned `endorsed_canon` string matches `leader_canon` before keeping it
+  (otherwise clearing `has_canon_fact` and `canon_fact`). On a separate
+  pre-demo test deploy (`0xf4210204fE73A988d92f54f43ECab7F1773458d8`, deploy
+  tx `0x3218efb85e61aa68808b8560e359e5bdcd59da5a8a9a4018e859ca6a1ba2da19`),
+  3 canon-producing actions were endorsed and appended (`canon_count` 4 ->
+  7), while 3 canon-contradicting attempts were already ruled
   `valid_action=false` in the main judgment round before reaching canon
-  endorsement (so the live `endorse=false` rejection path was verified in
-  `selfcheck.py` rather than triggered live after main judgment). On the
-  public demo (`0xDFad...FDc1`), all 4 canon-proposing rulings (`fact:000005`
-  through `fact:000008`) were endorsed and appended.
+  endorsement (the `endorse=false` and mismatched-payload rejection paths
+  are verified in `selfcheck.py`). On the active public demo
+  (`0x87A2...2966`), all 5 canon-proposing rulings (`fact:000005` through
+  `fact:000009`) were endorsed and appended.
 - Validator consensus can still fail (`UNDETERMINED`), especially on
   ambiguous or item-using actions. Observed raw failure counts on Studionet:
   `2 of 20` actions on the v2 20-action test (`day2-v2-results.json`), `4`
-  of `29` submissions (`13.8%`) on the superseded `0x8674...` deploy, and
-  `7` failed action submissions / `32` total action submissions = `21.88%`
-  (`7 / 33 = 21.21%` including the appeal) while seeding the active public
-  demo (`seed-public-results.json`, including 3 failed attempts on the
-  original ambiguous wording of action 7 before it was rewritten). All 7
-  `UNDETERMINED` failures occurred in the main judgment round
-  (`nondet_disagree=0` or empty leader JSON), not in canon endorsement.
-- Appeal overturn is verified by `selfcheck.py` (120/120 offline); live
+  of `29` submissions (`13.8%`) on the superseded `0x8674...` deploy, `7`
+  of `32` action submissions (`21.88%`) on the superseded `0xDFad...` deploy,
+  and `1` failed action submission / `26` total action submissions = `3.85%`
+  (`1 / 27 = 3.70%` including the appeal) while seeding the active public
+  demo (`seed-public-results.json`, attempt 1 of action 4:
+  `0xe426f17396f8b0464517572d68091192031b6ebb2f28f2af6355475ba0e683d9`).
+- Appeal overturn is verified by `selfcheck.py` (122/122 offline); live
   appeals on Studionet (`ruling:000033` on v1 and `ruling:000003` on the
   public demo) were both `upheld`.
 - The public demo world was seeded using 3 builder-operated test accounts

@@ -4,7 +4,7 @@ GenLayer Builders project, account 2. Decentralized Game Master: a persistent,
 shared-world, multiplayer text RPG where AI consensus is the referee and the
 world state lives on-chain.
 
-Status: **Frozen contract, seeded demo, and built frontend** (updated Dec 17, 2026). Contract frozen with the LLM validator canon-endorsement fix at `sha256: be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535` (`selfcheck.py` **120/120** pass). Public demo instance `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1` is deployed (tx `0x01b7a18f27762939de6a9d78868756fc6782450fd564c8d2a61dcafa12fb0e1d`) and seeded to 25/40 campaign-1 rulings (`season_closed: false`, 8 canon facts), static frontend in `site/` is built and verified live against Studionet, and `README.md` is updated with final Play/Repo links. Previous public demos `0x8674165e6a31485A741D895D2bf411D46136b8a7` (`*.old2`) and `0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57` (`*.old.json`) are archived/superseded. Name/overlap verified live on the explorer Dec 12, 2026 (8 keywords searched; Gaming tag = 8 projects, none of them RPG / game-master) and clean (see §9, §10).
+Status: **Frozen contract, seeded demo, and built frontend** (updated Dec 19, 2026). Contract frozen with the canon-round payload equality fix at `sha256: aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a` (`selfcheck.py` **122/122** pass). Public demo instance `0x87A218d702118B4642EC009779db4aE92A642966` is deployed (tx `0xabb52b0218ca28cce813a05fe5dfc71477c56eeccbf6fdf9fe88411f654ccef9`) and seeded to 25/40 campaign-1 rulings (`season_closed: false`, 9 canon facts), static frontend in `site/` is built and verified live against Studionet, and `README.md` is updated with final Play/Repo links. Previous public demos `0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1` (`*.old3`), `0x8674165e6a31485A741D895D2bf411D46136b8a7` (`*.old2`), and `0x1863B30Dc92fd49C1c3A4E5940A1283530f66f57` (`*.old.json`) are archived/superseded. Name/overlap verified live on the explorer Dec 12, 2026 (8 keywords searched; Gaming tag = 8 projects, none of them RPG / game-master) and clean (see §9, §10).
 
 ## 1. Locked scope
 
@@ -190,7 +190,7 @@ location-relevant facts for the acting character's location (at most 20 facts
 in total, not all canon), traversing the log from the end. Canon is never edited or deleted; appeals can append a correction
 fact, not rewrite history. Measured live behavior when consensus or canon
 endorsement fails: the whole transaction ends `UNDETERMINED`, with no
-state or canon changes, and the player can resubmit. On the public demo (`0xDFad...FDc1`), all 4 canon-proposing rulings (`fact:000005`..`fact:000008`) were endorsed and appended; the `endorse=false` rejection path is verified in `selfcheck.py` (120/120 pass).
+state or canon changes, and the player can resubmit. In `canon_validator_fn`, the canon-round payload must equal the first-round `leader_canon` candidate before asking validators to endorse it, and the returned `endorsed_canon` string is verified equal to `leader_canon` before being assigned. On the public demo (`0x87A2...2966`), all 5 canon-proposing rulings (`fact:000005`..`fact:000009`) were endorsed and appended; the `endorse=false` and mismatched-payload rejection paths are verified in `selfcheck.py` (122/122 pass).
 
 NPCs/quests, minimal: `campaigns: TreeMap[str, str]`
 

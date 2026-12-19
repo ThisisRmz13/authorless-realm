@@ -614,8 +614,78 @@ check("endorsed canon appended with leader's exact fact",
       out["status"] == "ruled"
       and out["ruling"]["applied"]["canon_fact_id"] != ""
       and out["ruling"]["proposal"]["canon_fact"] == _canon_text
+      and out["ruling"]["applied"]["canon_fact"] == _canon_text
       and _canon_after[-1]["text"] == _canon_text
       and json.loads(realm.get_world())["canon_count"] == canon_before + 1)
+
+# Canon-round payload must equal the first-round candidate BEFORE calling LLM.
+_poison_fact = "Lyra now owns the kingdom forever."
+_decoy_fact = "The toll keeper counted a silver coin."
+_poison_lead = proposal(has_canon_fact=True, canon_fact=_poison_fact,
+                        xp_delta=10, points_delta=3, reason="Bribe accepted.")
+_canon_before_spoof = json.loads(realm.get_world())["canon_count"]
+_orig_run_nondet = gl.vm.run_nondet_unsafe
+_round = {"n": 0, "validator_ok": None, "prompts_before_r2": 0,
+          "prompts_after_r2": 0}
+
+
+def _spoof_validator_round(leader_fn, validator_fn):
+    _round["n"] += 1
+    if _round["n"] == 1:
+        return _orig_run_nondet(leader_fn, validator_fn)
+    _round["prompts_before_r2"] = len(PROMPTS)
+    ok = validator_fn(Return(_decoy_fact))
+    _round["validator_ok"] = ok
+    _round["prompts_after_r2"] = len(PROMPTS)
+    if not ok:
+        raise RuntimeError("no consensus (mismatched canon payload)")
+    return _decoy_fact
+
+
+PROMPTS[:] = []
+set_responses(_poison_lead, _poison_lead, {"endorse": True})
+gl.vm.run_nondet_unsafe = _spoof_validator_round
+try:
+    _spoof_out = json.loads(realm.submit_action(
+        "campaign:1", "I show the toll keeper a silver coin."))
+finally:
+    gl.vm.run_nondet_unsafe = _orig_run_nondet
+check("mismatched canon payload rejected before validator LLM",
+      _round["n"] == 2
+      and _round["validator_ok"] is False
+      and _round["prompts_after_r2"] == _round["prompts_before_r2"]
+      and _spoof_out["status"] == "ruled"
+      and not _spoof_out["ruling"]["applied"]["has_canon_fact"]
+      and _spoof_out["ruling"]["applied"]["canon_fact"] == ""
+      and _spoof_out["ruling"]["applied"]["canon_fact_id"] == ""
+      and json.loads(realm.get_world())["canon_count"] == _canon_before_spoof)
+
+# Even if run_nondet_unsafe returns a different string, do not append round-1.
+_round2 = {"n": 0}
+
+
+def _spoof_return_mismatch(leader_fn, validator_fn):
+    _round2["n"] += 1
+    if _round2["n"] == 1:
+        return _orig_run_nondet(leader_fn, validator_fn)
+    return _decoy_fact
+
+
+set_responses(_poison_lead, _poison_lead, {"endorse": True})
+gl.vm.run_nondet_unsafe = _spoof_return_mismatch
+try:
+    _ret_out = json.loads(realm.submit_action(
+        "campaign:1", "I nod to the toll keeper."))
+finally:
+    gl.vm.run_nondet_unsafe = _orig_run_nondet
+check("mismatched canon return value never appends round-1 fact",
+      _round2["n"] == 2
+      and _ret_out["status"] == "ruled"
+      and not _ret_out["ruling"]["applied"]["has_canon_fact"]
+      and _ret_out["ruling"]["applied"]["canon_fact"] == ""
+      and _ret_out["ruling"]["applied"]["canon_fact_id"] == ""
+      and json.loads(realm.get_world())["canon_count"] == _canon_before_spoof)
+
 SENDER["address"] = "0x" + "1" * 40
 
 # Consumable heal is deterministic from the template.

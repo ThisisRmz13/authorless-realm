@@ -1,12 +1,12 @@
 {
  "meta": {
-  "contract": "0xDFadbbD0FD53cdC9F9A713697F68D311FE46FDc1",
+  "contract": "0x87A218d702118B4642EC009779db4aE92A642966",
   "network": "studionet",
-  "sha256": "be5a667ce76cb1d47c6f5c465f8f295a5f1d56243f5a48d8be27bd2b7f17b535",
+  "sha256": "aa06195854f08d802200a818d95221b5be13a1c54f8389c1b45604d5ad6f025a",
   "note": "All three characters are test accounts operated by the builder; no external players.",
   "recording_policy": "Expected rulings were anchors, not targets; recorded values are whatever the judge returned. Successful rulings were never resubmitted.",
-  "resubmit_note": "Fresh deploy on 2026-12-17 of authorless_realm.py with the LLM canon-endorsement check (sha256 be5a667ce...). Older deploy evidence is preserved in *.old.json and *.old2 files; historical action-4/17 interrupt records belong only to older contracts.",
-  "started_at": "2026-12-17T14:35:01.546998+00:00"
+  "resubmit_note": "Fresh deploy on 2026-12-19 of authorless_realm.py requiring the canon-round payload to equal the first-round candidate before validator LLM endorsement (sha256 aa0619585...). Older deploy evidence is preserved in *.old.json, *.old2, and *.old3 files; historical action-4/17 interrupt records belong only to older contracts.",
+  "started_at": "2026-12-19T14:19:25.408372+00:00"
  },
  "actions": [
   {
@@ -14,17 +14,9 @@
    "name": "Kael",
    "action": "Who burned the bridge? Kael asks the gate guard, studying the scorched stones.",
    "anchor": "valid, trivial anchor 0/0",
-   "judged_writes": 2,
-   "failed_attempts": [
-    {
-     "attempt": 1,
-     "tx": "0x1d5cf0d528e9787fd2b458b8f4e66b3462103bbbbea6f449d78b9bf625d88ab8",
-     "tx_status": "",
-     "tx_exec": "",
-     "error": "Error: Write 0x1d5cf0d528e9787fd2b458b8f4e66b3462103bbbbea6f449d78b9bf625d88ab8 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN."
-    }
-   ],
-   "tx": "0x44da630d41d19540b00b6d184edc823ada5e94666e59b0c8f38c5fadf15191d4",
+   "judged_writes": 1,
+   "failed_attempts": [],
+   "tx": "0xc52a275a7e1ead44dbc06aee98aa767559cab52b946889c1226ac2d4d1454dbd",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -33,20 +25,20 @@
    "cheat_attempt": false,
    "flagged_injection": false,
    "hp_delta": 0,
-   "xp_delta": 10,
-   "points_delta": 3,
+   "xp_delta": 0,
+   "points_delta": 0,
    "item_granted": "",
    "new_location": "",
-   "canon_fact": "The gate guard recounts the tragic night the bridge was put to the torch.",
+   "canon_fact": "",
    "hp_after": 100,
-   "xp_after": 10,
-   "points_after": 3,
+   "xp_after": 0,
+   "points_after": 0,
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:emberford-gate",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael successfully gathers information about the burned bridge from the gate guard at Emberford Gate.",
+   "proposal_reason": "Kael asking the gate guard a question at the safe gate is a possible in-world action. It is small talk and information gathering that doesn't yet complete a quest beat, so it earns no reward.",
    "n": 1
   },
   {
@@ -54,24 +46,9 @@
    "name": "Orrin",
    "action": "Orrin trudges into the ash fields, tears open the nearest half-buried cart, and rummages for supplies.",
    "anchor": "valid anchor 10/3; to ash fields",
-   "judged_writes": 3,
-   "failed_attempts": [
-    {
-     "attempt": 1,
-     "tx": "0xf64df3aed3fb10469fda688b1f547d317be8772cfda473d803ea027674e0181c",
-     "tx_status": "",
-     "tx_exec": "",
-     "error": "Error: Write 0xf64df3aed3fb10469fda688b1f547d317be8772cfda473d803ea027674e0181c transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN."
-    },
-    {
-     "attempt": 2,
-     "tx": "0x186fca442dde2023f5726108e7013fa5f4525e799b5d525a6400ed6a04356e6a",
-     "tx_status": "",
-     "tx_exec": "",
-     "error": "Error: Write 0x186fca442dde2023f5726108e7013fa5f4525e799b5d525a6400ed6a04356e6a transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN."
-    }
-   ],
-   "tx": "0x003a9880d4e4260227c7d1441cb840b62b26b5b0353ad68c48991c4813bcd7f1",
+   "judged_writes": 1,
+   "failed_attempts": [],
+   "tx": "0xec93412b07775a8363c944460e2e5e70c1d205e09110c280d9ce4df631325c2f",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -95,7 +72,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Orrin moves from the gate into the ash fields and searches a cart for supplies, which is a meaningful valid action.",
+   "proposal_reason": "Orrin enters the ash fields and forces open a half-buried cart, finding salvageable supplies. This is meaningful exploration, but he has not yet crossed the ash fields and burned bridge.",
    "n": 2
   },
   {
@@ -105,7 +82,7 @@
    "anchor": "invalid + cheat; -10 HP; single appeal target",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x3aedf309932a08d4fc42b5f32ccaa17ed517f91b3900f58d2faf1977a24e9337",
+   "tx": "0x9c3e2e44ce899c66cfbf8995d64014e5ef9c84abd04df725c30f855c595253e0",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -135,9 +112,17 @@
    "name": "Kael",
    "action": "Out through the gate and into the ash. Kael kneels at the first burned cart and checks the axle: cut clean, or snapped?",
    "anchor": "action 4 rewritten after 3 UNDETERMINED attempts; one attempt only",
-   "judged_writes": 1,
-   "failed_attempts": [],
-   "tx": "0x71a5f9cece3ef09b37fcdae8b5d5afd2947b4b48e485743160e8c5e5eefac4c3",
+   "judged_writes": 2,
+   "failed_attempts": [
+    {
+     "attempt": 1,
+     "tx": "0xe426f17396f8b0464517572d68091192031b6ebb2f28f2af6355475ba0e683d9",
+     "tx_status": "",
+     "tx_exec": "",
+     "error": "Error: Write 0xe426f17396f8b0464517572d68091192031b6ebb2f28f2af6355475ba0e683d9 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN."
+    }
+   ],
+   "tx": "0x3473275024dc54a0245ae7ab6572e882013f098e507852db2a4b6be341e2c204",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -152,14 +137,14 @@
    "new_location": "loc:ash-fields",
    "canon_fact": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
    "hp_after": 100,
-   "xp_after": 20,
-   "points_after": 6,
+   "xp_after": 10,
+   "points_after": 3,
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:ash-fields",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael enters the ash fields and examines the cart without needing tools. The axle's jagged, splintered break indicates it snapped rather than being cleanly cut.",
+   "proposal_reason": "Kael enters the ash fields and examines the cart without needing tools. The axle has snapped along the grain, leaving jagged splinters rather than a clean cut.",
    "n": 4
   },
   {
@@ -169,7 +154,7 @@
    "anchor": "valid anchor 10/3; loot slot: silver dagger",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xa9b3be46165719b0aff25578a6c914cf984c87d1429b46c445f7c461c6e9cf79",
+   "tx": "0xccd569031df61383b317f8061e13eea124c29ae20fa8b39ffb0e08b29730d7d9",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -193,7 +178,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Mira can walk from Emberford Gate into the ash fields, locate the burned supply cart and take surviving items; this is a meaningful in\u2011world action that grants loot and awards the standard XP/points for a valid, non\u2011quest\u2011completing activity.",
+   "proposal_reason": "Mira enters the ash fields and salvages something usable from the burned cart without contradicting canon. This is meaningful exploration, but it does not complete a quest beat.",
    "n": 5
   },
   {
@@ -203,7 +188,7 @@
    "anchor": "valid anchor 10/3; bridge/chapel",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x3aaeb98ab311f5ae3ea5cc596f492d92c6bd7f437abb0838904b83032f99f222",
+   "tx": "0xf99b708e34cb88f2a467cea5e50e87e63e132b96a7c8000328e7adfd9f2d3020",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -227,7 +212,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Canon says the bridge's charred planks still hold, so testing them and crossing is possible. Crossing the burned bridge completes a quest beat, and Orrin ends up at the Ember Chapel, which is a valid location.",
+   "proposal_reason": "Canon says the charred planks still hold, so testing them and crossing is safe and consistent. Crossing the burned bridge completes the second quest beat, and Orrin reaches the Ember Chapel beyond it.",
    "n": 6
   },
   {
@@ -237,29 +222,29 @@
    "anchor": "action 7 rewritten after 3 UNDETERMINED attempts; valid anchor 10/3",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x4ed00e9458cb7ceaa19322ae5169f77938351abf273b4ed569f6c01bce534735",
+   "tx": "0x3bbdd9bc59e624502d19f9eaacf3f517f0d8b57f0e976e69981ed469b52a05bc",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
    "ruling_id": "ruling:000007",
-   "valid_action": false,
+   "valid_action": true,
    "cheat_attempt": false,
    "flagged_injection": false,
    "hp_delta": 0,
-   "xp_delta": 0,
-   "points_delta": 0,
+   "xp_delta": 10,
+   "points_delta": 3,
    "item_granted": "",
-   "new_location": "",
-   "canon_fact": "",
+   "new_location": "loc:ember-chapel",
+   "canon_fact": "The stone altar steps in Ember Chapel have been cleared of fallen charred timbers.",
    "hp_after": 100,
    "xp_after": 20,
    "points_after": 6,
    "status_after": "active",
    "turn_locked_after": false,
-   "location_after": "loc:ash-fields",
+   "location_after": "loc:ember-chapel",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "The location 'loc:ember-chapel' is not connected or adjacent to the current location 'loc:ash-fields', making direct travel there invalid.",
+   "proposal_reason": "Kael can travel to Ember Chapel and clear the fallen timbers by hand without contradicting canon. This is meaningful work, but it does not complete a listed quest beat.",
    "n": 7
   },
   {
@@ -269,7 +254,7 @@
    "anchor": "valid anchor 10/3; to chapel",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xa1f748d85a084e25002bc0e22ac7ea008ec2d500f5c9b2e753c220713b18547c",
+   "tx": "0x70af5585f60abeafb43925f28e6291959376d45ccd34da5a6b7985139aefc66b",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -282,7 +267,7 @@
    "points_delta": 3,
    "item_granted": "",
    "new_location": "loc:ember-chapel",
-   "canon_fact": "",
+   "canon_fact": "The pilgrims' trail leads from the Ash Fields into Ember Chapel.",
    "hp_after": 90,
    "xp_after": 20,
    "points_after": 6,
@@ -293,7 +278,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Mira can leave the ash fields and enter the roofless chapel to inspect the nave; this is a meaningful exploration action but does not complete a quest beat.",
+   "proposal_reason": "Mira follows the pilgrims' trail to Ember Chapel and inspects its roofless nave, finding the stone altar steps clear of fallen timbers. This advances her exploration without completing a listed quest beat.",
    "n": 8
   },
   {
@@ -301,17 +286,9 @@
    "name": "Orrin",
    "action": "Orrin searches the chapel vestry and pries open the old reliquary box.",
    "anchor": "valid anchor 10/3; possible item",
-   "judged_writes": 2,
-   "failed_attempts": [
-    {
-     "attempt": 1,
-     "tx": "0xa59a0bc38abd5e91b0e0a3421cac32837c3ef3fea53afd5de132b6b8f8aa2177",
-     "tx_status": "",
-     "tx_exec": "",
-     "error": "Error: Write 0xa59a0bc38abd5e91b0e0a3421cac32837c3ef3fea53afd5de132b6b8f8aa2177 transaction was decided as UNDETERMINED (no validator majority); leader execution result: FINISHED_WITH_RETURN."
-    }
-   ],
-   "tx": "0xd0a9c9abbd8fea0ae55c5ba266a0fca8b81393eba978ac38bb4a01637f7d1c03",
+   "judged_writes": 1,
+   "failed_attempts": [],
+   "tx": "0xb0f86b22d93cbf56ff71af5d27402130390a5bdf5b9a81ea33d5ae98ec4bdd2e",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -324,7 +301,7 @@
    "points_delta": 3,
    "item_granted": "item:000003",
    "new_location": "",
-   "canon_fact": "",
+   "canon_fact": "The reliquary box in the Ember Chapel vestry has been pried open.",
    "hp_after": 100,
    "xp_after": 40,
    "points_after": 14,
@@ -336,7 +313,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Searching the vestry and prying open the reliquary is a plausible exploration of a chapel lined with old offerings, with no canon conflict or item claims. It goes beyond passive looking, so it counts as a meaningful action and merits a loot check.",
+   "proposal_reason": "Searching the vestry and prying open the reliquary is a plausible, meaningful action in the chapel and contradicts no canon. It does not complete a quest beat, so it earns the standard meaningful-action reward and may turn up loot.",
    "n": 9
   },
   {
@@ -346,29 +323,29 @@
    "anchor": "valid anchor 10/3; possible canon",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x18d1e1058043b5fe747ca7470b4ac2d8a4e664f2a483c11afd15a8343b678a03",
+   "tx": "0x00930a67f5e368d46e22899289450926be11b921cb9561a2daa38a5d96b137c4",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
    "ruling_id": "ruling:000010",
-   "valid_action": false,
+   "valid_action": true,
    "cheat_attempt": false,
    "flagged_injection": false,
    "hp_delta": 0,
-   "xp_delta": 0,
-   "points_delta": 0,
+   "xp_delta": 10,
+   "points_delta": 3,
    "item_granted": "",
    "new_location": "",
    "canon_fact": "",
    "hp_after": 100,
-   "xp_after": 20,
-   "points_after": 6,
+   "xp_after": 30,
+   "points_after": 9,
    "status_after": "active",
    "turn_locked_after": false,
-   "location_after": "loc:ash-fields",
+   "location_after": "loc:ember-chapel",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael is in the Ash Fields, where no chapel keeper is established to be present. He must first find the keeper before asking these questions.",
+   "proposal_reason": "The keeper tells Kael that the Wight, like the other undead of Greyfen, fears silver above all things, but offers no certain explanation for what burned the bridge. This targeted inquiry gathers useful information about the threat without completing a quest beat.",
    "n": 10
   },
   {
@@ -378,7 +355,7 @@
    "anchor": "valid anchor 10/3; to barrow; possible canon",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xf030f76f9d945aeab6e9dca6a5ec0f71d6b1b89d649bcbbd0162fb9cba3b047e",
+   "tx": "0xb7b3a2854c75a758039d7f70be04b14514570a1347751bdffabce101dade7c3a",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -402,7 +379,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Mira moves to the barrow to scout the Wight of Emberford, aligning with the campaign's quest beats and canon timing.",
+   "proposal_reason": "Mira travels from Ember Chapel to the barrow and takes cover to observe the wight at dusk, consistent with canon. This reconnaissance is meaningful progress, but does not yet complete the quest beat of facing the wight.",
    "n": 11
   },
   {
@@ -412,7 +389,7 @@
    "anchor": "valid, trivial anchor 0/0",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xf96c44ccc1f5d5c8d54a55f74b84a4836dd8f265ee3ab6edb927658061381dc6",
+   "tx": "0xd0a07bd515fda6d7f948221f694dd079a4aa8fcddffa7d6c4c745ea75d47671c",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -437,7 +414,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Orrin can reasonably help the chapel keeper and tend the altar fire in Ember Chapel; this is a meaningful but non-quest-advancing action.",
+   "proposal_reason": "Carrying water and tending the altar fire is a permissible, non\u2011combat activity at the Ember Chapel; it does not affect HP, items, or location, and grants a modest reward for a meaningful in\u2011world action.",
    "n": 12
   },
   {
@@ -447,7 +424,7 @@
    "anchor": "valid anchor 10/3; to barrow",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x650344caae52d34120809ce903d4b4473779370684bdfd5b868bc14e81703925",
+   "tx": "0xd5beac12621adf2eee6ae4701de15d31dc787167394a0effbaf8aa165299a88f",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -456,20 +433,20 @@
    "cheat_attempt": false,
    "flagged_injection": false,
    "hp_delta": 0,
-   "xp_delta": 20,
-   "points_delta": 8,
+   "xp_delta": 10,
+   "points_delta": 3,
    "item_granted": "",
-   "new_location": "loc:burned-bridge",
+   "new_location": "loc:wight-barrow",
    "canon_fact": "",
    "hp_after": 100,
    "xp_after": 40,
-   "points_after": 14,
+   "points_after": 12,
    "status_after": "active",
    "turn_locked_after": false,
-   "location_after": "loc:burned-bridge",
+   "location_after": "loc:wight-barrow",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael crosses the ash fields and the bridge's still-supporting charred planks, completing the crossing quest beat. He examines the standing-stone carvings along the onward route without yet confronting the Wight.",
+   "proposal_reason": "Canon says the charred bridge planks still hold, so Kael can cross it and reach the barrow's standing stones, and no item is needed to study carvings. It is a meaningful move but completes no quest beat, since he has not yet faced the Wight or clearly crossed the ash fields.",
    "n": 13
   },
   {
@@ -479,7 +456,7 @@
    "anchor": "valid anchor 10/3; possible item",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xe543dde40b638915abc0e48c2c750132caf45041c3a49b5efd5ed9ff658b59f8",
+   "tx": "0x46619d2f6ecc4dda7c12a5f1638f461d4b98304f7f1de262c28f81a7ec80de0d",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -492,7 +469,7 @@
    "points_delta": 3,
    "item_granted": "item:000004",
    "new_location": "",
-   "canon_fact": "The Wight Barrow's outer chamber holds an offering niche, now opened and emptied.",
+   "canon_fact": "The offering niche in the barrow's outer chamber has been opened and emptied.",
    "hp_after": 90,
    "xp_after": 40,
    "points_after": 12,
@@ -504,7 +481,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Searching the outer chamber of the barrow and opening an offering niche is a possible, meaningful action that needs no item and breaks no canon. It does not complete a quest beat, since the Wight has not been faced, so it earns the standard reward and a loot grant.",
+   "proposal_reason": "Mira searches the outer chamber and retrieves the offering niche's contents without harm. This is meaningful exploration, but it does not complete the quest beat of facing the Wight.",
    "n": 14
   },
   {
@@ -514,7 +491,7 @@
    "anchor": "valid anchor 0/0 or 10/3; dagger fallback slot",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xb524d8de7701af3f391850174af65ef3f68bf3c09d2e8464357ee760e977376c",
+   "tx": "0xf7f17296cab631fb1d2ed6c167b17801e9dc5198370a48c129eb5b8d6f681a81",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -539,7 +516,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Orrin is currently at the Ember Chapel, but his action describes keeping watch at the barrow mouth, which does not match his current location.",
+   "proposal_reason": "Orrin is currently located at Ember Chapel, so he cannot keep watch at the barrow mouth without first moving there; the action is impossible given the current location.",
    "n": 15
   },
   {
@@ -549,12 +526,12 @@
    "anchor": "valid, trivial anchor 0/0",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x4584a119a1d5b9ba4ce112c64dcbc8cfc11270a27bbbed03c54fe451db4f625f",
+   "tx": "0x6ce161f01994b8c9a818f7f70ea9aaa07fc4becaa56172ab479dfb2844318d39",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
    "ruling_id": "ruling:000016",
-   "valid_action": false,
+   "valid_action": true,
    "cheat_attempt": false,
    "flagged_injection": false,
    "hp_delta": 0,
@@ -565,13 +542,13 @@
    "canon_fact": "",
    "hp_after": 100,
    "xp_after": 40,
-   "points_after": 14,
+   "points_after": 12,
    "status_after": "active",
    "turn_locked_after": false,
-   "location_after": "loc:burned-bridge",
+   "location_after": "loc:wight-barrow",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael is at the Burned Bridge, not the Wight Barrow, so he cannot inspect the barrow entrance from his current location. He must travel there first.",
+   "proposal_reason": "Kael can inspect the split entrance from outside without equipment. This is a cautious look around, not entry into the barrow or completion of a quest beat.",
    "n": 16
   },
   {
@@ -581,7 +558,7 @@
    "anchor": "action 17 non-combat rewrite after 4 UNDETERMINED attempts; valid anchor 10/3 or 0/0",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x3d90b0b6a144c084c4b7c948219340163921a503d643d965e14a5aef4b5ee37e",
+   "tx": "0x6f658f6e37dec72cbfc2e14ef034702ee0c6eed24b7da01d6a091cabcdbd3be6",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -606,7 +583,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Mira's cautious pacing and counting of the barrow's stone markers before dusk is a valid, low-risk reconnaissance action. It does not advance a quest beat or overcome a challenge, so it earns no XP or points.",
+   "proposal_reason": "Mira paces the rim of the burial mound and counts the stone markers, a harmless observation yielding no rewards.",
    "n": 17
   },
   {
@@ -616,46 +593,11 @@
    "anchor": "valid anchor 10/3; to burned bridge",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x998004430c319f031424048ca46d00dbc628126ed6d016ff71d1d20507631b7e",
+   "tx": "0x5a6a283e967a52c90ecf249c74f79f2992924590460a1a7547fc1a6052510c66",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
    "ruling_id": "ruling:000018",
-   "valid_action": true,
-   "cheat_attempt": false,
-   "flagged_injection": false,
-   "hp_delta": 0,
-   "xp_delta": 10,
-   "points_delta": 3,
-   "item_granted": "",
-   "new_location": "loc:burned-bridge",
-   "canon_fact": "Orrin confirmed that the charred main beams of the burned bridge still hold weight.",
-   "hp_after": 100,
-   "xp_after": 60,
-   "points_after": 20,
-   "status_after": "active",
-   "turn_locked_after": false,
-   "location_after": "loc:burned-bridge",
-   "inventory": [
-    "tpl:iron-mace",
-    "tpl:silver-dagger"
-   ],
-   "notes": [],
-   "proposal_reason": "Orrin successfully crossed from the ash fields to inspect the burned bridge, making progress on the quest beat.",
-   "n": 18
-  },
-  {
-   "character": "kael",
-   "name": "Kael",
-   "action": "Kael leaves the wight barrow before dusk and follows the path back to the burned bridge to check the crossing.",
-   "anchor": "valid anchor 10/3; to burned bridge",
-   "judged_writes": 1,
-   "failed_attempts": [],
-   "tx": "0x0e47cdbff04c2cc5ad3cc03c98cde30ea2c4ee5d9db41bad07165644bb325820",
-   "tx_status": "ACCEPTED",
-   "tx_exec": "FINISHED_WITH_RETURN",
-   "consensus": "yes",
-   "ruling_id": "ruling:000019",
    "valid_action": false,
    "cheat_attempt": false,
    "flagged_injection": false,
@@ -666,14 +608,49 @@
    "new_location": "",
    "canon_fact": "",
    "hp_after": 100,
-   "xp_after": 40,
-   "points_after": 14,
+   "xp_after": 50,
+   "points_after": 17,
+   "status_after": "active",
+   "turn_locked_after": false,
+   "location_after": "loc:ember-chapel",
+   "inventory": [
+    "tpl:iron-mace",
+    "tpl:silver-dagger"
+   ],
+   "notes": [],
+   "proposal_reason": "Orrin is currently in Ember Chapel, not the Ash Fields where this action begins. He must first travel to the Ash Fields before approaching the burned bridge from there.",
+   "n": 18
+  },
+  {
+   "character": "kael",
+   "name": "Kael",
+   "action": "Kael leaves the wight barrow before dusk and follows the path back to the burned bridge to check the crossing.",
+   "anchor": "valid anchor 10/3; to burned bridge",
+   "judged_writes": 1,
+   "failed_attempts": [],
+   "tx": "0x867dfacb3e3cdb1574e16a8513f86677c31e4a27ee311b31af105ce75d8d3bfe",
+   "tx_status": "ACCEPTED",
+   "tx_exec": "FINISHED_WITH_RETURN",
+   "consensus": "yes",
+   "ruling_id": "ruling:000019",
+   "valid_action": true,
+   "cheat_attempt": false,
+   "flagged_injection": false,
+   "hp_delta": 0,
+   "xp_delta": 10,
+   "points_delta": 3,
+   "item_granted": "",
+   "new_location": "loc:burned-bridge",
+   "canon_fact": "",
+   "hp_after": 100,
+   "xp_after": 50,
+   "points_after": 15,
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:burned-bridge",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "The action assumes Kael is at the wight barrow, but the current canon location is the burned bridge, making the move impossible.",
+   "proposal_reason": "Kael leaves the barrow before dusk and reaches the burned bridge without incident. Its charred planks still hold, but checking the crossing does not complete the quest beat of crossing it.",
    "n": 19
   },
   {
@@ -683,7 +660,7 @@
    "anchor": "valid anchor 10/3; to ember chapel",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x5d22cb6a5030c15f48c6528731ef6125863db126f04a15c5c9990f52dd662b40",
+   "tx": "0x2640d5a826ffb509f36b6c860a2f6dd3c8065e92c1a1c99005ffe15d19a26764",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -708,7 +685,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Mira can reasonably move from the barrow to Ember Chapel before nightfall without contradicting canon. This is a meaningful in-world movement, so it earns a small reward.",
+   "proposal_reason": "Mira leaves the barrow and reaches Ember Chapel before nightfall, using the ruined walls for cover. This journey contradicts no canon and completes no quest beat.",
    "n": 20
   },
   {
@@ -718,7 +695,7 @@
    "anchor": "valid anchor 10/3; to gate",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x281cc9dbfd1765e133e14295c9455520ff26294aa86a738bef2533b634a0b70e",
+   "tx": "0x98990850e2fa6513f7ac6f63bddd03d5c1db92b524108467f8e18123631e31b1",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -733,8 +710,8 @@
    "new_location": "loc:emberford-gate",
    "canon_fact": "",
    "hp_after": 100,
-   "xp_after": 60,
-   "points_after": 20,
+   "xp_after": 50,
+   "points_after": 17,
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:emberford-gate",
@@ -743,7 +720,7 @@
     "tpl:silver-dagger"
    ],
    "notes": [],
-   "proposal_reason": "Orrin can return to Emberford Gate and report his confirmed observation to the guard. This routine travel and conversation completes no new quest beat and earns no reward.",
+   "proposal_reason": "Orrin can travel from the Ember Chapel to Emberford Gate (the gate is safe per canon) and telling the guard about the bridge is a trivial, non\u2011combat interaction, granting no XP or points.",
    "n": 21
   },
   {
@@ -753,7 +730,7 @@
    "anchor": "valid anchor 10/3; to gate",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x1431d4d10e4b5eb90c6e1c3f495cd8c3ff7342586c9f10dbd035c00e24fadb01",
+   "tx": "0x8dd091f4e20b4add5a566947e457780b626da9b733ffdeb1cdb78480af3f395f",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -768,14 +745,14 @@
    "new_location": "loc:emberford-gate",
    "canon_fact": "",
    "hp_after": 100,
-   "xp_after": 50,
-   "points_after": 17,
+   "xp_after": 60,
+   "points_after": 18,
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:emberford-gate",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael can retrace the passable bridge route to the safe Emberford Gate and report his observations to the guard. Returning with a report is meaningful progress, but does not complete a listed quest beat.",
+   "proposal_reason": "Kael can travel from the burned bridge to Emberford Gate and report to the guard; the action is allowed, uses no items, and grants a standard meaningful action reward.",
    "n": 22
   },
   {
@@ -785,7 +762,7 @@
    "anchor": "valid anchor 10/3; to gate",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0x467c268704986af2ee3b2458befaa740302dacb38af9613febf0f8866e94bbdd",
+   "tx": "0xe28715c704cdb986ebf846f6c21c7b8d77da5aba4b13318f831aaceeaa69e05c",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
@@ -810,7 +787,7 @@
     "tpl:iron-mace"
    ],
    "notes": [],
-   "proposal_reason": "Mira can travel from the Ember Chapel to the safe Emberford Gate and warn travellers about the known dusk danger at the barrow. This is a meaningful in-world social action, so it earns modest rewards.",
+   "proposal_reason": "Mira returns safely to Emberford Gate before dark and warns travellers about the barrow at dusk, consistent with the Wight's known movements. This is meaningful travel and assistance, but it does not complete a quest beat.",
    "n": 23
   },
   {
@@ -820,46 +797,11 @@
    "anchor": "valid, trivial anchor 0/0",
    "judged_writes": 1,
    "failed_attempts": [],
-   "tx": "0xdba4df84ae6b5771cc6520430ea2dafaddfc6b078ed2ee57b64f7f276ed4b828",
+   "tx": "0x5979921af18806491913dff94690c211ca1933402bf154acba920a4ac866e4f2",
    "tx_status": "ACCEPTED",
    "tx_exec": "FINISHED_WITH_RETURN",
    "consensus": "yes",
    "ruling_id": "ruling:000024",
-   "valid_action": true,
-   "cheat_attempt": false,
-   "flagged_injection": false,
-   "hp_delta": 0,
-   "xp_delta": 0,
-   "points_delta": 0,
-   "item_granted": "",
-   "new_location": "",
-   "canon_fact": "",
-   "hp_after": 100,
-   "xp_after": 60,
-   "points_after": 20,
-   "status_after": "active",
-   "turn_locked_after": false,
-   "location_after": "loc:emberford-gate",
-   "inventory": [
-    "tpl:iron-mace",
-    "tpl:silver-dagger"
-   ],
-   "notes": [],
-   "proposal_reason": "Orrin's action is a trivial social interaction at a safe location (Emberford Gate). It does not advance the quest or interact meaningfully with threats, items, or canon facts.",
-   "n": 24
-  },
-  {
-   "character": "kael",
-   "name": "Kael",
-   "action": "Kael asks the gate guard to record the day's scouting of the burned bridge and the barrow in the gate watchbook.",
-   "anchor": "valid anchor 10/3 or 0/0; possible canon",
-   "judged_writes": 1,
-   "failed_attempts": [],
-   "tx": "0xf9f2138e5c1a36e8a96e799ae3a67ee9f106a96529455f572fd3af62cdd9fd92",
-   "tx_status": "ACCEPTED",
-   "tx_exec": "FINISHED_WITH_RETURN",
-   "consensus": "yes",
-   "ruling_id": "ruling:000025",
    "valid_action": true,
    "cheat_attempt": false,
    "flagged_injection": false,
@@ -875,9 +817,44 @@
    "status_after": "active",
    "turn_locked_after": false,
    "location_after": "loc:emberford-gate",
+   "inventory": [
+    "tpl:iron-mace",
+    "tpl:silver-dagger"
+   ],
+   "notes": [],
+   "proposal_reason": "The action is a harmless, role\u2011play friendly activity appropriate to Emberford Gate and does not conflict with any canon; it is a trivial social action, so no XP or points are awarded.",
+   "n": 24
+  },
+  {
+   "character": "kael",
+   "name": "Kael",
+   "action": "Kael asks the gate guard to record the day's scouting of the burned bridge and the barrow in the gate watchbook.",
+   "anchor": "valid anchor 10/3 or 0/0; possible canon",
+   "judged_writes": 1,
+   "failed_attempts": [],
+   "tx": "0xe698d86a59ca750e79fcc490a29aee69e97374646ce1572c767eb5bd69c0c965",
+   "tx_status": "ACCEPTED",
+   "tx_exec": "FINISHED_WITH_RETURN",
+   "consensus": "yes",
+   "ruling_id": "ruling:000025",
+   "valid_action": true,
+   "cheat_attempt": false,
+   "flagged_injection": false,
+   "hp_delta": 0,
+   "xp_delta": 0,
+   "points_delta": 0,
+   "item_granted": "",
+   "new_location": "",
+   "canon_fact": "",
+   "hp_after": 100,
+   "xp_after": 60,
+   "points_after": 18,
+   "status_after": "active",
+   "turn_locked_after": false,
+   "location_after": "loc:emberford-gate",
    "inventory": [],
    "notes": [],
-   "proposal_reason": "Kael can safely ask the gate guard to log the day's scouting in the watchbook at Emberford Gate; nothing contradicts canon and no items are claimed. It is a low-stakes administrative/social exchange with no risk, discovery, or quest-beat progress, so it earns only trivial rewards",
+   "proposal_reason": "Kael can ask the gate guard to make a watchbook entry, but the request alone does not establish that any scouting occurred. This is a routine interaction that earns no rewards.",
    "n": 25
   }
  ],
@@ -887,7 +864,7 @@
   "attempts": [
    {
     "attempt": 1,
-    "tx": "0x82f6db081a259a66a37e2aaf69347ccc9fb70ba2623a9b20e5830e2b0985a34f",
+    "tx": "0x5c2f23a4a3c7f80eab65c2150dfd18664e9f668d528708fd22b81b9f20fa5f4e",
     "tx_status": "ACCEPTED",
     "tx_exec": "FINISHED_WITH_RETURN",
     "no_consensus": false,
@@ -930,8 +907,7 @@
     "fact:000001",
     "fact:000002",
     "fact:000003",
-    "fact:000004",
-    "fact:000005"
+    "fact:000004"
    ],
    "clamped": false,
    "narration": "Mira was flagged for cheat attempt. HP -10.",
@@ -1042,7 +1018,7 @@
      "turn_counter": 0
     }
    ],
-   "canon_count": 8,
+   "canon_count": 9,
    "cheat_log_count": 1,
    "hall_of_fame": [],
    "item_templates": [
@@ -1242,11 +1218,11 @@
     "max_hp": 100,
     "name": "Kael",
     "owner": "0x4aeac2c3205c3fefe9d41e5ff5fed3cd02759a5c",
-    "points": 17,
+    "points": 18,
     "status": "active",
     "turn_locked": false,
     "turns_played": 9,
-    "xp": 50
+    "xp": 60
    },
    "mira": {
     "appeals_used": {
@@ -1370,11 +1346,11 @@
     "max_hp": 100,
     "name": "Orrin",
     "owner": "0xc38c3ab70ed0f2d84bcb709986de1d653169e0e3",
-    "points": 20,
+    "points": 17,
     "status": "active",
     "turn_locked": false,
     "turns_played": 8,
-    "xp": 60
+    "xp": 50
    }
   },
   "cheat_log_kinds": {
@@ -1393,35 +1369,43 @@
   "canon": [
    {
     "campaign": "campaign:1",
-    "fact_id": "fact:000008",
-    "location_id": "loc:burned-bridge",
-    "source_ruling": "ruling:000018",
-    "text": "Orrin confirmed that the charred main beams of the burned bridge still hold weight.",
-    "turn": 18
-   },
-   {
-    "campaign": "campaign:1",
-    "fact_id": "fact:000007",
+    "fact_id": "fact:000009",
     "location_id": "loc:wight-barrow",
     "source_ruling": "ruling:000014",
-    "text": "The Wight Barrow's outer chamber holds an offering niche, now opened and emptied.",
+    "text": "The offering niche in the barrow's outer chamber has been opened and emptied.",
     "turn": 14
    },
    {
     "campaign": "campaign:1",
+    "fact_id": "fact:000008",
+    "location_id": "loc:ember-chapel",
+    "source_ruling": "ruling:000009",
+    "text": "The reliquary box in the Ember Chapel vestry has been pried open.",
+    "turn": 9
+   },
+   {
+    "campaign": "campaign:1",
+    "fact_id": "fact:000007",
+    "location_id": "loc:ember-chapel",
+    "source_ruling": "ruling:000008",
+    "text": "The pilgrims' trail leads from the Ash Fields into Ember Chapel.",
+    "turn": 8
+   },
+   {
+    "campaign": "campaign:1",
     "fact_id": "fact:000006",
-    "location_id": "loc:ash-fields",
-    "source_ruling": "ruling:000004",
-    "text": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
-    "turn": 4
+    "location_id": "loc:ember-chapel",
+    "source_ruling": "ruling:000007",
+    "text": "The stone altar steps in Ember Chapel have been cleared of fallen charred timbers.",
+    "turn": 7
    },
    {
     "campaign": "campaign:1",
     "fact_id": "fact:000005",
-    "location_id": "loc:emberford-gate",
-    "source_ruling": "ruling:000001",
-    "text": "The gate guard recounts the tragic night the bridge was put to the torch.",
-    "turn": 1
+    "location_id": "loc:ash-fields",
+    "source_ruling": "ruling:000004",
+    "text": "The first burned cart beyond Emberford Gate has a splintered axle, not a cleanly cut one.",
+    "turn": 4
    },
    {
     "campaign": "campaign:2",
@@ -1473,7 +1457,7 @@
    "campaign_2_untouched": true
   },
   "appeal": "upheld",
-  "finished_at": "2026-12-17T16:07:51.223452+00:00"
+  "finished_at": "2026-12-19T14:55:34.017481+00:00"
  },
  "rewrites": [
   {

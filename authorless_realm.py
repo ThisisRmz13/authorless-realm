@@ -1053,7 +1053,8 @@ class AuthorlessRealm(gl.Contract):
                 if not isinstance(leaders_res, gl.vm.Return):
                     return False
                 fact = leaders_res.calldata
-                if not isinstance(fact, str) or not fact:
+                if (not isinstance(fact, str) or not fact
+                        or fact != leader_canon):
                     return False
                 try:
                     raw = gl.nondet.exec_prompt(
@@ -1065,11 +1066,18 @@ class AuthorlessRealm(gl.Contract):
                 return isinstance(raw, dict) and raw.get("endorse") is True
 
             try:
-                gl.vm.run_nondet_unsafe(canon_leader_fn, canon_validator_fn)
+                endorsed_canon = gl.vm.run_nondet_unsafe(
+                    canon_leader_fn, canon_validator_fn)
             except Exception:
+                endorsed_canon = None
+            if (not isinstance(endorsed_canon, str) or not endorsed_canon
+                    or endorsed_canon != leader_canon):
                 proposal = dict(proposal)
                 proposal["has_canon_fact"] = False
                 proposal["canon_fact"] = ""
+            else:
+                proposal = dict(proposal)
+                proposal["canon_fact"] = endorsed_canon
 
         # 4. Clamp + penalty table. Applied = leader proposal after clamp.
         applied = clamp_proposal(proposal,
